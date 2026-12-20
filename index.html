@@ -318,26 +318,28 @@ footer{background:#070d20;color:#9aa6cc}
 .ecl{margin-top:18px;background:var(--panel);padding:30px;border-radius:26px;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
 .ecl .eclh{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
 .ecl>p{font-size:15.5px;color:var(--mute)}
-.eclapp{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#201F1E;font-family:"Segoe UI","Open Sans",system-ui,sans-serif}
-.eclbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0F2440;color:#fff;padding:10px 14px}
-.eclbar>b{font-size:13px;letter-spacing:.02em}.eclper{margin-left:auto;font-size:12px;color:#b9c7de}
-.ecltabs{display:flex;gap:4px;flex-wrap:wrap}
-.ecltabs button{font:600 12px "Segoe UI",system-ui,sans-serif;background:transparent;color:#b9c7de;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:6px 10px;cursor:pointer}
-.ecltabs button[aria-pressed=true]{background:#1B4B8F;color:#fff;border-color:#1B4B8F}
-.eclbody{overflow-x:auto;max-height:420px}
-.eclt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
-.eclt th{position:sticky;top:0;background:#f3f5f9;text-align:right;font-weight:600;color:#444;padding:8px 10px;border-bottom:1px solid #dde2ea;white-space:nowrap}
-.eclt th:first-child,.eclt td:first-child{text-align:left}
-.eclt td{text-align:right;padding:7px 10px;border-bottom:1px solid #eef0f4;white-space:nowrap}
-.eclt tr.cu{cursor:pointer}.eclt tr.cu:hover td,.eclt tr.on td{background:#eef4ff}
-.eclt tr.sub td{background:#fafbfd;color:#555;font-size:12px}.eclt .mon{padding-left:20px}
-.eclt .car{display:inline-block;width:16px;color:#1B4B8F}
-.eclt .ok{color:#107C10;font-weight:600}.eclt .bad{color:#D13438;font-weight:700}.eclt .rc{color:#0b6e63}
-.eclt tr.tot td,.eclt tr.b td{font-weight:700;background:#f3f5f9}.eclt tr.t td{border-top:2px solid #201F1E;border-bottom:3px double #201F1E}
-.eclt.note td:first-child{white-space:normal}.eclt tr.memo td{color:#0b6e63;font-style:italic}
-.eclfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:12px;background:#f8f9fb;border-top:1px solid #dde2ea;color:#444}
-.eclfoot .ok{color:#107C10;font-weight:600}
 @media(max-width:720px){.ecl{padding:22px}}
+ .bkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+ .bkc{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:18px 20px;font-size:14.5px;color:var(--mute);display:flex;flex-direction:column;gap:6px}
+ .bkc b{color:var(--ink);font-size:16px}.bkc i{font-style:normal;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--red);font-size:13px}
+ .bkdemo{display:flex;flex-direction:column;gap:12px}
+ .bkrow{display:flex;flex-wrap:wrap;gap:8px}
+ .bkrow button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px}
+ .bkrow button[aria-selected=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);color:#fff;border-color:transparent}
+ .bkctl{display:flex;flex-wrap:wrap;gap:18px 32px}.bkctl small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+ .bktabs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+ .bktabs h4{margin:0 0 8px;font-size:15px}
+ .bkscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+ .bkt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+ .bkt th{background:var(--soft);text-align:left;padding:8px 10px;font-weight:700;white-space:nowrap}
+ .bkt td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+ .bkt td.n,.bkt th.n{text-align:right}
+ .bkt .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff}
+ .bkt .t-IFRS{background:#2f6bff}.bkt .t-USGAAP{background:#7c3aed}.bkt .t-TAX{background:#c27a00}
+ .bkt tr.off td{opacity:.35;text-decoration:line-through}.bkdemo ul{margin-top:4px}
+ .bkt tr.tot td{font-weight:800;background:var(--soft)}
+ .bkwhy{margin:0;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14.5px}
+ @media(max-width:900px){.bkgrid{grid-template-columns:minmax(0,1fr)}.bktabs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -441,11 +443,47 @@ footer{background:#070d20;color:#9aa6cc}
     <div class="phwin"><b><span lang="en">In professional terms</span><span lang="es">En términos profesionales</span></b><span lang="en">Functional business analyst: requirements elicitation, functional specification, acceptance testing (UAT) and parallel-run testing, comparing the new application with the legacy one on the same cases. My systems thinking transfers to any software, whatever the business domain.</span><span lang="es">Analista funcional de negocio: levantamiento de requisitos, especificación funcional, pruebas de aceptación (UAT) y pruebas en paralelo, comparando la nueva aplicación con la anterior en los mismos casos. Mi pensamiento sistémico se transfiere a cualquier software, sea cual sea el dominio del negocio.</span></div>
   </div>
 </section>
+<section class="band" id="books">
+  <div class="wrap">
+    <h2><span lang="en">One ledger, three sets of books: IFRS, US GAAP and tax with dimensions</span><span lang="es">Un solo libro mayor, tres juegos de libros: IFRS, US GAAP e impuestos con dimensiones</span></h2>
+    <p class="mute"><span lang="en">At KPMG Colombia the same companies had to report under IFRS, under US GAAP and under local tax rules. Instead of three ledgers, I designed one ledger in Microsoft Dynamics NAV (today Business Central) where each transaction carries a BOOK dimension. IFRS is the principal book. Where US GAAP or tax treats something differently, we post only the difference, tagged to that book. The examples below use Australian tax law to show that the same design works here; at KPMG the tax book followed Colombian rules.</span><span lang="es">En KPMG Colombia las mismas compañías debían reportar bajo IFRS, bajo US GAAP y bajo las reglas tributarias locales. En lugar de tres libros mayores, diseñé un solo libro mayor en Microsoft Dynamics NAV (hoy Business Central) donde cada transacción lleva una dimensión BOOK. IFRS es el libro principal. Cuando US GAAP o impuestos tratan algo distinto, registramos solo la diferencia, etiquetada a ese libro. Los ejemplos usan la ley tributaria australiana para mostrar que el mismo diseño funciona aquí; en KPMG el libro fiscal seguía las reglas colombianas.</span></p>
+    <div class="bkgrid">
+      <div class="bkc"><i>1</i><b><span lang="en">Create the dimension</span><span lang="es">Crear la dimensión</span></b><span lang="en">Dimension BOOK with values IFRS, USGAAP and TAX.</span><span lang="es">Dimensión BOOK con valores IFRS, USGAAP y TAX.</span></div>
+      <div class="bkc"><i>2</i><b><span lang="en">Make it a shortcut dimension</span><span lang="es">Hacerla dimensión de acceso directo</span></b><span lang="en">Set in General Ledger Setup, so BOOK is a field on every journal line and a filter on every report.</span><span lang="es">Se define en la configuración del libro mayor, para que BOOK sea un campo en cada línea de diario y un filtro en cada reporte.</span></div>
+      <div class="bkc"><i>3</i><b><span lang="en">Default and mandatory</span><span lang="es">Por defecto y obligatoria</span></b><span lang="en">BOOK defaults to IFRS and is mandatory, so people do not post without a book. The exception is accounts used by automatic jobs such as exchange rate adjustment, which cannot carry a dimension: there it stays optional, and blank counts as IFRS.</span><span lang="es">BOOK toma IFRS por defecto y es obligatoria, para que nadie registre sin libro. La excepción son las cuentas que usan procesos automáticos como el ajuste de tipo de cambio, que no pueden llevar dimensión: allí queda opcional y en blanco cuenta como IFRS.</span></div>
+      <div class="bkc"><i>4</i><b><span lang="en">Guard the combinations</span><span lang="es">Proteger las combinaciones</span></b><span lang="en">Dimension combinations block or limit mixes that make no sense, such as a tax-only tag on a customer invoice.</span><span lang="es">Las combinaciones de dimensiones bloquean o limitan mezclas sin sentido, como una etiqueta solo fiscal en una factura de cliente.</span></div>
+      <div class="bkc"><i>5</i><b><span lang="en">Post only the difference</span><span lang="es">Registrar solo la diferencia</span></b><span lang="en">Adjustments go through the general journal on the same accounts, tagged USGAAP or TAX. One chart of accounts, one ledger.</span><span lang="es">Los ajustes van por el diario general en las mismas cuentas, etiquetados USGAAP o TAX. Un plan de cuentas, un libro mayor.</span></div>
+      <div class="bkc"><i>6</i><b><span lang="en">Report each book</span><span lang="es">Reportar cada libro</span></b><span lang="en">Analysis view and financial reports filtered by BOOK: IFRS = IFRS or blank; US GAAP adds USGAAP; tax adds TAX.</span><span lang="es">Vista de análisis e informes financieros filtrados por BOOK: IFRS = IFRS o en blanco; US GAAP suma USGAAP; impuestos suma TAX.</span></div>
+    </div>
+    <div class="phbody bkdemo">
+      <div class="bkrow" id="bkex" role="tablist"></div>
+      <h3 id="bkt"></h3>
+      <p class="lead" id="bkw"></p>
+      <div class="bkctl">
+        <div><small><span lang="en">Show me the book</span><span lang="es">Mostrar el libro</span></small><span class="bkrow" id="bkv" role="tablist"></span></div>
+        <div><small><span lang="en">Position as at</span><span lang="es">Posición a</span></small><span class="bkrow" id="bks" role="tablist"></span></div>
+      </div>
+      <div class="bktabs">
+        <div><h4><span lang="en">Journal lines posted</span><span lang="es">Líneas de diario registradas</span></h4><div class="bkscroll"><table class="bkt" id="bkj"></table></div></div>
+        <div><h4><span lang="en">Trial balance in this book</span><span lang="es">Balance de comprobación en este libro</span></h4><div class="bkscroll"><table class="bkt" id="bkb"></table></div></div>
+      </div>
+      <p class="bkwhy" id="bky"></p>
+    </div>
+    <div class="phbody bkdemo" style="margin-top:18px">
+      <h3><span lang="en">From IFRS profit to US GAAP and tax, with nothing outside the system</span><span lang="es">De la utilidad IFRS a US GAAP e impuestos, sin nada fuera del sistema</span></h3>
+      <p class="lead"><span lang="en">The same examples put together in one year. Each book starts from the IFRS profit and adds only its own tagged entries, so the reconciliation is a filter and not a spreadsheet.</span><span lang="es">Los mismos ejemplos juntos en un año. Cada libro parte de la utilidad IFRS y suma solo sus propios asientos etiquetados, así la conciliación es un filtro y no una hoja de cálculo.</span></p>
+      <div class="bkscroll"><table class="bkt" id="bkr"></table></div>
+      <ul><li><span lang="en"><b>Each book must balance by itself.</b> The debits and credits of every USGAAP or TAX journal net to zero within that book, checked at each close.</span><span lang="es"><b>Cada libro debe cuadrar por sí solo.</b> Los débitos y créditos de cada diario USGAAP o TAX suman cero dentro de ese libro, y se revisa en cada cierre.</span></li><li><span lang="en"><b>Timing differences must reverse.</b> Each one needs a planned reversal, or the same amount counts twice. Permanent differences, such as entertainment, never reverse.</span><span lang="es"><b>Las diferencias temporales deben revertirse.</b> Cada una necesita su reversión prevista, o el mismo monto cuenta dos veces. Las diferencias permanentes, como el entretenimiento, nunca se revierten.</span></li><li><span lang="en"><b>The TAX entries explain the tax difference.</b> Each step from accounting profit to the tax result is a posted, traceable entry, and the timing ones feed the deferred tax calculation under IAS 12.</span><span lang="es"><b>Los asientos TAX explican la diferencia fiscal.</b> Cada paso de la utilidad contable al resultado fiscal es un asiento registrado y trazable, y los temporales alimentan el cálculo del impuesto diferido bajo la NIC 12.</span></li><li><span lang="en"><b>Currency is a separate question.</b> Dimensions separate the accounting rules. They do not translate pesos into dollars for a US GAAP report.</span><span lang="es"><b>La moneda es otro tema.</b> Las dimensiones separan las reglas contables. No convierten pesos a dólares para un reporte US GAAP.</span></li></ul>
+    </div>
+    <div class="phwin"><b><span lang="en">In professional terms</span><span lang="es">En términos profesionales</span></b><span lang="en">Multi-GAAP (multi-book) accounting design: chart-of-accounts and dimension design, GAAP conversion adjustments (IFRS to US GAAP and to local tax), statutory, group and tax reporting from one ledger. It is a design, not a switch you turn on.</span><span lang="es">Diseño contable multi-GAAP (multilibro): diseño del plan de cuentas y de dimensiones, ajustes de conversión (de IFRS a US GAAP y a normativa fiscal local), reportes estatutarios, de grupo y fiscales desde un solo libro mayor. Es un diseño, no un interruptor que se activa.</span></div>
+    <p class="smallnote"><span lang="en">Amounts are illustrative (A$ thousands). Accounting treatments are simplified for explanation and are general information, not advice. Each example shows one difference only, before deferred tax. Sources: IAS 2, IAS 19, IAS 38, IAS 40 and IFRS 9; KPMG, IFRS compared to US GAAP (2021); Income Tax Assessment Act 1997 (Australia), sections 25-35, 26-10, 32-5 and 104-10; ATO ruling TR 92/18. Dimension features: Microsoft Learn, "Work with dimensions" and "Analyze data by dimensions" (Dynamics 365 Business Central; dimensions work the same way in NAV).</span><span lang="es">Los montos son ilustrativos (miles de A$). Los tratamientos contables están simplificados para explicar y son información general, no asesoría. Cada ejemplo muestra una sola diferencia, antes de impuesto diferido. Fuentes: NIC 2, NIC 19, NIC 38, NIC 40 y NIIF 9; KPMG, IFRS compared to US GAAP (2021); Income Tax Assessment Act 1997 (Australia), secciones 25-35, 26-10, 32-5 y 104-10; resolución TR 92/18 de la ATO. Funciones de dimensiones: Microsoft Learn, «Work with dimensions» y «Analyze data by dimensions» (Dynamics 365 Business Central; las dimensiones funcionan igual en NAV).</span></p>
+  </div>
+</section>
 <section class="band" id="experience" style="padding-top:0">
   <div class="wrap">
     <h2><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
     <div id="jobs"></div>
-    <p class="mute" style="margin-top:18px"><span lang="en">Earlier in Colombia: Assistant Accountant at Constructora MECO, ASAA S.A., Aguas de la Península S.A. and Jiménez Ingeniería S.A.S. (2009 to 2015), covering the full ledger, statutory reporting and tax compliance.</span><span lang="es">Antes en Colombia: Auxiliar Contable en Constructora MECO, ASAA S.A., Aguas de la Península S.A. y Jiménez Ingeniería S.A.S. (2009 a 2015), con contabilidad completa, reportes estatutarios y cumplimiento tributario.</span></p>
+    
   </div>
 </section>
 
@@ -538,55 +576,6 @@ footer{background:#070d20;color:#9aa6cc}
       <p><span lang="en">All 19 modules, running on the platform's own test data: 393 invoice lines, 246 journal lines and nine closed periods across two companies. Click any invoice to trace it from assessment to journal. Test data only, no real customers. <a href="eclentiq/index.html" target="_blank" rel="noopener">Open full screen</a></span><span lang="es">Los 19 módulos, con los datos de prueba de la propia plataforma: 393 líneas de factura, 246 líneas de diario y nueve períodos cerrados en dos empresas. Haz clic en cualquier factura para seguirla desde la evaluación hasta el asiento. Solo datos de prueba, sin clientes reales. <a href="eclentiq/index.html" target="_blank" rel="noopener">Abrir en pantalla completa</a></span></p>
       <iframe class="pbf" title="EclentiQ interactive demo" loading="lazy" src="eclentiq/index.html"></iframe>
     </article>
-    <article class="ecl" id="ecl">
-      <span class="pill"><span lang="en">From my LinkedIn post · IFRS 9 / AASB 9</span><span lang="es">De mi publicación en LinkedIn · IFRS 9 / AASB 9</span></span>
-      <h3 class="eclh"><span lang="en">See the roll-forward the post talks about</span><span lang="es">Mira el roll-forward del que habla la publicación</span></h3>
-      <p><span lang="en">The three screens behind the claim: the strict per-customer roll-forward with recoveries alongside, and the two disclosure notes generated from it. Click a customer to walk its six months; every row checks to zero.</span><span lang="es">Las tres pantallas detrás de la afirmación: el roll-forward estricto por cliente con las recuperaciones al lado, y las dos notas de revelación generadas desde él. Haz clic en un cliente para recorrer sus seis meses; cada fila cuadra en cero.</span></p>
-      <div class="eclapp">
-        <div class="eclbar"><b>ECL engine</b><span class="ecltabs" role="tablist"><button data-t="rf" aria-pressed="true"><span lang="en">Roll-forward</span><span lang="es">Roll-forward</span></button><button data-t="n1" aria-pressed="false"><span lang="en">Note 1 · Movement</span><span lang="es">Nota 1 · Movimiento</span></button><button data-t="n2" aria-pressed="false"><span lang="en">Note 2 · Ageing &amp; ECL</span><span lang="es">Nota 2 · Antigüedad y ECL</span></button></span><span class="eclper">Jul – Dec 2026</span></div>
-        <div class="eclbody" id="eclbody"></div>
-        <div class="eclfoot" id="eclfoot"></div>
-      </div>
-      <p class="smallnote"><span lang="en">Illustrative sample data; customers and amounts are invented.</span><span lang="es">Datos de ejemplo; clientes y montos inventados.</span></p>
-    </article>
-<script>
-{
-const C=['Bayside Logistics','Greenfield Care','Northline Retail','Summit Builders','Riverbank Foods','Kestrel Health','Harbourview Schools'];
-const M=['Jul','Aug','Sep','Oct','Nov','Dec'];
-let sd=91;const r=()=>(sd=sd*16807%2147483647)/2147483647;const ri=(a,b)=>Math.round(a+r()*(b-a));
-const cust=C.map((n,i)=>{let o=ri(18000,92000)*100;const op=o,mo=[];let rec=0;
-  M.forEach((m,k)=>{const add=ri(1500,14000)*100,rel=Math.min(o,ri(0,6000)*100),der=Math.min(o-rel,r()<.35?ri(500,5000)*100:0),wo=Math.min(o-rel-der,r()<.3?ri(800,9000)*100:0);const c=o+add-rel-der-wo;
-    const rc=(k>1&&r()<.25)?ri(200,2500)*100:0;rec+=rc;mo.push({m,o,add,rel,der,wo,c,rc});o=c});
-  const s=f=>mo.reduce((a,x)=>a+x[f],0);return{n,op,add:s('add'),rel:s('rel'),der:s('der'),wo:s('wo'),cl:o,rec,mo}});
-const T=f=>cust.reduce((a,c)=>a+c[f],0);
-const money=c=>{const v=Math.abs(c)/100;return(c<0?'(':'')+v.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+(c<0?')':'')};
-const body=document.getElementById('eclbody'),foot=document.getElementById('eclfoot');
-const es=()=>document.documentElement.dataset.lang==='es';
-const L=(en,s)=>es()?s:en;
-let tab='rf',open=-1;
-const H=()=>`<tr><th>${L('Customer','Cliente')}</th><th>${L('Opening','Inicial')}</th><th>${L('Additions','Adiciones')}</th><th>${L('Releases','Liberaciones')}</th><th>${L('Derecognised','Bajas')}</th><th>${L('Write-offs','Castigos')}</th><th>${L('Closing','Final')}</th><th>${L('Check','Control')}</th><th>${L('Recoveries','Recuperaciones')}</th></tr>`;
-const row=(lab,o,a,re,d,w,c,rc,cls,attr)=>{const diff=o+a-re-d-w-c;return`<tr class="${cls||''}" ${attr||''}><td>${lab}</td><td>${money(o)}</td><td>${money(a)}</td><td>${re?money(-re):'–'}</td><td>${d?money(-d):'–'}</td><td>${w?money(-w):'–'}</td><td><b>${money(c)}</b></td><td class="${diff?'bad':'ok'}">${diff?money(diff):'✓ 0.00'}</td><td class="rc">${rc?money(rc):'–'}</td></tr>`};
-function rf(){let h=`<table class="eclt"><thead>${H()}</thead><tbody>`;
-  cust.forEach((c,i)=>{h+=row(`<span class="car">${open===i?'▾':'▸'}</span>${c.n}`,c.op,c.add,c.rel,c.der,c.wo,c.cl,c.rec,'cu'+(open===i?' on':''),`data-i="${i}" tabindex="0"`);
-    if(open===i)c.mo.forEach(x=>{h+=row(`<span class="mon">${x.m} 2026</span>`,x.o,x.add,x.rel,x.der,x.wo,x.c,x.rc,'sub')})});
-  h+=row(L('Total','Total'),T('op'),T('add'),T('rel'),T('der'),T('wo'),T('cl'),T('rec'),'tot');
-  body.innerHTML=h+'</tbody></table>';
-  foot.innerHTML=`<span class="ok">✓ ${L('Opening + Additions − Releases − Derecognised − Write-offs = Closing for all','Inicial + Adiciones − Liberaciones − Bajas − Castigos = Final en los')} ${cust.length} ${L('customers and 6 periods','clientes y 6 períodos')}</span><span>${L('Closing allowance','Provisión final')} <b>$${money(T('cl'))}</b> = ${L('ledger','libro mayor')} ✓</span>`}
-function n1(){const lines=[[L('Loss allowance at 1 July 2026','Provisión al 1 de julio de 2026'),T('op'),'b'],[L('Increase from new and existing receivables','Aumento por cuentas nuevas y existentes'),T('add')],[L('Amounts released (unused)','Montos liberados (no utilizados)'),-T('rel')],[L('Derecognised on settlement','Baja por cancelación'),-T('der')],[L('Receivables written off during the period','Cuentas castigadas en el período'),-T('wo')],[L('Loss allowance at 31 December 2026','Provisión al 31 de diciembre de 2026'),T('cl'),'b t']];
-  body.innerHTML=`<table class="eclt note"><thead><tr><th>${L('Note 1 · Movement in the loss allowance','Nota 1 · Movimiento de la provisión')}</th><th>AUD</th></tr></thead><tbody>${lines.map(l=>`<tr class="${l[2]||''}"><td>${l[0]}</td><td>${money(l[1])}</td></tr>`).join('')}<tr class="memo"><td>${L('Memo: cash recovered on amounts previously written off','Memo: efectivo recuperado de montos castigados')}</td><td>${money(T('rec'))}</td></tr></tbody></table>`;
-  foot.innerHTML=`<span class="ok">✓ ${L('Generated from the roll-forward; no figure keyed by hand','Generada desde el roll-forward; ninguna cifra digitada')}</span><span>${L('Ties to Note 2','Cuadra con la Nota 2')} ✓</span>`}
-function n2(){const tot=T('cl'),B=[[L('Current','Corriente'),.012,.08],['1–30 '+L('days','días'),.035,.11],['31–60 '+L('days','días'),.09,.14],['61–90 '+L('days','días'),.22,.19],['90+ '+L('days','días'),.55,.48]];
-  let left=tot;const rows=B.map((b,i)=>{const al=i<4?Math.round(tot*b[2]):left;left-=al;return{l:b[0],rate:b[1],al,g:Math.round(al/b[1])}});
-  const G=rows.reduce((a,x)=>a+x.g,0);
-  body.innerHTML=`<table class="eclt note"><thead><tr><th>${L('Note 2 · Ageing of trade receivables','Nota 2 · Antigüedad de cartera')}</th><th>${L('Gross carrying amount','Valor bruto')}</th><th>${L('Expected loss rate','Tasa de pérdida')}</th><th>${L('Loss allowance','Provisión')}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.l}</td><td>${money(x.g)}</td><td>${(x.rate*100).toFixed(1)}%</td><td>${money(x.al)}</td></tr>`).join('')}<tr class="b t"><td>Total</td><td>${money(G)}</td><td>${(tot/G*100).toFixed(1)}%</td><td>${money(tot)}</td></tr></tbody></table>`;
-  foot.innerHTML=`<span class="ok">✓ ${L('Loss allowance equals the Note 1 closing balance','La provisión es igual al saldo final de la Nota 1')}: $${money(tot)}</span><span>${L('Drill to invoice','Detalle por factura')} →</span>`}
-const draw=()=>{({rf,n1,n2})[tab]()};
-document.querySelectorAll('.ecltabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.ecltabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-const tog=e=>{const tr=e.target.closest('tr.cu');if(!tr)return;const i=+tr.dataset.i;open=open===i?-1:i;draw()};
-body.addEventListener('click',tog);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});draw();
-}
-</script>
     <div class="notes">
       <h3><span lang="en">Writing</span><span lang="es">Escritos</span></h3>
       <p lang="en"><b>Agent Skills for accountants.</b> Accounting judgement can be written down as skills, so accountants who can encode what they know will lead. <b>AI agents for accountants.</b> A 9-page guide to six no-code platforms, with one rule: build it for your own team first, prove it on real work, then decide whether to scale.</p>
@@ -619,7 +608,7 @@ new MutationObserver(draw).observe(document.documentElement,{attributes:true,att
     <a class="proj" href="articles/principal-vs-agent.html" style="display:block;text-decoration:none;color:inherit;margin-top:14px">
       <span class="pill"><span lang="en">Article · IFRS 15 · NDIS and aged care</span><span lang="es">Artículo · NIIF 15 · NDIS y cuidado de mayores</span></span>
       <h3><span lang="en">Principal or agent? How to recognise NDIS and aged care revenue under IFRS 15</span><span lang="es">¿Principal o agente? Cómo reconocer ingresos de NDIS y cuidado de mayores bajo NIIF 15</span></h3>
-      <p><span lang="en">The control test, six worked examples and an interactive money-flow map: when you report $100 of revenue, and when only the $5 fee. Written in English.</span><span lang="es">La prueba de control, seis ejemplos y un mapa interactivo del flujo de dinero: cuándo reportas $100 de ingreso y cuándo solo la comisión de $5. Escrito en inglés.</span></p>
+      <p><span lang="en">The control test, eight worked examples with the standard's paragraph references and an interactive money-flow map: when you report $100 of revenue, and when only the $5 fee. Written in English.</span><span lang="es">La prueba de control, ocho ejemplos con las referencias de la norma y un mapa interactivo del flujo de dinero: cuándo reportas $100 de ingreso y cuándo solo la comisión de $5. Escrito en inglés.</span></p>
       <span class="btn main" style="margin-top:6px"><span lang="en">Read the article</span><span lang="es">Leer el artículo</span></span>
     </a>
   </div>
@@ -677,22 +666,47 @@ const jobs=[
 ["Systems","Own the group's finance systems, data integrity and integrations; single point of contact for IT and vendors.","Responsable de los sistemas financieros, la integridad de datos y las integraciones; contacto único con TI y proveedores."],
 ["Leadership","Lead a seven-person AR team for 20 entities across Australia and rebuilt the national policy and procedure set.","Lidero un equipo de cartera de siete personas para 20 entidades en toda Australia y rehíce las políticas y procedimientos nacionales."],
 ["Automation","Built the group's first FloQast reconciliation agent.","Construí el primer agente de conciliación en FloQast del grupo."],
-["Reporting","Designed the reporting and dashboard layer used for strategic planning.","Diseñé la capa de reportes y tableros para la planeación estratégica."]]],
+["Reporting", "Built the group's Power BI reporting suite: intercompany reconciliation, clearance account, bank reconciliation control tower, receivables and board reporting.", "Construí los reportes del grupo en Power BI: conciliación intercompañías, cuenta puente, control de conciliaciones bancarias, cartera y reportes para la junta."],
+["Close", "Month-end close: group prepayment and amortisation schedules, account reconciliations, cost centre reporting, and support for the P&L, balance sheet and cash flow.", "Cierre mensual: cuadros de prepagos y amortización del grupo, conciliaciones de cuentas, reportes por centro de costo y apoyo al estado de resultados, balance y flujo de caja."],
+["Advisory", "Internal consultant on finance systems and workflow; manage master data and user profiles, and train finance and non-finance users.", "Consultor interno en sistemas financieros y flujos de trabajo; administro datos maestros y perfiles de usuario, y capacito a usuarios financieros y no financieros."]]],
 ["Feb 2023 – May 2024","feb 2023 – may 2024","Finance Accountant","Contador Financiero","Farris Care Services · NDIS and aged care",[
-["Technical","Revenue reconciliation under IFRS 15 across participant accounts and claim processes.","Conciliación de ingresos bajo NIIF 15 en cuentas de participantes y reclamaciones."],
-["Reporting","Monthly, quarterly and annual reporting; external audit, payroll and treasury support.","Reportes mensuales, trimestrales y anuales; apoyo a auditoría, nómina y tesorería."]]],
+["Technical", "Ran revenue reconciliation under IFRS 15 across participant accounts, the NDIS MyPlace Portal and Home Care Package claims, tying the billing systems back to the ledger.", "Conciliación de ingresos bajo NIIF 15 en cuentas de participantes, el portal MyPlace de NDIS y reclamaciones de Home Care Package, cuadrando los sistemas de facturación con el libro mayor."],
+["Advisory", "Go-to person for financial analysis and funding claim reconciliation; helped prepare and monitor annual budgets for aged care recipients.", "Referente en análisis financiero y conciliación de reclamaciones de fondos; apoyé la preparación y el seguimiento de presupuestos anuales de personas en cuidado de mayores."],
+["Reporting", "Monthly financial statements (P&L, balance sheet and cash flow), quarterly and annual reports, and monthly cost variance analysis; supported the external audit.", "Estados financieros mensuales (resultados, balance y flujo de caja), reportes trimestrales y anuales, y análisis mensual de variaciones de costos; apoyo a la auditoría externa."],
+["Compliance", "Owned AP, AR and bank reconciliations; prepared quarterly BAS, reconciled payroll tax and WorkCover, and supported the income tax return.", "Responsable de cuentas por pagar, por cobrar y conciliaciones bancarias; preparé el BAS trimestral, concilié payroll tax y WorkCover, y apoyé la declaración de renta."],
+["Controls", "Reviewed and implemented financial policies; calculated fixed asset depreciation and amortisation.", "Revisé e implementé políticas financieras; calculé depreciación de activos fijos y amortizaciones."]]],
 ["Sep 2022 – Feb 2023","sep 2022 – feb 2023","Assistant Accountant","Asistente Contable","Study First Group · Melbourne",[
-["Close","Month-end close, balance sheet reconciliation, AP, AR, payroll and BAS support.","Cierre mensual, conciliaciones de balance, cuentas por pagar y cobrar, nómina y BAS."]]],
+["Close", "Ran month-end close, balance sheet and bank reconciliations, and oversaw AP and AR.", "Cierre mensual, conciliaciones de balance y bancarias, y supervisión de cuentas por pagar y cobrar."],
+["Controls", "Improved accounting policies and systems, and helped control the purchasing process.", "Mejoré políticas contables y sistemas, y apoyé el control del proceso de compras."],
+["Compliance", "Supported payroll, treasury and the quarterly BAS.", "Apoyo a nómina, tesorería y BAS trimestral."]]],
+["Sep 2018 – May 2019","sep 2018 – may 2019","Accountant and Tax Consultant","Contador y Consultor Tributario","Tributar Asesores S.A.S · Bogot\u00e1",[
+["Tax","Supported clients with tax compliance: financial statements, income tax returns and income tax provision reviews.","Apoy\u00e9 a clientes en el cumplimiento tributario: estados financieros, declaraciones de renta y revisi\u00f3n de la provisi\u00f3n de impuesto de renta."],
+["Reporting","Monthly management reporting under IFRS, including deferred tax.","Reportes gerenciales mensuales bajo NIIF, incluido el impuesto diferido."],
+["Advisory","Advised on tax obligations arising from new transactions, products and regulatory changes, and supported client financial audits.","Asesor\u00eda sobre las obligaciones tributarias de nuevas transacciones, productos y cambios regulatorios, y apoyo en las auditor\u00edas financieras de clientes."]]],
 ["May 2017 – Jun 2018","may 2017 – jun 2018","Application Specialist / Systems Accountant","Especialista de Aplicaciones / Contador de Sistemas","KPMG Colombia · Shared services",[
 ["Transformation","Took the Microsoft NAV implementation from requirements and vendor evaluation through configuration, data migration and user acceptance testing (UAT), across 9 companies and all finance modules: about six months for the first company, then about one month for each copy.","Llevé la implementación de Microsoft NAV desde los requisitos y la evaluación de proveedores hasta la configuración, la migración de datos y las pruebas de aceptación (UAT), en 9 empresas y con todos los módulos financieros: unos seis meses la primera empresa y cerca de un mes cada copia."],
+["Design","Designed and configured one ledger for IFRS, US GAAP and tax reporting, using dimensions to post only the differences.","Diseñé y configuré un solo libro mayor para reportes IFRS, US GAAP y fiscales, con dimensiones para registrar solo las diferencias."],
 ["Support","First-level support and in-house system expert for users, escalating to the vendor when needed.","Soporte de primer nivel y experto interno del sistema para los usuarios, con escalamiento al proveedor cuando era necesario."],
 ["Analysis","Functional business analyst for KPMG's tax application: turned the tax team's needs into requirements for the developer, tested each feature, and compared its results with the old software.","Analista funcional de la aplicación tributaria de KPMG: convertí las necesidades del equipo de impuestos en requisitos para el desarrollador, probé cada funcionalidad y comparé sus resultados con los del software anterior."],
-["Enablement","Built custom reports and dashboards; trained finance and non-finance users.","Construí reportes y tableros a la medida; capacité a usuarios."]]],
+["Enablement", "Built custom reports and dashboards, trained finance and non-finance users, maintained the documentation, and worked with the digital team on system stability.", "Construí reportes y tableros a la medida, capacité a usuarios financieros y no financieros, mantuve la documentación y trabajé con el equipo digital en la estabilidad del sistema."]]],
 ["Jul 2016 – May 2017","jul 2016 – may 2017","Senior Financial Accountant","Contador Financiero Senior","KPMG Colombia",[
-["Technical","IFRS, US GAAP and COL GAAP; tax provision and IAS 12 deferred tax; GPFS.","IFRS, US GAAP y normas colombianas; provisión de impuestos y NIC 12; estados financieros."],
-["Group","Consolidation (SAP BPC), intercompany reconciliation and P&L variance analysis.","Consolidación (SAP BPC), conciliación intercompañías y análisis de variaciones."]]],
+["Close", "Managed the full accounting cycle and month-end and year-end close for assigned clients, with ledger and subledger reconciliations (AP, AR and fixed assets).", "Manejé el ciclo contable completo y el cierre mensual y anual de los clientes asignados, con conciliaciones del mayor y auxiliares (cuentas por pagar, por cobrar y activos fijos)."],
+["Technical", "IFRS, US GAAP and COL GAAP; individual and consolidated financial statements, accounting policies, monthly tax provision and IAS 12 deferred tax.", "IFRS, US GAAP y normas colombianas; estados financieros individuales y consolidados, políticas contables, provisión mensual de impuestos e impuesto diferido NIC 12."],
+["Group", "Group consolidation support (SAP BPC), intercompany reconciliation, and monthly P&L variance analysis against prior period and budget.", "Apoyo a la consolidación del grupo (SAP BPC), conciliación intercompañías y análisis mensual de variaciones contra el período anterior y el presupuesto."],
+["Leadership", "Trained and mentored junior staff; supported the external audit and the budget.", "Capacité y acompañé a personal junior; apoyé la auditoría externa y el presupuesto."]]],
 ["Oct 2015 – Jul 2016","oct 2015 – jul 2016","Systems Accountant / Consultant","Contador de Sistemas / Consultor","Digital Ware · ERP vendor",[
-["Delivery","End-to-end IFRS implementation of SEVEN ERP across 7 organisations, with specs, process models and user manuals.","Implementación IFRS del ERP SEVEN en 7 organizaciones, con especificaciones, modelos de procesos y manuales."]]]];
+["Delivery", "End-to-end IFRS implementation of SEVEN ERP across 7 organisations, for government and private sector clients.", "Implementación IFRS de punta a punta del ERP SEVEN en 7 organizaciones, para clientes del gobierno y del sector privado."],
+["Design", "Studied each client's business model, found the problems in its accounting, finance and tax processes, and designed the solution.", "Estudié el modelo de negocio de cada cliente, identifiqué los problemas en sus procesos contables, financieros y tributarios, y diseñé la solución."],
+["Documentation", "Wrote requirement specifications, process models and user manuals; trained and supported client staff.", "Escribí especificaciones de requisitos, modelos de procesos y manuales; capacité y apoyé al personal de los clientes."]]],
+["Jun 2015 – Sep 2015","jun 2015 – sep 2015","Assistant Accountant","Asistente Contable","Constructora MECO · Construction, Bogotá",[["Close", "General ledger, reconciliations, accruals and prepayments, fixed asset depreciation and month-end support.", "Libro mayor, conciliaciones, causaciones y prepagos, depreciación de activos fijos y apoyo al cierre mensual."],
+["Budget", "Monitored the budget by cost centre and helped with the annual budget and monthly reforecast.", "Seguimiento del presupuesto por centro de costo y apoyo al presupuesto anual y al pronóstico mensual."],
+["Systems", "Supported the SAP R/3 implementation in the finance workstream.", "Apoyé la implementación de SAP R/3 en el frente de finanzas."]]],
+["Sep 2014 – Jul 2015","sep 2014 – jul 2015","Assistant Accountant","Asistente Contable","ASAA S.A. · Utilities, Riohacha",[["Ledger", "Full-ledger accounting: AP, AR, payroll, bank and revenue reconciliations, and cost variance reports.", "Contabilidad completa: cuentas por pagar y cobrar, nómina, conciliaciones bancarias y de ingresos, y reportes de variaciones de costos."],
+["Group", "Intercompany journals and reconciliations, consolidation support in SAP BPC, and reporting for the parent group in Spain.", "Asientos y conciliaciones intercompañías, apoyo a la consolidación en SAP BPC y reportes para la matriz en España."],
+["Systems", "Worked on the SAP Business One implementation.", "Participé en la implementación de SAP Business One."]]],
+["Jul 2014 – Sep 2014","jul 2014 – sep 2014","Assistant Accountant","Asistente Contable","Aguas de la Península S.A. · Water utility, Riohacha",[["Ledger", "General ledger and trial balance, debtor, creditor and bank reconciliations, fixed assets and monthly reports.", "Libro mayor y balance de comprobación, conciliaciones de deudores, acreedores y bancos, activos fijos y reportes mensuales."]]],
+["Oct 2009 – Sep 2014","oct 2009 – sep 2014","Assistant Accountant","Asistente Contable","Jiménez Ingeniería S.A.S. · Engineering and construction, Riohacha",[["Ledger", "Five years running the full ledger of a construction firm: AP, AR, bank reconciliations, fixed asset register and month-end close.", "Cinco años llevando la contabilidad completa de una constructora: cuentas por pagar y cobrar, conciliaciones bancarias, registro de activos fijos y cierre mensual."],
+["Compliance", "Statutory reporting, tax compliance, and support for the financial statements and year-end audit.", "Reportes legales, cumplimiento tributario y apoyo a los estados financieros y la auditoría anual."]]]];
 const svcs=[
 ["ERP selection & implementation","Selección e implementación de ERP",["Business Central, NAV, SAP Business One","Requirements and solution design · Requisitos y diseño","Data migration and cutover · Migración y salida en vivo"]],
 ["Close automation & AI agents","Automatización del cierre y agentes de IA",["FloQast reconciliation agents","Power Platform apps","No-code AI agents for finance teams"]],
@@ -706,7 +720,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const bi=(en,es)=>`<span lang="en">${esc(en)}</span><span lang="es">${esc(es)}</span>`;
 document.getElementById('areas').innerHTML=areas.map(a=>`<article><h3>${bi(a[0],a[1])}</h3><p>${bi(a[2],a[3])}</p></article>`).join('');
 document.getElementById('rows').innerHTML=ledger.map(r=>`<tr><td class="y">${r[0]}</td><td class="p">${esc(r[1])}</td><td>${bi(r[2],r[3])}</td><td>${bi(r[4],r[5])}</td></tr>`).join('');
-const jobTags=[['D365 Business Central','FloQast','Power Platform','Team leadership'],['IFRS 15','Reconciliations','Audit support'],['AP / AR','BAS','Month-end close'],['Microsoft NAV','Training','Dashboards'],['IAS 12','SAP BPC','GPFS','Consolidation'],['SEVEN ERP','IFRS','Requirements design']];
+const jobTags=[['D365 Business Central','FloQast','Power BI','Power Platform','Team leadership'],['IFRS 15','NDIS','Aged care','BAS','Audit support'],['AP / AR','BAS','Month-end close'],['Income tax','IFRS','Deferred tax','Tax provision'],['Microsoft NAV','Training','Dashboards'],['IAS 12','SAP BPC','GPFS','Consolidation'],['SEVEN ERP','IFRS','Requirements design'],['SAP R/3','Budgets'],['SAP Business One','SAP BPC','Intercompany'],['General ledger','Fixed assets'],['Full ledger','Construction']];
 document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job${i===0?' now':''}"><div><div class="when">${bi(j[0],j[1])}</div><div class="org">${esc(j[4])}</div>${i===0?'<span class="nowpill">'+bi('Now','Ahora')+'</span>':''}</div><div><h3>${bi(j[2],j[3])}</h3><ul>${j[5].map(b=>`<li><b>${esc(b[0])}</b> ${bi(b[1],b[2])}</li>`).join('')}</ul><div class="jt">${(jobTags[i]||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div>`).join('');
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><h3>${bi(s[0],s[1])}</h3><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 document.getElementById('skillset').innerHTML=`<h2>${bi('Systems & skills','Sistemas y habilidades')}</h2>`+skills.map(s=>`<h3>${bi(s[0],s[1])}</h3><ul class="chips">${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
@@ -904,6 +918,96 @@ const show=i=>{cur=i;tabs.querySelectorAll('.ph1').forEach((b,k)=>b.setAttribute
 tabs.addEventListener('click',e=>{const b=e.target.closest('.ph1');if(b)show(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:T.length-1))%T.length;show(n);tabs.children[n].focus()}});
 show(0);
+}
+/* multi-book demo */
+{
+const A={bank:['Bank','Banco'],rev:['Revenue','Ingresos'],int:['Intangible: development costs','Intangible: costos de desarrollo'],am:['Amortisation expense','Gasto por amortización'],aa:['Accumulated amortisation','Amortización acumulada'],rd:['R&D expense','Gasto de I+D'],inv:['Inventory','Inventario'],cogs:['Cost of sales','Costo de ventas'],ip:['Investment property: land','Propiedad de inversión: terreno'],gain:['Gain on land','Ganancia en terreno'],ar:['Trade receivables','Cuentas por cobrar'],all:['Expected credit loss allowance','Provisión por pérdidas esperadas'],ecl:['Credit loss expense','Gasto por pérdidas crediticias'],lv:['Leave expense','Gasto por vacaciones'],lp:['Leave provision','Provisión de vacaciones'],ent:['Entertainment expense','Gasto de entretenimiento'],nd:['Non-deductible costs (tax-only account)','Costos no deducibles (cuenta solo fiscal)']};
+const S=(...a)=>a.map(x=>({en:x[0],es:x[1]}));
+const EX=[
+{n:['Expected credit losses (tax)','Pérdidas crediticias esperadas (impuestos)'],
+ w:['Customers owe us 500 and we expect to lose 40. IFRS 9 records the expected loss now, before anybody fails to pay. Australian tax does not accept a provision: section 25-35 of the ITAA 1997 allows the deduction only when the debt is written off as bad. So the TAX book cancels the provision and waits.','Los clientes nos deben 500 y esperamos perder 40. La NIIF 9 registra la pérdida esperada ahora, antes de que alguien deje de pagar. El impuesto australiano no acepta una provisión: la sección 25-35 de la ITAA 1997 permite la deducción solo cuando la deuda se castiga como incobrable. Por eso el libro TAX cancela la provisión y espera.'],
+ st:S(['Year 1: expected loss','Año 1: pérdida esperada'],['Year 2: 25 written off','Año 2: castigo de 25']),
+ L:[[0,'IFRS','ar',500,0,['Sales on credit','Ventas a crédito']],[0,'IFRS','rev',0,500,['Sales on credit','Ventas a crédito']],
+    [0,'IFRS','ecl',40,0,['IFRS 9 expected credit loss','Pérdida esperada NIIF 9']],[0,'IFRS','all',0,40,['IFRS 9 expected credit loss','Pérdida esperada NIIF 9']],
+    [0,'TAX','all',40,0,['A provision is not deductible','Una provisión no es deducible']],[0,'TAX','ecl',0,40,['A provision is not deductible','Una provisión no es deducible']],
+    [1,'IFRS','all',25,0,['Write off a bad debt','Castigo de una deuda']],[1,'IFRS','ar',0,25,['Write off a bad debt','Castigo de una deuda']],
+    [1,'TAX','ecl',25,0,['Written off: deductible now','Castigada: deducible ahora']],[1,'TAX','all',0,25,['Written off: deductible now','Castigada: deducible ahora']]],
+ y:['After Year 2, IFRS shows a loss of 40 and an allowance of 15 still open. Tax shows a deduction of 25, the amount really written off, and no allowance. The other 15 becomes deductible only if those debts are written off too.','Después del Año 2, IFRS muestra una pérdida de 40 y una provisión de 15 aún abierta. Impuestos muestra una deducción de 25, lo realmente castigado, y ninguna provisión. Los otros 15 serán deducibles solo si esas deudas también se castigan.']},
+{n:['Annual leave (tax)','Vacaciones (impuestos)'],
+ w:['Employees earn annual leave worth 30 this year. IAS 19 records the cost as they earn it. Australian tax waits for the payment: section 26-10 of the ITAA 1997 allows the deduction for leave only when it is paid to the employee.','Los empleados acumulan vacaciones por 30 este año. La NIC 19 registra el costo a medida que las ganan. El impuesto australiano espera el pago: la sección 26-10 de la ITAA 1997 permite deducir las vacaciones solo cuando se pagan al empleado.'],
+ st:S(['Year 1: leave earned','Año 1: vacaciones ganadas'],['Year 2: 20 paid','Año 2: pago de 20']),
+ L:[[0,'IFRS','lv',30,0,['Leave earned','Vacaciones ganadas']],[0,'IFRS','lp',0,30,['Leave earned','Vacaciones ganadas']],
+    [0,'TAX','lp',30,0,['Not paid yet, not deductible','Sin pagar, no deducible']],[0,'TAX','lv',0,30,['Not paid yet, not deductible','Sin pagar, no deducible']],
+    [1,'IFRS','lp',20,0,['Leave taken and paid','Vacaciones tomadas y pagadas']],[1,'IFRS','bank',0,20,['Leave taken and paid','Vacaciones tomadas y pagadas']],
+    [1,'TAX','lv',20,0,['Paid: deductible now','Pagadas: deducibles ahora']],[1,'TAX','lp',0,20,['Paid: deductible now','Pagadas: deducibles ahora']]],
+ y:['IFRS shows the full cost of 30 and a liability of 10 still to pay. Tax shows only the 20 that was paid. It is a timing difference, and it disappears when the last leave is paid.','IFRS muestra el costo completo de 30 y un pasivo de 10 por pagar. Impuestos muestra solo los 20 pagados. Es una diferencia temporal que desaparece cuando se pagan las últimas vacaciones.']},
+{n:['Client entertainment (tax)','Atención a clientes (impuestos)'],
+ w:['We spend 2 on lunches for clients. For IFRS it is a normal expense. For Australian tax, section 32-5 of the ITAA 1997 generally does not allow a deduction for entertainment, with some exceptions.','Gastamos 2 en almuerzos para clientes. Para IFRS es un gasto normal. Para el impuesto australiano, la sección 32-5 de la ITAA 1997 en general no permite deducir gastos de entretenimiento, con algunas excepciones.'],
+ st:S(['Year 1','Año 1']),
+ L:[[0,'IFRS','ent',2,0,['Client lunches','Almuerzos con clientes']],[0,'IFRS','bank',0,2,['Client lunches','Almuerzos con clientes']],
+    [0,'TAX','nd',2,0,['Move out of deductible costs','Sacar de los costos deducibles']],[0,'TAX','ent',0,2,['Move out of deductible costs','Sacar de los costos deducibles']]],
+ y:['This one never reverses. It is a permanent difference: the cost is real, but tax never allows it. Compare it with leave, where tax only waits.','Esta nunca se revierte. Es una diferencia permanente: el costo es real, pero impuestos nunca lo permite. Compárala con las vacaciones, donde impuestos solo espera.']},
+{n:['Development costs (US GAAP)','Costos de desarrollo (US GAAP)'],
+ w:['IFRS (IAS 38) capitalises development costs once the criteria are met. US GAAP generally expenses research and development as incurred, with exceptions such as some software costs. The IFRS book stays as it is. We post the difference to USGAAP.','IFRS (NIC 38) capitaliza los costos de desarrollo cuando se cumplen los criterios. US GAAP generalmente lleva la investigación y el desarrollo a gasto cuando se incurre, con excepciones como algunos costos de software. El libro IFRS no cambia. Registramos la diferencia en USGAAP.'],
+ st:S(['Year 1','Año 1'],['Year 2','Año 2']),
+ L:[[0,'IFRS','int',80,0,['Capitalise development cost','Capitalizar costo de desarrollo']],[0,'IFRS','bank',0,80,['Capitalise development cost','Capitalizar costo de desarrollo']],
+    [0,'USGAAP','rd',80,0,['US GAAP: expense it instead','US GAAP: llevarlo a gasto']],[0,'USGAAP','int',0,80,['US GAAP: expense it instead','US GAAP: llevarlo a gasto']],
+    [1,'IFRS','am',16,0,['IFRS amortisation','Amortización IFRS']],[1,'IFRS','aa',0,16,['IFRS amortisation','Amortización IFRS']],
+    [1,'USGAAP','aa',16,0,['US GAAP: no asset, so no amortisation','US GAAP: sin activo, no hay amortización']],[1,'USGAAP','am',0,16,['US GAAP: no asset, so no amortisation','US GAAP: sin activo, no hay amortización']]],
+ y:['The IFRS book keeps an asset and its amortisation. The US GAAP view adds the USGAAP lines, so the asset and the amortisation net to zero and the whole cost sits in R&D expense. Same cash, same bank balance in every book.','El libro IFRS mantiene un activo y su amortización. La vista US GAAP suma las líneas USGAAP, así el activo y la amortización quedan en cero y todo el costo está en gasto de I+D. Mismo efectivo, mismo saldo de banco en todos los libros.']},
+{n:['Inventory write-down reversal (US GAAP)','Reversión de deterioro de inventario (US GAAP)'],
+ w:['Inventory is written down to net realisable value. IFRS (IAS 2) requires the write-down to be reversed if value recovers. US GAAP does not allow the reversal, because the written-down amount becomes the new cost. We post the reversal in the IFRS book and cancel it in USGAAP.','El inventario se deteriora al valor neto realizable. IFRS (NIC 2) exige revertir el deterioro si el valor se recupera. US GAAP no permite la reversión, porque el monto deteriorado pasa a ser el nuevo costo. Registramos la reversión en el libro IFRS y la cancelamos en USGAAP.'],
+ st:S(['Year 1: write-down','Año 1: deterioro'],['Year 2: value recovers','Año 2: valor se recupera']),
+ L:[[0,'IFRS','cogs',10,0,['Write inventory down to NRV','Deteriorar inventario a VNR']],[0,'IFRS','inv',0,10,['Write inventory down to NRV','Deteriorar inventario a VNR']],
+    [1,'IFRS','inv',5,0,['IFRS: reverse part of the write-down','IFRS: revertir parte del deterioro']],[1,'IFRS','cogs',0,5,['IFRS: reverse part of the write-down','IFRS: revertir parte del deterioro']],
+    [1,'USGAAP','cogs',5,0,['US GAAP: reversal not allowed, cancel it','US GAAP: reversión no permitida, cancelarla']],[1,'USGAAP','inv',0,5,['US GAAP: reversal not allowed, cancel it','US GAAP: reversión no permitida, cancelarla']]],
+ y:['After year 2 the IFRS book carries inventory at 5 below cost, while the US GAAP book keeps it at 10 below. Nothing was deleted and nothing was posted twice: the US GAAP book is the IFRS book plus one correcting entry.','Después del año 2 el libro IFRS lleva el inventario 5 por debajo del costo, mientras el libro US GAAP lo mantiene 10 por debajo. No se borró nada ni se registró dos veces: el libro US GAAP es el libro IFRS más un asiento correctivo.']},
+{n:['Land at fair value (US GAAP and tax)','Terreno a valor razonable (US GAAP e impuestos)'],
+ w:['One event, three answers. We hold land as an investment and it rises from 300 to 360. With the IAS 40 fair value model, IFRS records the gain now. US GAAP treats it as property at cost, so there is no gain. Australian tax also waits: a capital gain normally arises when the land is sold (CGT event A1).','Un solo hecho, tres respuestas. Tenemos un terreno como inversión y sube de 300 a 360. Con el modelo de valor razonable de la NIC 40, IFRS registra la ganancia ahora. US GAAP lo trata como propiedad al costo, sin ganancia. El impuesto australiano también espera: la ganancia de capital normalmente surge cuando se vende el terreno (evento A1 de CGT).'],
+ st:S(['Year 1: buy','Año 1: compra'],['Year 2: value rises','Año 2: sube el valor'],['Year 3: sell','Año 3: venta']),
+ L:[[0,'IFRS','ip',300,0,['Buy land','Compra del terreno']],[0,'IFRS','bank',0,300,['Buy land','Compra del terreno']],
+    [1,'IFRS','ip',60,0,['Fair value gain','Ganancia por valor razonable']],[1,'IFRS','gain',0,60,['Fair value gain','Ganancia por valor razonable']],
+    [1,'USGAAP','gain',60,0,['US GAAP: stay at cost','US GAAP: se queda al costo']],[1,'USGAAP','ip',0,60,['US GAAP: stay at cost','US GAAP: se queda al costo']],
+    [1,'TAX','gain',60,0,['Tax: not until it is sold','Impuestos: no hasta la venta']],[1,'TAX','ip',0,60,['Tax: not until it is sold','Impuestos: no hasta la venta']],
+    [2,'IFRS','bank',360,0,['Sold for 360','Vendido por 360']],[2,'IFRS','ip',0,360,['Sold for 360','Vendido por 360']],
+    [2,'USGAAP','ip',60,0,['US GAAP: gain on sale','US GAAP: ganancia en la venta']],[2,'USGAAP','gain',0,60,['US GAAP: gain on sale','US GAAP: ganancia en la venta']],
+    [2,'TAX','ip',60,0,['Tax: gain on sale','Impuestos: ganancia en la venta']],[2,'TAX','gain',0,60,['Tax: gain on sale','Impuestos: ganancia en la venta']]],
+ y:['The total gain is 60 in every book. IFRS shows it in Year 2. US GAAP and tax show it in Year 3, when the land is sold.','La ganancia total es 60 en todos los libros. IFRS la muestra en el Año 2. US GAAP e impuestos la muestran en el Año 3, cuando se vende el terreno.']}];
+const V=[['IFRS',['IFRS'],'IFRS (principal book)','IFRS (libro principal)'],['USGAAP',['IFRS','USGAAP'],'US GAAP = IFRS + USGAAP','US GAAP = IFRS + USGAAP'],['TAX',['IFRS','TAX'],'Tax = IFRS + TAX','Impuestos = IFRS + TAX']];
+const q=id=>document.getElementById(id);
+const sp=(a,b)=>`<span lang="en">${a}</span><span lang="es">${b}</span>`;
+let ex=0,vw=0,st=0;
+/* profit reconciliation, built from the same journal lines */
+{
+const P=['am','rd','cogs','gain','ecl','lv','ent'],R=[[0,0],[1,0],[2,0],[3,0],[4,1],[5,1]],pos=n=>n?(n<0?'('+(-n)+')':''+n):'–';
+const pf=(i,s,k)=>EX[i].L.filter(l=>l[0]===s&&l[1]===k&&P.includes(l[2])).reduce((t,l)=>t+l[4]-l[3],0);
+const t=[500,0,0];let o=`<thead><tr><th>${sp('One year, A$ thousands','Un año, miles de A$')}</th><th class="n">IFRS</th><th class="n">USGAAP ${sp('entries','asientos')}</th><th class="n">TAX ${sp('entries','asientos')}</th></tr></thead><tbody><tr><td>${sp('Trading profit, same in every book','Utilidad operativa, igual en todos los libros')}</td><td class="n">500</td><td class="n">–</td><td class="n">–</td></tr>`;
+R.forEach(([i,s])=>{const v=['IFRS','USGAAP','TAX'].map(k=>pf(i,s,k));v.forEach((x,j)=>t[j]+=x);o+=`<tr><td>${sp(EX[i].n[0].replace(/ \(.*/,''),EX[i].n[1].replace(/ \(.*/,''))}</td>${v.map(x=>`<td class="n">${pos(x)}</td>`).join('')}</tr>`});
+o+=`<tr class="tot"><td>${sp('Total of each column','Total de cada columna')}</td>${t.map(x=>`<td class="n">${pos(x)}</td>`).join('')}</tr><tr class="tot"><td>${sp('Profit reported in each book','Utilidad reportada en cada libro')}</td><td class="n">IFRS ${t[0]}</td><td class="n">US GAAP ${t[0]+t[1]}</td><td class="n">${sp('Tax','Fiscal')} ${t[0]+t[2]}</td></tr>`;
+q('bkr').innerHTML=o+'</tbody>';
+}
+const fmt=n=>n?String(n):'';
+const draw=()=>{
+ const e=EX[ex],view=V[vw][1];
+ q('bkex').innerHTML=EX.map((x,i)=>`<button role="tab" aria-selected="${i===ex}" data-k="ex" data-i="${i}">${sp(x.n[0],x.n[1])}</button>`).join('');
+ q('bkv').innerHTML=V.map((x,i)=>`<button role="tab" aria-selected="${i===vw}" data-k="v" data-i="${i}">${sp(x[2],x[3])}</button>`).join('');
+ q('bks').innerHTML=e.st.map((x,i)=>`<button role="tab" aria-selected="${i===st}" data-k="s" data-i="${i}">${sp(x.en,x.es)}</button>`).join('');
+ q('bkt').innerHTML=sp(e.n[0],e.n[1]);
+ q('bkw').innerHTML=sp(e.w[0],e.w[1]);
+ const inc=l=>l[0]<=st&&view.includes(l[1]);
+ let h=`<thead><tr><th>${sp('When','Cuándo')}</th><th>${sp('Account','Cuenta')}</th><th>BOOK</th><th class="n">Dr</th><th class="n">Cr</th></tr></thead><tbody>`;
+ e.L.filter(l=>l[0]<=st).forEach(l=>{h+=`<tr class="${view.includes(l[1])?'':'off'}"><td>${sp(e.st[l[0]].en,e.st[l[0]].es)}</td><td>${sp(A[l[2]][0],A[l[2]][1])}<br><small>${sp(l[5][0],l[5][1])}</small></td><td><span class="tag t-${l[1]}">${l[1]}</span></td><td class="n">${fmt(l[3])}</td><td class="n">${fmt(l[4])}</td></tr>`});
+ q('bkj').innerHTML=h+'</tbody>';
+ const bal={};e.L.filter(inc).forEach(l=>{bal[l[2]]=(bal[l[2]]||0)+l[3]-l[4]});
+ let b=`<thead><tr><th>${sp('Account','Cuenta')}</th><th class="n">Dr</th><th class="n">Cr</th></tr></thead><tbody>`,D=0,C=0;
+ Object.keys(A).filter(k=>bal[k]!==undefined).forEach(k=>{const v=bal[k];if(v>0)D+=v;if(v<0)C-=v;b+=`<tr><td>${sp(A[k][0],A[k][1])}</td><td class="n">${v>0?v:''}</td><td class="n">${v<0?-v:''}</td></tr>`});
+ b+=`<tr class="tot"><td>${sp('Total','Total')} ${D===C?'✓':'✗'}</td><td class="n">${D}</td><td class="n">${C}</td></tr>`;
+ q('bkb').innerHTML=b+'</tbody>';
+ q('bky').innerHTML=sp(e.y[0],e.y[1]);
+};
+document.getElementById('books').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const i=+b.dataset.i;
+ if(b.dataset.k==='ex'){ex=i;st=ex<3?0:Math.min(1,EX[ex].st.length-1)}else if(b.dataset.k==='v')vw=i;else st=i;draw()});
+st=0;vw=2;draw();
 }
 /* scroll progress */
 {const pg=document.getElementById('pg');const f=()=>{const d=document.documentElement;const m=d.scrollHeight-d.clientHeight;pg.style.width=(m>0?d.scrollTop/m*100:0)+'%'};addEventListener('scroll',f,{passive:true});f()}
