@@ -14,7 +14,7 @@ h2{margin:0 0 4px;font-size:18px}p.s{margin:0 0 14px;color:var(--mute)}
 .prompt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:13.5px;white-space:pre-wrap}
 .btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;color:#fff;background:linear-gradient(100deg,var(--blue),var(--vio))}
 .btn.alt{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .st{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;gap:8px;color:var(--mute)}
 .st i{font-style:normal;font-weight:800;flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--soft);color:var(--ink)}
 .st.on{color:var(--ink);border-color:var(--blue)}.st.done{color:var(--ink)}.st.done i{background:var(--ok);color:#fff}
@@ -45,7 +45,7 @@ code{font:600 12px ui-monospace,Menlo,monospace}
 <section id="p1" hidden>
  <h2>Matching setup</h2><p class="s">Two files go in: the Business Central ledger lines and the normalized bank file. The rules are plain-language statements I wrote as an accountant. Switch them on and off, then see the effect on the Results tab.</p>
  <div class="two">
-  <div class="card"><h3>Sources</h3><p style="margin:4px 0"><b>File 1:</b> Business Central, clearing account (6 ledger lines)</p><p style="margin:4px 0"><b>File 2:</b> Normalized bank file (6 bank lines)</p><p class="s" style="margin:8px 0 0">Both files carry the same columns after step 11: date, amount, reference, tenant, property.</p></div>
+  <div class="card"><h3>Sources</h3><p style="margin:4px 0"><b>File 1:</b> Business Central, clearing account (6 ledger lines)</p><p style="margin:4px 0"><b>File 2:</b> Normalized bank file (6 bank lines)</p><p class="s" style="margin:8px 0 0">Both files carry the same columns after step 9: date, amount, reference, tenant, property.</p></div>
   <div class="card"><h3>Matching rules</h3><div id="rules"></div></div>
  </div>
 </section>
@@ -61,7 +61,7 @@ code{font:600 12px ui-monospace,Menlo,monospace}
 <p class="foot">Context: on the real month-end the same logic ran on about 1,240 clearing lines, with roughly 99% matched automatically and the rest sent to a person as exceptions (figures illustrative).</p>
 <script>
 const $=id=>document.getElementById(id);
-const STEPS=['Pull open lines from the GL accounts','Keep open, unmatched items','Classify the source','Clean the description','Find the tenant','Find the property','Standardise dates','Standardise amounts','Build the unique reference','Check the reference is unique','Add property and entity columns','Validate and hand over'];
+const STEPS=['Pull open lines from the GL accounts','Classify the source','Clean the description','Find the tenant','Find the property','Standardise dates and amounts','Build the unique reference','Check the reference is unique','Add property and entity columns','Validate and hand over'];
 const BANK=[
 {id:'B1',src:'Direct debit',raw:'DD 1204 RENT CLR J SMITH 12 OAK ST',amt:412.5,d:4,ref:'DD-20261204-T0152-P031',tn:'J Smith',tid:'T0152',prop:'12 Oak St'},
 {id:'B2',src:'Direct debit',raw:'DD 1204 RENT CLR A BROWN 3 PINE AVE',amt:380,d:4,ref:'DD-20261204-T0177-P012',tn:'A Brown',tid:'T0177',prop:'3 Pine Ave'},
@@ -82,7 +82,7 @@ const money=n=>n.toLocaleString('en-AU',{minimumFractionDigits:2});
 let stp=-1,timer=null,tab=0;
 function drawSteps(){ $('steps').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<stp?'done':i===stp?'on':''}"><i>${i<stp?'✓':i+1}</i>${s}</div>`).join('');
  const done=stp>=STEPS.length;
- $('tn').innerHTML=`<thead><tr><th>Source</th><th>Raw bank text</th><th class="n">Amount</th><th>Tenant</th><th>Property</th><th>Unique payment reference</th></tr></thead><tbody>`+BANK.map(b=>`<tr><td>${b.src}</td><td><code>${b.raw}</code></td><td class="n">${money(b.amt)}</td><td>${stp>=5?b.tn:'…'}</td><td>${stp>=6?b.prop:'…'}</td><td><code>${stp>=9?b.ref:'…'}</code></td></tr>`).join('')+'</tbody>'; }
+ $('tn').innerHTML=`<thead><tr><th>Source</th><th>Raw bank text</th><th class="n">Amount</th><th>Tenant</th><th>Property</th><th>Unique payment reference</th></tr></thead><tbody>`+BANK.map(b=>`<tr><td>${b.src}</td><td><code>${b.raw}</code></td><td class="n">${money(b.amt)}</td><td>${stp>=4?b.tn:'…'}</td><td>${stp>=5?b.prop:'…'}</td><td><code>${stp>=7?b.ref:'…'}</code></td></tr>`).join('')+'</tbody>'; }
 function run0(){clearInterval(timer);stp=0;$('run0').disabled=true;drawSteps();timer=setInterval(()=>{stp++;drawSteps();if(stp>=STEPS.length){clearInterval(timer);$('run0').disabled=false}},520)}
 $('run0').onclick=run0;$('rst0').onclick=()=>{clearInterval(timer);stp=-1;$('run0').disabled=false;drawSteps()};
 $('rules').innerHTML=RULES.map(r=>`<label class="rule"><input type="checkbox" data-r="${r[0]}" checked><span>${r[1]}</span></label>`).join('');

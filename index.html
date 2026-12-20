@@ -354,7 +354,7 @@ footer{background:#070d20;color:#9aa6cc}
  .fqn{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
  .fqn small{color:var(--mute);font-size:13px}
  button.fqn{cursor:pointer}button.fqn[aria-pressed=true]{border-color:#2f6bff;background:var(--soft)}
- .fqsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .fqsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
  .fqsteps button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;display:flex;gap:8px}
  .fqsteps button i{font-style:normal;font-weight:800;color:var(--red);flex:none}
  .fqsteps button[aria-selected=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);color:#fff;border-color:transparent}.fqsteps button[aria-selected=true] i{color:#fff}
@@ -553,7 +553,7 @@ footer{background:#070d20;color:#9aa6cc}
     <div class="fqflow" aria-label="Workflow">
       <div class="fqn"><b>Business Central</b><small><span lang="en">Specific GL accounts</span><span lang="es">Cuentas contables específicas</span></small></div>
       <i aria-hidden="true">→</i>
-      <button type="button" class="fqn fqb" data-tab="0"><b><span lang="en">Agent 1: Normalization</span><span lang="es">Agente 1: Normalización</span></b><small><span lang="en">12 steps · unique payment reference</span><span lang="es">12 pasos · referencia de pago única</span></small></button>
+      <button type="button" class="fqn fqb" data-tab="0"><b><span lang="en">Agent 1: Normalization</span><span lang="es">Agente 1: Normalización</span></b><small><span lang="en">10 steps · unique payment reference</span><span lang="es">10 pasos · referencia de pago única</span></small></button>
       <i aria-hidden="true">→</i>
       <button type="button" class="fqn fqb" data-tab="1"><b><span lang="en">Agent 2: AI matching</span><span lang="es">Agente 2: Conciliación con IA</span></b><small><span lang="en">My matching rules · up to 99% matched</span><span lang="es">Mis reglas de conciliación · hasta 99% conciliado</span></small></button>
       <i aria-hidden="true">→</i>
@@ -562,10 +562,10 @@ footer{background:#070d20;color:#9aa6cc}
     <div class="phbody fqbody">
       <div id="fqp0">
         <h3><span lang="en">Agent 1: from raw ledger lines to one clean, unique payment reference</span><span lang="es">Agente 1: de líneas contables crudas a una referencia de pago limpia y única</span></h3>
-        <p class="lead"><span lang="en">It pulls the lines from the chosen GL accounts, then runs twelve steps I defined. Click a step.</span><span lang="es">Extrae las líneas de las cuentas elegidas y ejecuta doce pasos que yo definí. Haz clic en un paso.</span></p>
+        <p class="lead"><span lang="en">It pulls the lines from the chosen GL accounts, then runs ten steps I defined. Click a step.</span><span lang="es">Extrae las líneas de las cuentas elegidas y ejecuta diez pasos que yo definí. Haz clic en un paso.</span></p>
         <div class="fqsteps" id="fqs" role="tablist"></div>
         <p class="bkwhy" id="fqsd"></p>
-        <h4 style="margin:18px 0 8px"><span lang="en">Step 9 in action: the reference depends on the source</span><span lang="es">El paso 9 en acción: la referencia depende del origen</span></h4>
+        <h4 style="margin:18px 0 8px"><span lang="en">Step 7 in action: the reference depends on the source</span><span lang="es">El paso 7 en acción: la referencia depende del origen</span></h4>
         <div class="bkrow" id="fqsrc" role="tablist"></div>
         <div class="fqref" id="fqref"></div>
       </div>
@@ -858,14 +858,12 @@ setLang(saved==='es'?'es':'en');
 const $=id=>document.getElementById(id);
 const sp=(a,b)=>`<span lang="en">${a}</span><span lang="es">${b}</span>`;
 const S=[
-['Pull the lines','Extraer las líneas','Pulls entries from the selected clearing GL accounts in Business Central.','Extrae los asientos de las cuentas de compensación elegidas en Business Central.'],
-['Keep open items','Dejar partidas abiertas','Keeps only open, unmatched lines for the period.','Deja solo las líneas abiertas y sin conciliar del periodo.'],
+['Pull the open lines','Extraer las líneas abiertas','Pulls the open, unmatched entries for the period from the selected clearing GL accounts in Business Central.','Extrae las partidas abiertas y sin conciliar del periodo de las cuentas de compensación elegidas en Business Central.'],
 ['Classify the source','Clasificar el origen','Tags each line as direct debit, bulk payment, direct transfer or other.','Marca cada línea como débito directo, pago masivo, transferencia directa u otro.'],
 ['Clean the text','Limpiar el texto','Removes bank codes, extra spaces and inconsistent capitals from descriptions.','Quita códigos bancarios, espacios sobrantes y mayúsculas inconsistentes en las descripciones.'],
 ['Find the payer','Identificar al pagador','Extracts the tenant or payer identifier from the description.','Extrae el identificador del inquilino o pagador desde la descripción.'],
 ['Find the property','Identificar la propiedad','Extracts the property code, so it can be used as a dimension.','Extrae el código de propiedad, para usarlo como dimensión.'],
-['Standardise dates','Estandarizar fechas','Puts posting and value dates in one format.','Pone las fechas de registro y de valor en un solo formato.'],
-['Standardise amounts','Estandarizar montos','Aligns signs and decimals so debits and credits compare correctly.','Alinea signos y decimales para que débitos y créditos se comparen bien.'],
+['Standardise dates and amounts','Estandarizar fechas y montos','Puts dates in one format and aligns signs and decimals so debits and credits compare correctly.','Pone las fechas en un solo formato y alinea signos y decimales para que débitos y créditos se comparen bien.'],
 ['Build the reference','Construir la referencia','Builds a unique payment reference using the rule for that source (see below).','Construye una referencia de pago única con la regla de ese origen (ver abajo).'],
 ['Check it is unique','Verificar que sea única','Adds a suffix if two lines would get the same reference.','Agrega un sufijo si dos líneas recibirían la misma referencia.'],
 ['Add the dimensions','Agregar las dimensiones','Writes property and entity as separate columns for the matching rules.','Escribe propiedad y entidad en columnas separadas para las reglas de conciliación.'],
