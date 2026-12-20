@@ -340,6 +340,15 @@ footer{background:#070d20;color:#9aa6cc}
  .bkt tr.tot td{font-weight:800;background:var(--soft)}
  .bkwhy{margin:0;padding:12px 16px;border-radius:14px;background:var(--soft);font-size:14.5px}
  @media(max-width:900px){.bkgrid{grid-template-columns:minmax(0,1fr)}.bktabs{grid-template-columns:minmax(0,1fr)}}
+ .hcgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+ .hcdemo{display:flex;flex-direction:column;gap:14px}
+ .hcctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center}
+ .hcctl label{font-size:14.5px}.hcctl input{width:100%;accent-color:#2f6bff}
+ .hcbars .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:14px}
+ .hcbars .trk{background:var(--soft);border-radius:8px;height:30px;position:relative;overflow:hidden}
+ .hcbars .fill{position:absolute;top:0;bottom:0;left:0;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+ .hcbars .cap{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+ @media(max-width:900px){.hcgrid{grid-template-columns:minmax(0,1fr)}.hcbars .row{grid-template-columns:minmax(0,1fr)}.hcctl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -477,6 +486,31 @@ footer{background:#070d20;color:#9aa6cc}
     </div>
     <div class="phwin"><b><span lang="en">In professional terms</span><span lang="es">En términos profesionales</span></b><span lang="en">Multi-GAAP (multi-book) accounting design: chart-of-accounts and dimension design, GAAP conversion adjustments (IFRS to US GAAP and to local tax), statutory, group and tax reporting from one ledger. It is a design, not a switch you turn on.</span><span lang="es">Diseño contable multi-GAAP (multilibro): diseño del plan de cuentas y de dimensiones, ajustes de conversión (de IFRS a US GAAP y a normativa fiscal local), reportes estatutarios, de grupo y fiscales desde un solo libro mayor. Es un diseño, no un interruptor que se activa.</span></div>
     <p class="smallnote"><span lang="en">Amounts are illustrative (A$ thousands). Accounting treatments are simplified for explanation and are general information, not advice. Each example shows one difference only, before deferred tax. Sources: IAS 2, IAS 19, IAS 38, IAS 40 and IFRS 9; KPMG, IFRS compared to US GAAP (2021); Income Tax Assessment Act 1997 (Australia), sections 25-35, 26-10, 32-5 and 104-10; ATO ruling TR 92/18. Dimension features: Microsoft Learn, "Work with dimensions" and "Analyze data by dimensions" (Dynamics 365 Business Central; dimensions work the same way in NAV).</span><span lang="es">Los montos son ilustrativos (miles de A$). Los tratamientos contables están simplificados para explicar y son información general, no asesoría. Cada ejemplo muestra una sola diferencia, antes de impuesto diferido. Fuentes: NIC 2, NIC 19, NIC 38, NIC 40 y NIIF 9; KPMG, IFRS compared to US GAAP (2021); Income Tax Assessment Act 1997 (Australia), secciones 25-35, 26-10, 32-5 y 104-10; resolución TR 92/18 de la ATO. Funciones de dimensiones: Microsoft Learn, «Work with dimensions» y «Analyze data by dimensions» (Dynamics 365 Business Central; las dimensiones funcionan igual en NAV).</span></p>
+  </div>
+</section>
+<section class="band" id="budget">
+  <div class="wrap">
+    <h2><span lang="en">Keeping a Home Care Package inside its budget: Xero plus ApprovalMax</span><span lang="es">Mantener un paquete de atención domiciliaria dentro de su presupuesto: Xero y ApprovalMax</span></h2>
+    <p class="mute"><span lang="en">At Farris Care Services, participants sometimes spent more than their monthly package budget, and the government pays a claim only up to the funds available. I found the tool and designed the control: every invoice is checked against the participant's budget before it is approved, so we claim what the package can pay and carry the rest to the next month. Move the slider to see it work.</span><span lang="es">En Farris Care Services, los participantes a veces gastaban más que el presupuesto mensual de su paquete, y el gobierno paga una reclamación solo hasta los fondos disponibles. Encontré la herramienta y diseñé el control: cada factura se compara con el presupuesto del participante antes de aprobarse, así reclamamos lo que el paquete puede pagar y trasladamos el resto al mes siguiente. Mueve el control para verlo.</span></p>
+    <div class="hcgrid">
+      <div class="bkc"><i>1</i><b><span lang="en">Budget per participant</span><span lang="es">Presupuesto por participante</span></b><span lang="en">The monthly package budget is loaded into ApprovalMax, filtered by a Xero tracking category (for example the participant) and account, with a monthly check period.</span><span lang="es">El presupuesto mensual del paquete se carga en ApprovalMax, filtrado por una categoría de seguimiento de Xero (por ejemplo el participante) y cuenta, con periodo de control mensual.</span></div>
+      <div class="bkc"><i>2</i><b><span lang="en">Invoice enters Xero</span><span lang="es">La factura entra a Xero</span></b><span lang="en">Each supplier invoice is entered as a bill in Xero. It waits for approval, and ApprovalMax imports it automatically.</span><span lang="es">Cada factura de proveedor se ingresa como factura de compra en Xero. Queda pendiente de aprobación y ApprovalMax la importa automáticamente.</span></div>
+      <div class="bkc"><i>3</i><b><span lang="en">Budget check before approval</span><span lang="es">Control de presupuesto antes de aprobar</span></b><span lang="en">The approver sees the budget impact live: how much is left after approved bills and bills still waiting. Overspend is caught before it is approved.</span><span lang="es">El aprobador ve el impacto en el presupuesto en vivo: cuánto queda después de las facturas aprobadas y las pendientes. El sobregasto se detecta antes de aprobar.</span></div>
+      <div class="bkc"><i>4</i><b><span lang="en">Claim in arrears, carry the rest</span><span lang="es">Reclamar a mes vencido, trasladar el resto</span></b><span lang="en">We claim the amount the package can pay this month. The part above the budget is held and submitted the next month, when there are funds to claim it against.</span><span lang="es">Reclamamos el monto que el paquete puede pagar este mes. La parte que excede el presupuesto se retiene y se presenta el mes siguiente, cuando hay fondos contra los cuales reclamarla.</span></div>
+    </div>
+    <div class="phbody hcdemo">
+      <div class="hcctl">
+        <label for="hcb"><span lang="en">Monthly package budget</span><span lang="es">Presupuesto mensual del paquete</span>: <b id="hcbv"></b></label>
+        <input type="range" id="hcb" min="500" max="3000" step="50" value="1500">
+        <label for="hci"><span lang="en">Invoices this month</span><span lang="es">Facturas de este mes</span>: <b id="hciv"></b></label>
+        <input type="range" id="hci" min="200" max="4000" step="50" value="2100">
+      </div>
+      <div class="hcbars" id="hcbars"></div>
+      <div class="hctable"><table class="bkt" id="hct"></table></div>
+      <p class="bkwhy" id="hcw"></p>
+    </div>
+    <div class="phwin"><b><span lang="en">In professional terms</span><span lang="es">En términos profesionales</span></b><span lang="en">Preventive budget control and approval workflow design: choosing and integrating a tool (ApprovalMax with Xero), approval rules and budget limits, funding-claim reconciliation, and managing claim timing so a funder cap does not become a loss.</span><span lang="es">Control presupuestario preventivo y diseño de flujos de aprobación: elección e integración de una herramienta (ApprovalMax con Xero), reglas de aprobación y límites de presupuesto, conciliación de reclamaciones de financiamiento y gestión del momento de la reclamación para que el tope del financiador no se convierta en pérdida.</span></div>
+    <p class="smallnote"><span lang="en">Amounts are invented. Home Care Packages are claimed in arrears for services already delivered, and payment is capped at the participant's available funds (Department of Health, Improved Payment Arrangements). Since 1 November 2025 the Support at Home program replaced Home Care Packages. ApprovalMax budget checking: Xero and ApprovalMax help pages. The final claim treatment of any carried-over amount depends on the funder's rules at the time.</span><span lang="es">Los montos son inventados. Los paquetes de atención domiciliaria se reclaman a mes vencido por servicios ya prestados, y el pago tiene como tope los fondos disponibles del participante (Departamento de Salud, Improved Payment Arrangements). Desde el 1 de noviembre de 2025 el programa Support at Home reemplazó los paquetes. Control de presupuesto de ApprovalMax: páginas de ayuda de Xero y ApprovalMax. El tratamiento final de cualquier monto trasladado depende de las reglas del financiador en ese momento.</span></p>
   </div>
 </section>
 <section class="band" id="experience" style="padding-top:0">
@@ -674,7 +708,8 @@ const jobs=[
 ["Advisory", "Go-to person for financial analysis and funding claim reconciliation; helped prepare and monitor annual budgets for aged care recipients.", "Referente en análisis financiero y conciliación de reclamaciones de fondos; apoyé la preparación y el seguimiento de presupuestos anuales de personas en cuidado de mayores."],
 ["Reporting", "Monthly financial statements (P&L, balance sheet and cash flow), quarterly and annual reports, and monthly cost variance analysis; supported the external audit.", "Estados financieros mensuales (resultados, balance y flujo de caja), reportes trimestrales y anuales, y análisis mensual de variaciones de costos; apoyo a la auditoría externa."],
 ["Compliance", "Owned AP, AR and bank reconciliations; prepared quarterly BAS, reconciled payroll tax and WorkCover, and supported the income tax return.", "Responsable de cuentas por pagar, por cobrar y conciliaciones bancarias; preparé el BAS trimestral, concilié payroll tax y WorkCover, y apoyé la declaración de renta."],
-["Controls", "Reviewed and implemented financial policies; calculated fixed asset depreciation and amortisation.", "Revisé e implementé políticas financieras; calculé depreciación de activos fijos y amortizaciones."]]],
+["Controls", "Reviewed and implemented financial policies; calculated fixed asset depreciation and amortisation.", "Revisé e implementé políticas financieras; calculé depreciación de activos fijos y amortizaciones."],
+["Budget control", "Found and set up ApprovalMax connected to Xero so every Home Care Package invoice was checked against the participant's budget before approval; claimed up to the funds available and carried any overspend to the next month's claim.", "Encontré e implementé ApprovalMax conectado a Xero para que cada factura de paquetes de atención domiciliaria se comparara con el presupuesto del participante antes de aprobarse; reclamé hasta los fondos disponibles y trasladé el sobregasto a la reclamación del mes siguiente."]]],
 ["Sep 2022 – Feb 2023","sep 2022 – feb 2023","Assistant Accountant","Asistente Contable","Study First Group · Melbourne",[
 ["Close", "Ran month-end close, balance sheet and bank reconciliations, and oversaw AP and AR.", "Cierre mensual, conciliaciones de balance y bancarias, y supervisión de cuentas por pagar y cobrar."],
 ["Controls", "Improved accounting policies and systems, and helped control the purchasing process.", "Mejoré políticas contables y sistemas, y apoyé el control del proceso de compras."],
@@ -720,7 +755,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const bi=(en,es)=>`<span lang="en">${esc(en)}</span><span lang="es">${esc(es)}</span>`;
 document.getElementById('areas').innerHTML=areas.map(a=>`<article><h3>${bi(a[0],a[1])}</h3><p>${bi(a[2],a[3])}</p></article>`).join('');
 document.getElementById('rows').innerHTML=ledger.map(r=>`<tr><td class="y">${r[0]}</td><td class="p">${esc(r[1])}</td><td>${bi(r[2],r[3])}</td><td>${bi(r[4],r[5])}</td></tr>`).join('');
-const jobTags=[['D365 Business Central','FloQast','Power BI','Power Platform','Team leadership'],['IFRS 15','NDIS','Aged care','BAS','Audit support'],['AP / AR','BAS','Month-end close'],['Income tax','IFRS','Deferred tax','Tax provision'],['Microsoft NAV','Training','Dashboards'],['IAS 12','SAP BPC','GPFS','Consolidation'],['SEVEN ERP','IFRS','Requirements design'],['SAP R/3','Budgets'],['SAP Business One','SAP BPC','Intercompany'],['General ledger','Fixed assets'],['Full ledger','Construction']];
+const jobTags=[['D365 Business Central','FloQast','Power BI','Power Platform','Team leadership'],['IFRS 15','NDIS','Aged care','ApprovalMax','Xero','BAS','Audit support'],['AP / AR','BAS','Month-end close'],['Income tax','IFRS','Deferred tax','Tax provision'],['Microsoft NAV','Training','Dashboards'],['IAS 12','SAP BPC','GPFS','Consolidation'],['SEVEN ERP','IFRS','Requirements design'],['SAP R/3','Budgets'],['SAP Business One','SAP BPC','Intercompany'],['General ledger','Fixed assets'],['Full ledger','Construction']];
 document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job${i===0?' now':''}"><div><div class="when">${bi(j[0],j[1])}</div><div class="org">${esc(j[4])}</div>${i===0?'<span class="nowpill">'+bi('Now','Ahora')+'</span>':''}</div><div><h3>${bi(j[2],j[3])}</h3><ul>${j[5].map(b=>`<li><b>${esc(b[0])}</b> ${bi(b[1],b[2])}</li>`).join('')}</ul><div class="jt">${(jobTags[i]||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div>`).join('');
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><h3>${bi(s[0],s[1])}</h3><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 document.getElementById('skillset').innerHTML=`<h2>${bi('Systems & skills','Sistemas y habilidades')}</h2>`+skills.map(s=>`<h3>${bi(s[0],s[1])}</h3><ul class="chips">${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
@@ -1008,6 +1043,25 @@ const draw=()=>{
 document.getElementById('books').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const i=+b.dataset.i;
  if(b.dataset.k==='ex'){ex=i;st=ex<3?0:Math.min(1,EX[ex].st.length-1)}else if(b.dataset.k==='v')vw=i;else st=i;draw()});
 st=0;vw=2;draw();
+}
+/* HCP budget control demo */
+{
+const $=id=>document.getElementById(id),m=n=>'A$'+n.toLocaleString('en-AU');
+const sp=(a,b)=>`<span lang="en">${a}</span><span lang="es">${b}</span>`;
+const draw=()=>{
+ const B=+$('hcb').value,I=+$('hci').value;
+ $('hcbv').textContent=m(B);$('hciv').textContent=m(I);
+ const claim=Math.min(I,B),carry=Math.max(0,I-B),max=Math.max(B,I,1);
+ const bar=(v,c,l)=>`<div class="row"><span>${l}</span><div class="trk"><div class="fill" style="width:${Math.max(2,v/max*100)}%;background:${c}">${m(v)}</div><div class="cap" style="left:calc(${B/max*100}% - 1px)" title="budget"></div></div></div>`;
+ $('hcbars').innerHTML=bar(I,'#7c3aed',sp('Invoices received','Facturas recibidas'))+bar(claim,'#2f6bff',sp('Approved and claimed','Aprobado y reclamado'))+bar(carry,'#c27a00',sp('Carried to next month','Trasladado al mes siguiente'));
+ $('hct').innerHTML=`<thead><tr><th>${sp('Step','Paso')}</th><th class="n">${sp('Amount','Monto')}</th></tr></thead><tbody>
+ <tr><td>${sp('Invoices this month','Facturas de este mes')}</td><td class="n">${m(I)}</td></tr>
+ <tr><td>${sp('Budget available','Presupuesto disponible')}</td><td class="n">${m(B)}</td></tr>
+ <tr><td>${sp('Approved and claimed this month','Aprobado y reclamado este mes')}</td><td class="n">${m(claim)}</td></tr>
+ <tr class="tot"><td>${sp('Held and submitted next month','Retenido y presentado el mes siguiente')}</td><td class="n">${m(carry)}</td></tr></tbody>`;
+ $('hcw').innerHTML=carry===0?sp('Everything fits the budget: all invoices are approved and claimed in the month.','Todo cabe en el presupuesto: todas las facturas se aprueban y reclaman en el mes.'):sp(`Invoices exceed the budget by ${m(carry)}. The claim stops at ${m(claim)}, because payment is capped at the available funds. The ${m(carry)} is held and submitted next month, once there is budget to claim it against.`,`Las facturas exceden el presupuesto en ${m(carry)}. La reclamación se detiene en ${m(claim)}, porque el pago tiene como tope los fondos disponibles. Los ${m(carry)} se retienen y se presentan el mes siguiente, cuando haya presupuesto contra el cual reclamarlos.`);
+};
+$('hcb').addEventListener('input',draw);$('hci').addEventListener('input',draw);draw();
 }
 /* scroll progress */
 {const pg=document.getElementById('pg');const f=()=>{const d=document.documentElement;const m=d.scrollHeight-d.clientHeight;pg.style.width=(m>0?d.scrollTop/m*100:0)+'%'};addEventListener('scroll',f,{passive:true});f()}
