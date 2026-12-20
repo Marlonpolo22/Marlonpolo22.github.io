@@ -160,4 +160,14 @@ document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;ui
 $('#mnav').onchange=e=>go(e.target.value);$('#co').onchange=e=>{co=e.target.value;p=PS(co).filter(q=>reg(q).length).at(-1);ui={};draw()};$('#pe').onchange=e=>{p=e.target.value;ui={};draw()};
 $('#run').onclick=()=>{const L=lines(co,p),bad=L.filter(i=>Math.abs(r2(i.g*i.pct/100)-i.pv)>.011);toast(`${L.length} invoice lines recalculated: ${M(sum(L,i=>r2(i.g*i.pct/100)))}. ${bad.length?bad.length+' differences.':'No differences from the stored provision.'}`)};
 const h=location.hash.slice(1);if(V[h])mod=h;draw();
-</script></body></html>
+</script><!-- Visitor stats (GoatCounter, cookie-free). Only runs on the live site. -->
+<script>
+if (location.hostname === 'marlonpolo22.github.io') {
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://marlonpolo.goatcounter.com/count');
+  document.body.appendChild(gc);
+}
+</script>
+</body></html>
