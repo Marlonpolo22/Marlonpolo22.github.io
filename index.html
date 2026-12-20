@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlon Polo</title>
+<meta name="claude:search" content="A personal professional website for a senior finance systems and ERP transformation accountant. Visitors read a career summary, an implementation ledger of ERP programs, experience, services and contact details, in English or Spanish. Styled like an annual report cover in white, black and vermilion. Also known as a portfolio site, online CV or resume site.">
+<meta name="description" content="Marlon Polo, senior finance systems, ERP transformation and group reporting professional in Melbourne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly, modern, light: a calm studio site that still feels alive
+   IDEA soft rounded cards on a warm white page with floating colour glows
+   PICTURE the career chart as a gradient wave climbing to today, programs as bright dots
+   COLOUR warm white, deep ink #17142b, indigo #5b4bff, coral #ff7a59 accent, mint tint
+   TYPE Plus Jakarta Sans 800 headings + Plus Jakarta Sans text
+   LAYOUT hero text left with glowing chart beneath; rounded cards in even grids; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fe,#0a1020);--ink:light-dark(#0b1630,#eef2ff);--mute:light-dark(#55607f,#a9b4d6);--line:light-dark(#dde5f6,#27325c);--red:light-dark(#2750f2,#7fa2ff);--coral:light-dark(#0e9f8e,#2ee6cf);--soft:light-dark(#e6edff,#141f45);--panel:light-dark(#ffffff,#121b3d);--shadow:light-dark(0 12px 34px rgba(20,45,130,.12),0 12px 34px rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+html[data-lang=en] [lang=es]{display:none}
+html[data-lang=es] [lang=en]{display:none}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.big{font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,92px);font-weight:800;margin:0;background:linear-gradient(100deg,var(--red),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:0 0 .5em}
+h3{font-size:19px;font-weight:700;margin:0 0 .35em;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:44ch;color:var(--mute)}
+.mute{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap;max-width:1180px}
+.logo{font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.logo b{color:var(--coral)}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--mute)}
+.links a:hover{background:var(--soft);color:var(--ink)}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{font:700 13px "Plus Jakarta Sans",sans-serif;background:none;color:var(--mute);border:0;padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{padding-bottom:clamp(24px,4vw,48px);position:relative;isolation:isolate;overflow-x:clip}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1}
+.hero::before{width:420px;height:420px;background:var(--red);top:-120px;right:-80px;transform:translate(calc(var(--px,0)*-26px),calc(var(--py,0)*-26px));transition:transform .3s ease-out}
+.hero::after{width:320px;height:320px;background:var(--coral);top:120px;left:-120px;opacity:.28;transform:translate(calc(var(--px,0)*30px),calc(var(--py,0)*30px));transition:transform .3s ease-out}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:var(--red);background:var(--soft);padding:7px 14px;border-radius:999px;margin:0 0 18px}
+.herotop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.avatar{position:relative;width:152px;height:152px;border-radius:50%;margin-bottom:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--coral));color:#fff;font-weight:800;font-size:40px;letter-spacing:-.03em;box-shadow:0 0 0 5px var(--bg),0 0 0 8px var(--coral),var(--shadow);overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--line);background:var(--panel);transition:transform .2s,box-shadow .2s}
+.btn.main{background:linear-gradient(100deg,#2f6bff,#7c3aed);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(47,107,255,.4)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.fig{position:relative;height:clamp(260px,32vw,380px);margin-top:32px;background:var(--panel);border-radius:28px;box-shadow:var(--shadow);padding:0;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:700 13.5px "Plus Jakarta Sans",sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin-top:20px}
+.figs div{padding:20px 20px 22px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow)}
+.big{font-size:clamp(40px,5vw,58px);font-weight:800;display:block;color:var(--red)}
+.figs div>span:not(.big){font-size:14.5px;color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px)}
+.quote{font-weight:700;font-size:clamp(22px,2.6vw,29px);line-height:1.3;letter-spacing:-.02em;background:var(--soft);padding:26px;border-radius:24px;margin:0}
+.soft{background:var(--soft)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid4 article{background:var(--panel);padding:24px 22px;border-radius:22px;box-shadow:var(--shadow)}
+.grid4 article:nth-child(4n+1) h3{color:var(--red)}
+.grid4 article:nth-child(4n+2) h3{color:var(--coral)}
+.grid4 p{font-size:15px;margin:0;color:var(--mute)}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:8px 24px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--line);padding:14px 12px 10px 0}
+td{border-bottom:1px solid var(--line);padding:16px 12px 16px 0;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.y{font-weight:800;font-size:22px;color:var(--red);white-space:nowrap;letter-spacing:-.03em}
+td.p{font-weight:700;white-space:nowrap}
+.job{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);column-gap:48px;row-gap:8px;padding:26px 28px;margin-bottom:14px;background:var(--panel);border-radius:24px;box-shadow:var(--shadow)}
+.when{font-weight:700;white-space:nowrap;color:var(--red)}
+.org{color:var(--mute);font-size:14.5px}
+.job ul{margin:8px 0 0;padding-left:18px}
+.job li{margin-bottom:6px;max-width:72ch;color:var(--mute)}
+.job li b{color:var(--ink);font-weight:700}
+.dark{background:linear-gradient(135deg,#0b1a4d,#1d3fb8 55%,#6d3bdb);color:#f4f1ff;border-radius:36px;margin:0 max(2vw,8px)}
+.dark .lede{color:#cfc9ff}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc{background:rgba(255,255,255,.10);padding:24px;border-radius:22px;backdrop-filter:blur(6px)}
+.svc ul{padding-left:18px;margin:0;color:#dcd7ff;font-size:15px}
+.dark .btn{border-color:rgba(255,255,255,.4);background:transparent;color:#fff}
+.dark .btn.main{background:#fff;color:#0b1a4d;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{background:var(--panel);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
+.creds{list-style:none;padding:0;margin:0}
+.creds li{padding:14px 18px;margin-bottom:10px;background:var(--panel);border-radius:16px;box-shadow:var(--shadow);color:var(--mute);font-size:15px}
+.creds b{display:block;color:var(--ink)}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.card{background:linear-gradient(135deg,#d8402a,#c42068);color:#fff;padding:clamp(28px,4vw,48px);border-radius:28px;box-shadow:0 18px 40px rgba(255,100,100,.3)}
+.card .big{font-size:clamp(34px,4.4vw,52px);color:#fff}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.demo{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:26px}
+.demo h3{margin-bottom:4px}
+.demo .sub{font-size:14.5px;color:var(--mute);margin:0 0 16px}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.amt{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.chips2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.inv{font-size:12.5px;font-weight:700;text-align:center;padding:8px 2px;border-radius:10px;background:var(--soft);color:var(--mute);border:2px solid transparent;font-variant-numeric:tabular-nums;transition:background .25s,color .25s,transform .25s,border-color .25s;white-space:nowrap}
+.inv.on{background:linear-gradient(135deg,#2f6bff,#7c3aed);color:#fff;transform:scale(1.06);border-color:color-mix(in srgb,var(--coral) 70%,transparent)}
+.drow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.var{font-weight:800;font-variant-numeric:tabular-nums}
+.var.ok{color:#067a4c}
+.dbtn{font:700 15px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(100deg,#2f6bff,#7c3aed);color:#fff}
+.dbtn.alt{background:var(--soft);color:var(--ink)}
+.wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:220px;margin-top:6px}
+.wf div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.wf i{display:block;border-radius:10px 10px 4px 4px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.wf b{font-size:12.5px;font-variant-numeric:tabular-nums;margin-bottom:4px;text-align:center;white-space:nowrap}
+.wl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:12px;color:var(--mute);text-align:center;font-weight:600;margin-top:8px}
+.smallnote{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:900px){.demos{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.inv,.wf i{transition:none}.hero::before,.hero::after{transition:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:700 15px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);color:#fff;border-color:transparent}
+.rep{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}.rep .pcv{order:-1}.rtext .rcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}@media(max-width:900px){.rtext .rcols{grid-template-columns:minmax(0,1fr)}}
+.rtext{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:26px}
+.rtext h3{font-size:22px;margin-bottom:10px}
+.rtext h4{margin:20px 0 6px;font-size:13.5px;color:var(--red);font-weight:800;text-transform:none;letter-spacing:0}
+.rtext p,.rtext li{font-size:15.5px;color:var(--mute);max-width:none}
+.rtext ul{padding-left:18px;margin:0}
+.rtext li{margin-bottom:6px}
+.pbi{background:#0f1733;color:#eef2ff;border-radius:26px;box-shadow:0 18px 44px rgba(20,40,120,.3);overflow:hidden}
+.pbh{display:flex;align-items:center;gap:10px;background:#1a2557;padding:12px 18px;font-weight:700;font-size:14px}
+.pbh i{width:10px;height:10px;border-radius:2px;background:#ffd27a;display:inline-block}
+.pbh span:last-child{margin-left:auto;font-weight:600;color:#a9b4d6;font-size:12.5px}
+.pbb{padding:18px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kp div{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px}
+.kp b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,#9db8ff,#2ee6cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kp span{font-size:12.5px;color:#a9b4d6;font-weight:600}
+.rows{display:grid;gap:10px}
+.rw{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13px;font-weight:600;color:#cfd8f6}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.08)}
+.bar i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rw em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:#a9b4d6;font-weight:600}
+.lg s{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;text-decoration:none}
+.tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;color:#cfd8f6}
+.tb th{color:#a9b4d6;border-bottom:1px solid rgba(255,255,255,.16);padding:6px 8px 6px 0;font-size:12px}
+.tb td{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 8px 8px 0}
+.st{font-weight:800;border-radius:999px;padding:2px 10px;font-size:12px;white-space:nowrap}
+@media(max-width:900px){.rep{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rw{grid-template-columns:5.5em minmax(0,1fr) 3em}.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.pbb{padding:14px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.tm{margin-top:22px;padding:18px;border-radius:18px;background:var(--soft)}
+.tmh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.tmh b{font-size:17px;color:var(--ink)}.tmh span{font-size:13px;font-weight:800;color:#067a4c}
+.tmr{display:grid;grid-template-columns:6.2em minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
+.tmr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tbar{height:16px;border-radius:8px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.tbar i{display:block;height:100%;width:0;border-radius:8px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tma{font-size:13px!important;margin:10px 0 0!important}
+@media(prefers-reduced-motion:reduce){.tbar i{transition:none}}
+.pbl{display:flex;background:var(--pbg);color:var(--pri);border-radius:22px;box-shadow:0 18px 44px rgba(20,40,120,.22);overflow-x:auto;font-family:"Segoe UI","Plus Jakarta Sans",system-ui,sans-serif;border:1px solid rgba(0,0,0,.08)}
+.pbs{flex:1;min-width:560px;padding:14px 16px 0}
+.ph{font-weight:700;font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.pbf{display:block;width:100%;height:min(78vh,760px);min-height:520px;border:1px solid rgba(0,0,0,.12);border-radius:18px;background:#e9e9e9;box-shadow:0 18px 44px rgba(20,40,120,.22)}.phint a{color:var(--red)}.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 8px;margin:26px 0 14px;position:relative}
+.phases::before{display:none}
+.ph1{position:relative;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;padding:0;text-align:center}
+.ph1 i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin:0 auto 8px;background:var(--panel);border:3px solid var(--line);font-style:normal;font-weight:800;box-shadow:var(--shadow);transition:transform .2s,background .2s,border-color .2s;position:relative}
+.ph1 span{display:block;font-size:13px;font-weight:700;line-height:1.25}
+.ph1:hover i{transform:scale(1.08)}
+.ph1[aria-selected=true] i{background:linear-gradient(135deg,#2f6bff,#7c3aed);border-color:transparent;color:#fff;transform:scale(1.12)}
+.ph1:focus-visible{outline:3px solid var(--coral);outline-offset:4px;border-radius:12px}
+.phbody{background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:26px 28px;min-height:200px}
+.phbody h3{margin:0 0 6px;font-size:22px}.phbody .lead{color:var(--mute);font-size:16px;margin:0 0 12px}.phbody ul{margin:0;padding-left:20px;color:var(--mute)}.phbody li{margin-bottom:6px}
+.phbody .out{margin-top:14px;display:inline-block;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.phwin{margin-top:16px;background:linear-gradient(135deg,#0b1a4d,#1f3fbf);color:#eef2ff;border-radius:22px;padding:20px 24px;font-size:16px;line-height:1.5}.phwin b{display:block;color:#2ee6cf;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.phases.tx{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:760px){.phases,.phases.tx{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.phint{font-size:12.5px;color:var(--mute);margin:0 0 8px;font-weight:600}
+.sl1{font-size:11.5px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:4px;padding:2px 6px;display:inline-flex;align-items:center;gap:6px;color:#222}
+.sl1 i{font-style:normal;color:#6b6b6b}.sl1 select{border:0;background:transparent;font:inherit;color:inherit;max-width:150px;cursor:pointer}
+.sq{width:100%;box-sizing:border-box;font:inherit;font-size:12px;padding:7px 10px;border:1px solid rgba(0,0,0,.16);border-radius:4px;margin-bottom:10px;background:#fff;color:#222}
+.ptabs button{font:inherit;font-size:11.5px;padding:7px 14px;white-space:nowrap;color:#444;background:none;border:0;cursor:pointer}
+.ptabs button.on{background:#fff;font-weight:700;color:var(--pac);border-top:2px solid var(--pac);margin-top:-1px}
+.kc.kbtn{cursor:pointer}.kc.kbtn:hover,.kc.sel{outline:2px solid var(--pac);outline-offset:-1px}
+.side .nv{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;padding:7px 9px;border-radius:5px;margin-bottom:3px;color:#b9c7de;cursor:pointer}
+.side .nv.on{background:#1B4B8F;color:#fff;font-weight:700}
+.side select{display:block;width:100%;margin-top:3px;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:4px;padding:4px;font:inherit}.side select option{color:#000}
+.side .clr{margin-top:6px;font:inherit;font-size:11px;background:none;border:1px solid rgba(255,255,255,.3);color:#dfe8f6;border-radius:4px;padding:4px 8px;cursor:pointer}
+.scr{max-height:300px;overflow:auto}.scr.tall{max-height:380px}
+.mx.hm th{font-size:10.5px;padding:6px 5px}.hm td.hot{cursor:pointer}.hm td.pick{outline:2px solid #201F1E;outline-offset:-2px}
+.mx .clk{cursor:pointer}.mx .clk:hover td{background:#f1f5fa}
+.key{font-size:11px;color:#6b6b6b;margin:0 0 8px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+.seg{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin-bottom:4px;font-size:11px}.seg>div{display:flex;gap:1px;height:16px}.seg i{color:#fff;font-style:normal;font-size:10px;text-align:center;line-height:16px;border-radius:2px;min-width:14px}
+.dgrid{background:#fff;border-radius:6px;padding:8px;margin-bottom:8px;overflow-x:auto;font-size:10.5px}.dh,.dr{display:grid;grid-template-columns:120px repeat(30,1fr);gap:2px;align-items:center;min-width:560px}.dh b{font-weight:500;color:#777;text-align:center}.dr{margin-top:2px}.dr i,.key i{height:12px;border-radius:2px}
+.dr i.o,.key i.o{background:#107C10}.dr i.x,.key i.x{background:#D13438}.dr i.e,.key i.e{background:#e4e4e4}
+.asof{font-size:12px;font-weight:600;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:4px 10px}
+.sl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sl span{font-size:11.5px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:4px;padding:4px 9px;white-space:nowrap}
+.sl i{font-style:normal;color:#6b6b6b;margin-right:6px}
+.kg{display:grid;gap:8px;margin-bottom:12px}.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kc{background:#fff;border-radius:6px;border-top:3px solid;padding:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kc span{display:block;font-size:11px;color:#6b6b6b}.kc b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:2px}.kc em{display:block;font-style:normal;font-size:10.5px;color:#6b6b6b}
+.tw{background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px;overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:11.5px}
+.mx th{background:var(--pac);color:#fff;text-align:left;font-weight:600;padding:6px 9px;white-space:nowrap}
+.mx td{padding:6px 9px;border-bottom:1px solid #eee;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mx td:not(:first-child){}.mx .neg{color:#D13438;font-weight:600}.mx .fl{color:#D13438;width:1%}
+.mx .tot td{font-weight:700;background:#f4f4f4}.mx .grp td{background:#eef1f6;font-weight:700}
+.sc{font-size:10.5px;font-weight:700;border-radius:3px;padding:2px 7px}
+.hm td{text-align:center}.hm .ok{color:#107C10}.hm .dg{color:#bbb}.hm .hot{font-weight:700;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.5)}
+.ptabs{display:flex;gap:2px;margin:0 -16px;padding:0 16px;background:#e9e9e9;border-top:1px solid #d0d0d0;overflow-x:auto}
+.ptabs span{font-size:11.5px;padding:7px 14px;white-space:nowrap;color:#444}
+.ptabs .on{background:#fff;font-weight:700;color:var(--pac);border-top:2px solid var(--pac);margin-top:-1px}
+.side{width:150px;flex:none;background:linear-gradient(180deg,#0F2440,#16304F);color:#dfe8f6;padding:14px 12px;font-size:11.5px}
+.side b{display:block;color:#fff;font-size:13px;margin-bottom:12px}
+.side u{display:block;text-decoration:none;padding:7px 9px;border-radius:5px;margin-bottom:3px;color:#b9c7de}
+.side u.on{background:#1B4B8F;color:#fff;font-weight:700}
+.side hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:12px 0}
+.side s{display:block;text-decoration:none;margin-bottom:8px;color:#9fb0cc}.side s em{display:block;font-style:normal;background:rgba(255,255,255,.08);border-radius:4px;padding:4px 8px;margin-top:3px;color:#fff}
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-bottom:8px}
+.cb{background:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:8px;font-size:11.5px}
+.cg .cb{margin-bottom:0}.cb>b{display:block;font-size:12px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:130px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.cols i{display:block;border-radius:3px 3px 0 0;min-height:6px}.cols span{font-size:10.5px;color:#6b6b6b;margin-top:4px}.cols em{font-style:normal;font-size:10.5px;font-weight:700}
+.cmb{width:100%;height:120px;display:block}.axis{display:flex;justify-content:space-around;font-size:10.5px;color:#6b6b6b}
+.hb{display:grid;grid-template-columns:2.6em 1fr 3.4em;gap:8px;align-items:center;margin-bottom:5px}.hb>div{background:#eee;border-radius:3px;height:12px;overflow:hidden}.hb i{display:block;height:100%}.hb em{font-style:normal;font-weight:700;text-align:right}
+@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}}
+.total{display:flex;flex-direction:column;gap:4px;background:linear-gradient(135deg,#0b1a4d,#1f3fbf);color:#eef2ff;border-radius:20px;padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.total b{font-size:clamp(17px,2.2vw,22px);letter-spacing:-.02em}.total span{font-size:14px;color:#cfd8f6}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proj{background:var(--panel);padding:28px;border-radius:26px;box-shadow:var(--shadow)}
+.proj.feat{grid-column:1/-1;background:linear-gradient(135deg,#0b1a4d,#1f3fbf);color:#f4f1ff;box-shadow:0 18px 40px rgba(20,50,170,.4)}
+.proj.feat p,.proj.feat li{color:#dcd7ff}
+.proj ul{padding-left:18px;margin:12px 0 0;color:var(--mute);font-size:15px}
+.proj li{margin-bottom:6px}
+.proj p{font-size:15.5px;color:var(--mute)}
+.pill{display:inline-block;font-size:13px;font-weight:700;background:var(--soft);color:var(--red);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.proj.feat .hook{font-size:clamp(19px,2.2vw,24px);font-weight:800;color:#fff;line-height:1.3;margin:6px 0 12px}.proj.feat .ask{margin-top:16px;color:#fff}.proj.feat .ask a{color:#2ee6cf;font-weight:700}.proj .tags{font-size:13px!important;color:#9db8ff!important;margin:10px 0 0;font-weight:600}.proj.feat .pill{background:rgba(255,255,255,.16);color:#fff}
+.notes{margin-top:28px;background:var(--soft);padding:28px;border-radius:26px}
+.notes p{font-size:15.5px}
+.notes b{color:var(--ink)}
+@media(max-width:720px){.projs{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+form{display:grid;gap:12px;background:var(--panel);padding:28px;border-radius:26px;box-shadow:var(--shadow)}
+label{font-weight:700;font-size:14.5px}
+input,textarea,select{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent)}
+.note{font-size:13.5px;color:var(--mute)}
+.done{display:none;background:var(--soft);padding:14px;border-radius:12px}
+.ways{list-style:none;padding:0;margin:0 0 20px}
+.ways li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.herotop,.two,.post,.contact{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:4px}.links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.links a{white-space:nowrap;flex:none}.links{scrollbar-width:none}.links::-webkit-scrollbar{display:none}.dark{margin:0;border-radius:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.grid4{grid-template-columns:minmax(0,1fr)}.scroll{padding:8px 16px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn:hover{transition:none;transform:none}#mass{animation:none!important}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;z-index:9;font-weight:700}
+.skip:focus{left:12px}
+.herotop>*{animation:up .7s ease-out both}.herotop>*:nth-child(2){animation-delay:.12s}
+.fig{animation:up .8s .2s ease-out both}
+.grid4 article,.proj,.job,.figs div{transition:transform .25s,box-shadow .25s}
+.grid4 article:hover,.proj:hover,.job:hover,.figs div:hover{transform:translateY(-4px)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.herotop>*,.fig{animation:none}.grid4 article,.proj,.job,.figs div{transition:none}.grid4 article:hover,.proj:hover,.job:hover,.figs div:hover{transform:none}}
+/* dark navy bands */
+nav{background:rgba(8,14,36,.88);--ink:#eef2ff;--mute:#a9b4d6;--soft:rgba(255,255,255,.10);--panel:#1a2557;--coral:#2ee6cf;--red:#7fa2ff;--line:rgba(255,255,255,.14);color:var(--ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.hero{--bg:#0a1128;--ink:#eef2ff;--mute:#b3bddc;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.10);--red:#86a8ff;--coral:#2ee6cf;--shadow:none;color:var(--ink);background:radial-gradient(1100px 560px at 82% -8%,rgba(47,107,255,.5),transparent 62%),radial-gradient(800px 520px at -8% 45%,rgba(124,58,237,.42),transparent 62%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px,#0a1128}
+.hero .fig,.hero .figs div{border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.hero .btn{color:var(--ink)}
+.hero h1{background:linear-gradient(100deg,#9db8ff,#2ee6cf 70%,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .big{background:linear-gradient(100deg,#9db8ff,#2ee6cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .avatar{box-shadow:0 0 0 5px #0a1128,0 0 0 8px #ffd27a,0 0 40px rgba(46,230,207,.45)}
+#contact{--bg:#0a1128;--ink:#eef2ff;--mute:#b3bddc;--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.08);--red:#86a8ff;--coral:#2ee6cf;--panel:#131d47;--shadow:none;color:var(--ink);background:radial-gradient(900px 500px at 90% 0%,rgba(47,107,255,.4),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(124,58,237,.35),transparent 60%),#0a1128}
+#contact a{color:#9db8ff}
+footer{background:#070d20;color:#9aa6cc}
+.soft{background:light-dark(linear-gradient(180deg,#e6edff,#f0f4ff),#101a3a)}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#2f6bff,#7c3aed,#2ee6cf,#ffd27a);z-index:20}
+.role{font-weight:800;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.02em;color:#2ee6cf;margin:14px 0 0;min-height:1.3em}
+.caret{display:inline-block;width:3px;height:1em;background:#ffd27a;margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+.avwrap{position:relative;width:152px;margin-bottom:20px}
+.avwrap .avatar{margin-bottom:0}
+.ob{position:absolute;white-space:nowrap;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(8px);animation:float 5s ease-in-out infinite}
+.o1{left:-104px;top:6px}.o2{left:166px;top:-6px;animation-delay:-1.2s}.o3{left:-86px;top:112px;animation-delay:-2.4s}.o4{left:170px;top:122px;animation-delay:-3.4s}
+.marquee{background:#0a1128;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;padding:16px 0}
+.mtrack{display:flex;gap:14px;width:max-content;animation:slide 45s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{color:#dfe6ff;font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.mtrack span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#2ee6cf,#7fa2ff);margin-right:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media(max-width:900px){.ob{display:none}}
+@media(prefers-reduced-motion:reduce){.mtrack,.ob,.caret{animation:none}.marquee{overflow-x:auto}}
+#jobs{position:relative}
+#jobs::before{content:"";position:absolute;z-index:1;top:30px;bottom:30px;left:calc(28px + 14em + 24px);width:4px;border-radius:4px;transform:translateX(-50%);background:linear-gradient(180deg,#2f6bff,#7c3aed 45%,#2ee6cf 80%,#ffd27a)}
+.job{position:relative}
+.job::before{content:"";position:absolute;z-index:2;left:calc(28px + 14em + 24px);top:32px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);background:var(--panel);border:4px solid var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 16%,transparent)}
+.job.now::before{background:#2ee6cf;border-color:#fff;box-shadow:0 0 0 6px rgba(46,230,207,.28);animation:ping 2s ease-out infinite}
+.job.now{box-shadow:0 14px 36px rgba(47,107,255,.22);border:1px solid color-mix(in srgb,var(--red) 35%,transparent)}
+.job h3{font-size:21px}
+.nowpill{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:#06403a;background:#2ee6cf;border-radius:999px;padding:3px 12px}
+.jt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jt span{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--red)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(46,230,207,.5)}100%{box-shadow:0 0 0 14px rgba(46,230,207,0)}}
+@media(max-width:720px){#jobs::before,.job::before{display:none}}
+@media(prefers-reduced-motion:reduce){.job.now::before{animation:none}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ctip{position:absolute;z-index:3;background:#0a1128;color:#eef2ff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.4);font-size:13.5px;line-height:1.45;pointer-events:none}.ctip b{display:block;font-size:14.5px}.ctip em{display:block;font-style:normal;color:#2ee6cf;font-size:12.5px;font-weight:600;margin:2px 0 5px}.ctip p{margin:0;color:#cdd6ee}
+.mk{cursor:pointer}.mk:focus-visible{outline:3px solid #2ee6cf;outline-offset:3px}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ecl{margin-top:18px;background:var(--panel);padding:30px;border-radius:26px;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.ecl .eclh{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.ecl>p{font-size:15.5px;color:var(--mute)}
+.eclapp{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#201F1E;font-family:"Segoe UI","Open Sans",system-ui,sans-serif}
+.eclbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0F2440;color:#fff;padding:10px 14px}
+.eclbar>b{font-size:13px;letter-spacing:.02em}.eclper{margin-left:auto;font-size:12px;color:#b9c7de}
+.ecltabs{display:flex;gap:4px;flex-wrap:wrap}
+.ecltabs button{font:600 12px "Segoe UI",system-ui,sans-serif;background:transparent;color:#b9c7de;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:6px 10px;cursor:pointer}
+.ecltabs button[aria-pressed=true]{background:#1B4B8F;color:#fff;border-color:#1B4B8F}
+.eclbody{overflow-x:auto;max-height:420px}
+.eclt{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.eclt th{position:sticky;top:0;background:#f3f5f9;text-align:right;font-weight:600;color:#444;padding:8px 10px;border-bottom:1px solid #dde2ea;white-space:nowrap}
+.eclt th:first-child,.eclt td:first-child{text-align:left}
+.eclt td{text-align:right;padding:7px 10px;border-bottom:1px solid #eef0f4;white-space:nowrap}
+.eclt tr.cu{cursor:pointer}.eclt tr.cu:hover td,.eclt tr.on td{background:#eef4ff}
+.eclt tr.sub td{background:#fafbfd;color:#555;font-size:12px}.eclt .mon{padding-left:20px}
+.eclt .car{display:inline-block;width:16px;color:#1B4B8F}
+.eclt .ok{color:#107C10;font-weight:600}.eclt .bad{color:#D13438;font-weight:700}.eclt .rc{color:#0b6e63}
+.eclt tr.tot td,.eclt tr.b td{font-weight:700;background:#f3f5f9}.eclt tr.t td{border-top:2px solid #201F1E;border-bottom:3px double #201F1E}
+.eclt.note td:first-child{white-space:normal}.eclt tr.memo td{color:#0b6e63;font-style:italic}
+.eclfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:12px;background:#f8f9fb;border-top:1px solid #dde2ea;color:#444}
+.eclfoot .ok{color:#107C10;font-weight:600}
+@media(max-width:720px){.ecl{padding:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<div id="pg" aria-hidden="true"></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Marlon Polo<b>.</b></a>
+    <div class="links">
+      <a href="#about"><span lang="en">About</span><span lang="es">Perfil</span></a>
+      <a href="#ledger"><span lang="en">Implementations</span><span lang="es">Implementaciones</span></a>
+      <a href="#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
+      <a href="#reporting"><span lang="en">Reporting</span><span lang="es">Reportes</span></a>
+      <a href="#demos"><span lang="en">Demos</span><span lang="es">Demos</span></a>
+      <a href="#projects"><span lang="en">Projects</span><span lang="es">Proyectos</span></a>
+      <a href="#services"><span lang="en">Services</span><span lang="es">Servicios</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="herotop">
+      <div>
+        <p class="tag"><span lang="en">Finance systems · Transformation · Group reporting · AR leadership</span><span lang="es">Sistemas financieros · Transformación · Reporte de grupo · Liderazgo de cartera</span></p>
+        <h1>Marlon Polo</h1>
+        <p class="role"><span id="rot" aria-live="off">Finance systems lead</span><i class="caret"></i></p>
+      </div>
+      <div>
+        <div class="avwrap"><div class="avatar"><span>MP</span><img src="photo.jpg" alt="Marlon Polo" width="152" height="152" onerror="this.remove()"></div><span class="ob o1">D365 BC</span><span class="ob o2">FloQast AI</span><span class="ob o3">IFRS 9</span><span class="ob o4">Power Platform</span></div>
+        <p class="lede"><span lang="en">I've designed and sold the finance system, implemented it, then closed the books on it. Sixteen years across Big 4, an ERP vendor and industry finance, now in Melbourne.</span><span lang="es">He diseñado y vendido el sistema financiero, lo he implementado y luego he cerrado los libros en él. Dieciséis años entre una Big 4, un proveedor de ERP y finanzas corporativas, hoy en Melbourne.</span></p>
+        <div class="cta">
+          <a class="btn main" href="#contact"><span lang="en">Get in touch</span><span lang="es">Contáctame</span></a>
+          <a class="btn" href="#ledger"><span lang="en">See the work</span><span lang="es">Ver el trabajo</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="Career chart from 2009 to today, rising through construction and utilities, an ERP vendor, KPMG and Community Housing, with ERP implementations marked in 2014, 2015, 2016, 2018 and 2025"><svg id="s"></svg></div>
+    <div class="figs">
+      <div><span class="big">16</span><span lang="en">years in finance</span><span lang="es">años en finanzas</span></div>
+      <div><span class="big">5</span><span lang="en">ERP implementations</span><span lang="es">implementaciones ERP</span></div>
+      <div><span class="big">20</span><span lang="en">entities managed across Australia</span><span lang="es">entidades a cargo en toda Australia</span></div>
+      <div><span class="big">7</span><span lang="en">direct reports</span><span lang="es">personas a cargo</span></div>
+      <div><span class="big">3</span><span lang="en">countries · 8 sectors</span><span lang="es">países · 8 sectores</span></div>
+    </div>
+  </div>
+</header>
+<div class="marquee" aria-label="Platforms and standards"><div class="mtrack"><span>D365 Business Central</span><span>Microsoft Dynamics NAV</span><span>SAP Business One</span><span>SAP R/3</span><span>SAP BPC</span><span>FloQast</span><span>Power Platform</span><span>Power BI</span><span>IFRS 9</span><span>IFRS 15</span><span>IAS 12</span><span>Consolidation</span><span>AI agents</span><span>Close automation</span><span>D365 Business Central</span><span>Microsoft Dynamics NAV</span><span>SAP Business One</span><span>SAP R/3</span><span>SAP BPC</span><span>FloQast</span><span>Power Platform</span><span>Power BI</span><span>IFRS 9</span><span>IFRS 15</span><span>IAS 12</span><span>Consolidation</span><span>AI agents</span><span>Close automation</span></div></div>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2><span lang="en">Between finance, IT and the vendor</span><span lang="es">Entre finanzas, TI y el proveedor</span></h2>
+      <p class="quote"><span lang="en">Finance transformations rarely fail on technology. They fail on accounting nobody understood, or a system nobody was trained to use.</span><span lang="es">Las transformaciones financieras rara vez fallan por la tecnología. Fallan por una contabilidad que nadie entendió, o un sistema que nadie aprendió a usar.</span></p>
+    </div>
+    <div>
+      <p lang="en">I lead a seven-person AR function for 20 entities across Australia at Community Housing Ltd and own the group's finance systems. I gave initial implementation support to the D365 Business Central shared-services rollout across the first eleven entities, and built the group's first FloQast reconciliation agent, which took a manual monthly task out of the close.</p>
+      <p lang="es">Lidero un equipo de cartera de siete personas para 20 entidades en toda Australia en Community Housing Ltd y soy responsable de los sistemas financieros del grupo. Di soporte inicial a la implementación de D365 Business Central en servicios compartidos para las primeras once entidades, y construí el primer agente de conciliación en FloQast del grupo, que eliminó una tarea manual mensual del cierre.</p>
+      <p lang="en">Before Australia I was at KPMG Colombia, first as a Senior Financial Accountant on consolidation, intercompany and IAS 12, then as the Application Specialist who led the Microsoft NAV implementation for its shared-services function. Before that I delivered SEVEN ERP across seven client organisations for a software vendor, after six years running the full ledger in construction and utilities.</p>
+      <p lang="es">Antes de Australia estuve en KPMG Colombia, primero como Contador Financiero Senior en consolidación, intercompañías y NIC 12, y luego como Especialista de Aplicaciones liderando la implementación de Microsoft NAV en su centro de servicios compartidos. Antes implementé el ERP SEVEN en siete organizaciones para un proveedor de software, tras seis años llevando la contabilidad completa en construcción y servicios públicos.</p>
+      <p lang="en">Underneath it all is solid technical accounting: an ICAEW IFRS certificate and work under IFRS, US GAAP and Colombian GAAP. I'm progressing toward CPA Australia membership and work in English and Spanish.</p>
+      <p lang="es">Detrás de todo hay una base técnica sólida: certificado IFRS del ICAEW y experiencia bajo IFRS, US GAAP y normas colombianas. Estoy en proceso de membresía de CPA Australia y trabajo en inglés y español.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="lead">
+  <div class="wrap">
+    <h2><span lang="en">What I lead</span><span lang="es">Lo que lidero</span></h2>
+    <div class="grid4" id="areas"></div>
+  </div>
+</section>
+
+<section class="band" id="ledger">
+  <div class="wrap">
+    <h2><span lang="en">Implementation ledger</span><span lang="es">Registro de implementaciones</span></h2>
+    <p class="mute"><span lang="en">Five ERP programs on four platforms, plus close automation and tax software, 2014 to 2025.</span><span lang="es">Cinco programas ERP en cuatro plataformas, más automatización del cierre y software tributario, de 2014 a 2025.</span></p>
+    <div class="scroll"><table class="stack"><thead><tr><th><span lang="en">Year</span><span lang="es">Año</span></th><th><span lang="en">Platform</span><span lang="es">Plataforma</span></th><th><span lang="en">Role</span><span lang="es">Rol</span></th><th><span lang="en">Scope and outcome</span><span lang="es">Alcance y resultado</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band soft" id="delivery">
+  <div class="wrap">
+    <h2><span lang="en">How I deliver an ERP implementation, end to end</span><span lang="es">Cómo entrego una implementación ERP, de punta a punta</span></h2>
+    <p class="mute"><span lang="en">My Microsoft NAV implementation at KPMG Colombia, from the first business requirement to supporting users after go-live and rolling out across nine companies. Click a phase to see what I did in it.</span><span lang="es">Mi implementación de Microsoft NAV en KPMG Colombia, desde el primer requisito del negocio hasta dar soporte a los usuarios tras la salida y desplegar en nueve empresas. Haz clic en una fase para ver lo que hice.</span></p>
+    <div class="phases" id="phs" role="tablist"></div>
+    <div class="phbody" id="phb" role="tabpanel" aria-live="polite"></div>
+    <div class="phwin"><b><span lang="en">The result</span><span lang="es">El resultado</span></b><span lang="en">One implementation, paid for once, then replicated until nine companies ran on Microsoft NAV with all finance modules: about six months for the first company, then about one month for each copy, instead of nine separate projects.</span><span lang="es">Una sola implementación, pagada una vez, y luego replicada hasta tener nueve empresas en Microsoft NAV con todos los módulos financieros: unos seis meses la primera empresa y cerca de un mes cada copia, en lugar de nueve proyectos separados.</span></div>
+  </div>
+</section>
+<section class="band" id="taxapp">
+  <div class="wrap">
+    <h2><span lang="en">Tax software for KPMG Colombia: translating tax into code, and proving it</span><span lang="es">Software tributario para KPMG Colombia: traducir impuestos a código y demostrarlo</span></h2>
+    <p class="mute"><span lang="en">I am not a tax specialist. I am the person who sits with the experts, turns what they know into something a developer can build, and then proves the result is right. Click a step.</span><span lang="es">No soy especialista en impuestos. Soy quien se sienta con los expertos, convierte lo que saben en algo que un desarrollador puede construir, y luego demuestra que el resultado es correcto. Haz clic en un paso.</span></p>
+    <div class="phases tx" id="txs" role="tablist"></div>
+    <div class="phbody" id="txb" role="tabpanel" aria-live="polite"></div>
+    <div class="phwin"><b><span lang="en">In professional terms</span><span lang="es">En términos profesionales</span></b><span lang="en">Functional business analyst: requirements elicitation, functional specification, acceptance testing (UAT) and parallel-run testing, comparing the new application with the legacy one on the same cases. My systems thinking transfers to any software, whatever the business domain.</span><span lang="es">Analista funcional de negocio: levantamiento de requisitos, especificación funcional, pruebas de aceptación (UAT) y pruebas en paralelo, comparando la nueva aplicación con la anterior en los mismos casos. Mi pensamiento sistémico se transfiere a cualquier software, sea cual sea el dominio del negocio.</span></div>
+  </div>
+</section>
+<section class="band" id="experience" style="padding-top:0">
+  <div class="wrap">
+    <h2><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
+    <div id="jobs"></div>
+    <p class="mute" style="margin-top:18px"><span lang="en">Earlier in Colombia: Assistant Accountant at Constructora MECO, ASAA S.A., Aguas de la Península S.A. and Jiménez Ingeniería S.A.S. (2009 to 2015), covering the full ledger, statutory reporting and tax compliance.</span><span lang="es">Antes en Colombia: Auxiliar Contable en Constructora MECO, ASAA S.A., Aguas de la Península S.A. y Jiménez Ingeniería S.A.S. (2009 a 2015), con contabilidad completa, reportes estatutarios y cumplimiento tributario.</span></p>
+  </div>
+</section>
+
+<section class="band dark" id="services">
+  <div class="wrap">
+    <h2><span lang="en">Working with businesses</span><span lang="es">Trabajo con empresas</span></h2>
+    <p class="lede" style="margin-bottom:32px"><span lang="en">Alongside my role, I help finance teams choose, implement and automate their systems.</span><span lang="es">Además de mi rol, ayudo a equipos financieros a elegir, implementar y automatizar sus sistemas.</span></p>
+    <div class="grid3" id="svcs"></div>
+    <div class="cta" style="margin-top:32px"><a class="btn main" href="#contact"><span lang="en">Discuss a project</span><span lang="es">Conversemos un proyecto</span></a></div>
+  </div>
+</section>
+
+<section class="band soft" id="demos">
+  <div class="wrap">
+    <h2><span lang="en">See it work</span><span lang="es">Míralo funcionar</span></h2>
+    <p class="lede" style="margin-bottom:28px"><span lang="en">Two things I build, in miniature. Press the buttons.</span><span lang="es">Dos cosas que construyo, en miniatura. Pulsa los botones.</span></p>
+    <div class="demos">
+      <div class="demo">
+        <h3><span lang="en">One bank credit, 24 invoices</span><span lang="es">Un crédito bancario, 24 facturas</span></h3>
+        <p class="sub"><span lang="en">The 1:many match, where a bulk remittance is split across tenant invoices.</span><span lang="es">La conciliación 1:muchos, donde una remesa se reparte entre facturas de inquilinos.</span></p>
+        <div class="dhead"><span class="amt" id="rt">$48,320.00</span><span class="mute" id="rl"></span></div>
+        <div class="chips2" id="inv" aria-live="polite"></div>
+        <div class="drow"><span>Variance <span class="var" id="rv"></span></span><span><button class="dbtn" id="rrun"><span lang="en">Run match</span><span lang="es">Ejecutar</span></button> <button class="dbtn alt" id="rrst"><span lang="en">Reset</span><span lang="es">Reiniciar</span></button></span></div>
+        <p class="smallnote"><span lang="en">Illustrative sample amounts, not real client data.</span><span lang="es">Montos de ejemplo, no son datos reales de clientes.</span></p>
+      </div>
+      <div class="demo">
+        <h3><span lang="en">Expected credit loss roll-forward</span><span lang="es">Conciliación de pérdida crediticia esperada</span></h3>
+        <p class="sub"><span lang="en">Opening + additions − releases − write-offs = closing, with nothing netted.</span><span lang="es">Saldo inicial + adiciones − liberaciones − castigos = saldo final, sin netear.</span></p>
+        <div class="wf" id="wf"></div>
+        <div class="wl" id="wl"></div>
+        <div class="drow"><span class="var ok" id="wc"></span><button class="dbtn" id="wrp"><span lang="en">Replay</span><span lang="es">Repetir</span></button></div>
+        <p class="smallnote"><span lang="en">Illustrative sample amounts, not real client data.</span><span lang="es">Montos de ejemplo, no son datos reales de clientes.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reporting">
+  <div class="wrap">
+    <h2><span lang="en">Reporting that runs the close</span><span lang="es">Reportes que gobiernan el cierre</span></h2>
+    <p class="lede" style="margin-bottom:24px"><span lang="en">Power BI reports I design so finance teams stop chasing spreadsheets: they see what is reconciled, what is overdue and where the differences are, live, in one place.</span><span lang="es">Reportes de Power BI que diseño para que los equipos financieros dejen de perseguir hojas de cálculo: ven qué está conciliado, qué está vencido y dónde están las diferencias, en un solo lugar.</span></p>
+    <div class="total"><b>Together: an estimated 100 to 170 hours a month down to about 17</b><span>roughly half to one full-time person moved from compiling data to fixing exceptions, plus a faster close and a clear audit trail. Estimates, to be confirmed with measured figures.</span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="rep" id="rep"></div>
+    <p class="smallnote">Illustrative sample data modelled on the kinds of reports I build. All names and figures are invented.</p>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2><span lang="en">What I'm building</span><span lang="es">Lo que estoy construyendo</span></h2>
+    <p class="lede" style="margin-bottom:28px"><span lang="en">Finance process knowledge turned into working software: an audit-grade IFRS 9 engine, AI reconciliation, and low-code apps the whole team can run.</span><span lang="es">Conocimiento de procesos financieros convertido en software: un motor IFRS 9 con trazabilidad de auditoría, conciliación con IA y apps low-code que todo el equipo puede usar.</span></p>
+    <div class="projs">
+      <article class="proj feat">
+        <span class="pill"><span lang="en">EclentiQ · in development · interactive demo below</span><span lang="es">EclentiQ · en desarrollo · demo interactiva abajo</span></span>
+        <h3><span lang="en">IFRS 9 / AASB 9 expected credit loss engine</span><span lang="es">Motor de pérdida crediticia esperada IFRS 9 / AASB 9</span></h3>
+        <p lang="en" class="hook">The report that used to eat a full week of spreadsheets now ties out to the cent, automatically.</p>
+        <p lang="es" class="hook">El reporte que consumía una semana completa de hojas de cálculo ahora cuadra al centavo, automáticamente.</p>
+        <p lang="en">Anyone doing IFRS 9 or AASB 9 knows the pain: proving how the loss allowance moved from opening to closing, for every customer and every invoice, and tying it back to the financial statements. Most teams rebuild that by hand every period, and one broken formula breaks the whole roll-forward. So I built it into a platform, alone, over about six months.</p>
+        <p lang="es">Quien trabaja con NIIF 9 / AASB 9 conoce el dolor: demostrar cómo se movió la provisión de saldo inicial a final, por cliente y por factura, y cuadrarla con los estados financieros. La mayoría de los equipos lo rehace a mano cada período, y una fórmula rota arruina todo el movimiento. Por eso lo integré en una plataforma, solo, en unos seis meses.</p>
+        <ul>
+          <li><span lang="en">A strict roll-forward per customer: opening + additions − releases − derecognised − write-offs = closing, with every period in between walked one step at a time, not netted</span><span lang="es">Conciliación estricta por cliente: saldo inicial + adiciones − liberaciones − baja − castigos = saldo final, recorriendo cada período paso a paso, sin netear</span></li>
+          <li><span lang="en">Real recoveries on already written-off invoices shown alongside: cash, not an estimate</span><span lang="es">Recuperaciones reales de facturas ya castigadas, mostradas al lado: efectivo, no estimación</span></li>
+          <li><span lang="en">Disclosure notes generated from the same data: loss allowance movement (Note 1) and ageing of receivables with ECL (Note 2)</span><span lang="es">Notas generadas con los mismos datos: movimiento de la provisión (Nota 1) y antigüedad de cartera con ECL (Nota 2)</span></li>
+          <li><span lang="en">Every figure traceable down to the invoice, nothing keyed by hand, nothing to reconcile after the fact, so an auditor can follow each number to its source</span><span lang="es">Cada cifra trazable hasta la factura, nada digitado a mano, nada que conciliar después, para que un auditor siga cada número hasta su origen</span></li>
+          <li><span lang="en">Maker-checker approvals, immutable audit log and period locks; multi-tenant</span><span lang="es">Aprobaciones maker-checker, registro de auditoría inmutable y cierre de períodos; multi-empresa</span></li>
+        </ul>
+        <p class="ask"><span lang="en">Audit-grade means a provision movement you can actually defend, not faster data entry. Does your ECL roll-forward tie out automatically, or is it still a spreadsheet and a prayer? <a href="#contact">Talk to me about it</a></span><span lang="es">Calidad de auditoría significa un movimiento de provisión que puedes defender, no una captura de datos más rápida. ¿Tu conciliación de ECL cuadra sola, o sigue siendo una hoja de cálculo y una oración? <a href="#contact">Hablemos</a></span></p>
+        <p class="tags">#IFRS9 #AASB9 #ExpectedCreditLoss #Audit #Automation</p>
+      </article>
+      <article class="proj">
+        <span class="pill"><span lang="en">Live at Community Housing</span><span lang="es">En producción en Community Housing</span></span>
+        <h3><span lang="en">AI reconciliation on FloQast</span><span lang="es">Conciliación con IA en FloQast</span></h3>
+        <p lang="en">A clearing account across a dozen entities, each with its own system and reference format. I fixed the data layer first, with one transaction taxonomy and one payment reference standard, then let FloQast's AI Transform and AI Matching agents do the rest.</p>
+        <p lang="es">Una cuenta puente en una docena de entidades, cada una con su sistema y formato de referencia. Primero arreglé la capa de datos, con una taxonomía de transacciones y un estándar de referencia de pago, y luego dejé que los agentes de IA de FloQast hicieran el resto.</p>
+        <ul>
+          <li><span lang="en">Matches 1:1, 1:many (one bank credit against 60 tenant invoices, variance zero), many:1 and many:many</span><span lang="es">Concilia 1:1, 1:muchos (un crédito bancario contra 60 facturas, variación cero), muchos:1 y muchos:muchos</span></li>
+          <li><span lang="en">A week of work now runs in hours, with a full audit trail</span><span lang="es">Una semana de trabajo ahora toma horas, con rastro de auditoría completo</span></li>
+        </ul>
+      </article>
+      <article class="proj">
+        <span class="pill"><span lang="en">Microsoft Power Platform</span><span lang="es">Microsoft Power Platform</span></span>
+        <h3><span lang="en">Quarterly write-off approvals app</span><span lang="es">App de aprobación de castigos trimestrales</span></h3>
+        <p lang="en">"Where is that approval up to?" was a question I got tired of hearing, so I rebuilt our quarterly write-off process as an app: automated, auditable, and something the whole team can run.</p>
+        <p lang="es">"¿En qué estado está esa aprobación?" era una pregunta que me cansé de oír, así que reconstruí nuestro proceso trimestral de castigos como una app: automatizada, auditable y operable por todo el equipo.</p>
+      </article>
+    </div>
+    <article class="ecl eclq" id="eclentiq">
+      <h3 class="eclh"><span lang="en">EclentiQ: try the interactive demo</span><span lang="es">EclentiQ: prueba la demo interactiva</span></h3>
+      <p><span lang="en">All 19 modules, running on the platform's own test data: 393 invoice lines, 246 journal lines and nine closed periods across two companies. Click any invoice to trace it from assessment to journal. Test data only, no real customers. <a href="eclentiq/index.html" target="_blank" rel="noopener">Open full screen</a></span><span lang="es">Los 19 módulos, con los datos de prueba de la propia plataforma: 393 líneas de factura, 246 líneas de diario y nueve períodos cerrados en dos empresas. Haz clic en cualquier factura para seguirla desde la evaluación hasta el asiento. Solo datos de prueba, sin clientes reales. <a href="eclentiq/index.html" target="_blank" rel="noopener">Abrir en pantalla completa</a></span></p>
+      <iframe class="pbf" title="EclentiQ interactive demo" loading="lazy" src="eclentiq/index.html"></iframe>
+    </article>
+    <article class="ecl" id="ecl">
+      <span class="pill"><span lang="en">From my LinkedIn post · IFRS 9 / AASB 9</span><span lang="es">De mi publicación en LinkedIn · IFRS 9 / AASB 9</span></span>
+      <h3 class="eclh"><span lang="en">See the roll-forward the post talks about</span><span lang="es">Mira el roll-forward del que habla la publicación</span></h3>
+      <p><span lang="en">The three screens behind the claim: the strict per-customer roll-forward with recoveries alongside, and the two disclosure notes generated from it. Click a customer to walk its six months; every row checks to zero.</span><span lang="es">Las tres pantallas detrás de la afirmación: el roll-forward estricto por cliente con las recuperaciones al lado, y las dos notas de revelación generadas desde él. Haz clic en un cliente para recorrer sus seis meses; cada fila cuadra en cero.</span></p>
+      <div class="eclapp">
+        <div class="eclbar"><b>ECL engine</b><span class="ecltabs" role="tablist"><button data-t="rf" aria-pressed="true"><span lang="en">Roll-forward</span><span lang="es">Roll-forward</span></button><button data-t="n1" aria-pressed="false"><span lang="en">Note 1 · Movement</span><span lang="es">Nota 1 · Movimiento</span></button><button data-t="n2" aria-pressed="false"><span lang="en">Note 2 · Ageing &amp; ECL</span><span lang="es">Nota 2 · Antigüedad y ECL</span></button></span><span class="eclper">Jul – Dec 2026</span></div>
+        <div class="eclbody" id="eclbody"></div>
+        <div class="eclfoot" id="eclfoot"></div>
+      </div>
+      <p class="smallnote"><span lang="en">Illustrative sample data; customers and amounts are invented.</span><span lang="es">Datos de ejemplo; clientes y montos inventados.</span></p>
+    </article>
+<script>
+{
+const C=['Bayside Logistics','Greenfield Care','Northline Retail','Summit Builders','Riverbank Foods','Kestrel Health','Harbourview Schools'];
+const M=['Jul','Aug','Sep','Oct','Nov','Dec'];
+let sd=91;const r=()=>(sd=sd*16807%2147483647)/2147483647;const ri=(a,b)=>Math.round(a+r()*(b-a));
+const cust=C.map((n,i)=>{let o=ri(18000,92000)*100;const op=o,mo=[];let rec=0;
+  M.forEach((m,k)=>{const add=ri(1500,14000)*100,rel=Math.min(o,ri(0,6000)*100),der=Math.min(o-rel,r()<.35?ri(500,5000)*100:0),wo=Math.min(o-rel-der,r()<.3?ri(800,9000)*100:0);const c=o+add-rel-der-wo;
+    const rc=(k>1&&r()<.25)?ri(200,2500)*100:0;rec+=rc;mo.push({m,o,add,rel,der,wo,c,rc});o=c});
+  const s=f=>mo.reduce((a,x)=>a+x[f],0);return{n,op,add:s('add'),rel:s('rel'),der:s('der'),wo:s('wo'),cl:o,rec,mo}});
+const T=f=>cust.reduce((a,c)=>a+c[f],0);
+const money=c=>{const v=Math.abs(c)/100;return(c<0?'(':'')+v.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2})+(c<0?')':'')};
+const body=document.getElementById('eclbody'),foot=document.getElementById('eclfoot');
+const es=()=>document.documentElement.dataset.lang==='es';
+const L=(en,s)=>es()?s:en;
+let tab='rf',open=-1;
+const H=()=>`<tr><th>${L('Customer','Cliente')}</th><th>${L('Opening','Inicial')}</th><th>${L('Additions','Adiciones')}</th><th>${L('Releases','Liberaciones')}</th><th>${L('Derecognised','Bajas')}</th><th>${L('Write-offs','Castigos')}</th><th>${L('Closing','Final')}</th><th>${L('Check','Control')}</th><th>${L('Recoveries','Recuperaciones')}</th></tr>`;
+const row=(lab,o,a,re,d,w,c,rc,cls,attr)=>{const diff=o+a-re-d-w-c;return`<tr class="${cls||''}" ${attr||''}><td>${lab}</td><td>${money(o)}</td><td>${money(a)}</td><td>${re?money(-re):'–'}</td><td>${d?money(-d):'–'}</td><td>${w?money(-w):'–'}</td><td><b>${money(c)}</b></td><td class="${diff?'bad':'ok'}">${diff?money(diff):'✓ 0.00'}</td><td class="rc">${rc?money(rc):'–'}</td></tr>`};
+function rf(){let h=`<table class="eclt"><thead>${H()}</thead><tbody>`;
+  cust.forEach((c,i)=>{h+=row(`<span class="car">${open===i?'▾':'▸'}</span>${c.n}`,c.op,c.add,c.rel,c.der,c.wo,c.cl,c.rec,'cu'+(open===i?' on':''),`data-i="${i}" tabindex="0"`);
+    if(open===i)c.mo.forEach(x=>{h+=row(`<span class="mon">${x.m} 2026</span>`,x.o,x.add,x.rel,x.der,x.wo,x.c,x.rc,'sub')})});
+  h+=row(L('Total','Total'),T('op'),T('add'),T('rel'),T('der'),T('wo'),T('cl'),T('rec'),'tot');
+  body.innerHTML=h+'</tbody></table>';
+  foot.innerHTML=`<span class="ok">✓ ${L('Opening + Additions − Releases − Derecognised − Write-offs = Closing for all','Inicial + Adiciones − Liberaciones − Bajas − Castigos = Final en los')} ${cust.length} ${L('customers and 6 periods','clientes y 6 períodos')}</span><span>${L('Closing allowance','Provisión final')} <b>$${money(T('cl'))}</b> = ${L('ledger','libro mayor')} ✓</span>`}
+function n1(){const lines=[[L('Loss allowance at 1 July 2026','Provisión al 1 de julio de 2026'),T('op'),'b'],[L('Increase from new and existing receivables','Aumento por cuentas nuevas y existentes'),T('add')],[L('Amounts released (unused)','Montos liberados (no utilizados)'),-T('rel')],[L('Derecognised on settlement','Baja por cancelación'),-T('der')],[L('Receivables written off during the period','Cuentas castigadas en el período'),-T('wo')],[L('Loss allowance at 31 December 2026','Provisión al 31 de diciembre de 2026'),T('cl'),'b t']];
+  body.innerHTML=`<table class="eclt note"><thead><tr><th>${L('Note 1 · Movement in the loss allowance','Nota 1 · Movimiento de la provisión')}</th><th>AUD</th></tr></thead><tbody>${lines.map(l=>`<tr class="${l[2]||''}"><td>${l[0]}</td><td>${money(l[1])}</td></tr>`).join('')}<tr class="memo"><td>${L('Memo: cash recovered on amounts previously written off','Memo: efectivo recuperado de montos castigados')}</td><td>${money(T('rec'))}</td></tr></tbody></table>`;
+  foot.innerHTML=`<span class="ok">✓ ${L('Generated from the roll-forward; no figure keyed by hand','Generada desde el roll-forward; ninguna cifra digitada')}</span><span>${L('Ties to Note 2','Cuadra con la Nota 2')} ✓</span>`}
+function n2(){const tot=T('cl'),B=[[L('Current','Corriente'),.012,.08],['1–30 '+L('days','días'),.035,.11],['31–60 '+L('days','días'),.09,.14],['61–90 '+L('days','días'),.22,.19],['90+ '+L('days','días'),.55,.48]];
+  let left=tot;const rows=B.map((b,i)=>{const al=i<4?Math.round(tot*b[2]):left;left-=al;return{l:b[0],rate:b[1],al,g:Math.round(al/b[1])}});
+  const G=rows.reduce((a,x)=>a+x.g,0);
+  body.innerHTML=`<table class="eclt note"><thead><tr><th>${L('Note 2 · Ageing of trade receivables','Nota 2 · Antigüedad de cartera')}</th><th>${L('Gross carrying amount','Valor bruto')}</th><th>${L('Expected loss rate','Tasa de pérdida')}</th><th>${L('Loss allowance','Provisión')}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.l}</td><td>${money(x.g)}</td><td>${(x.rate*100).toFixed(1)}%</td><td>${money(x.al)}</td></tr>`).join('')}<tr class="b t"><td>Total</td><td>${money(G)}</td><td>${(tot/G*100).toFixed(1)}%</td><td>${money(tot)}</td></tr></tbody></table>`;
+  foot.innerHTML=`<span class="ok">✓ ${L('Loss allowance equals the Note 1 closing balance','La provisión es igual al saldo final de la Nota 1')}: $${money(tot)}</span><span>${L('Drill to invoice','Detalle por factura')} →</span>`}
+const draw=()=>{({rf,n1,n2})[tab]()};
+document.querySelectorAll('.ecltabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.ecltabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const tog=e=>{const tr=e.target.closest('tr.cu');if(!tr)return;const i=+tr.dataset.i;open=open===i?-1:i;draw()};
+body.addEventListener('click',tog);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});draw();
+}
+</script>
+    <div class="notes">
+      <h3><span lang="en">Writing</span><span lang="es">Escritos</span></h3>
+      <p lang="en"><b>Agent Skills for accountants.</b> Accounting judgement can be written down as skills, so accountants who can encode what they know will lead. <b>AI agents for accountants.</b> A 9-page guide to six no-code platforms, with one rule: build it for your own team first, prove it on real work, then decide whether to scale.</p>
+      <p lang="es"><b>Agent Skills para contadores.</b> El criterio contable se puede escribir como skills, y los contadores que sepan codificar lo que saben liderarán. <b>Agentes de IA para contadores.</b> Una guía de 9 páginas sobre seis plataformas sin código, con una regla: constrúyelo primero para tu equipo, pruébalo con trabajo real y luego decide si escalarlo.</p>
+      <a class="btn" href="https://www.linkedin.com/in/marlon-polo-paternina-15479049/recent-activity/all/"><span lang="en">Follow on LinkedIn</span><span lang="es">Seguir en LinkedIn</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="skills">
+  <div class="wrap two">
+    <div>
+      <h2><span lang="en">Credentials</span><span lang="es">Credenciales</span></h2>
+      <ul class="creds">
+        <li><b>CPA Australia</b><span lang="en">Associate (ASA), in progress</span><span lang="es">Asociado (ASA), en curso</span></li>
+        <li><b><span lang="en">Certificate in IFRS</span><span lang="es">Certificado en IFRS</span></b>ICAEW, 2016</li>
+        <li><b><span lang="en">Certified Public Accountant</span><span lang="es">Contador Público</span></b>INCP Colombia, 2016</li>
+        <li><b><span lang="en">Bachelor of Accounting</span><span lang="es">Contaduría Pública</span></b>Universidad de La Guajira, 2015</li>
+        <li><b><span lang="en">Project Management (PMI)</span><span lang="es">Gerencia de Proyectos (PMI)</span></b>Universidad Nacional de Colombia, 2016</li>
+        <li><b><span lang="en">Master of Accounting & Business Management</span><span lang="es">Maestría en Contabilidad y Gestión</span></b><span lang="en">Kaplan Business School, partial completion</span><span lang="es">Kaplan Business School, parcial</span></li>
+      </ul>
+    </div>
+    <div id="skillset"></div>
+  </div>
+</section>
+
+<section class="band soft" id="insights">
+  <div class="wrap">
+    <h2><span lang="en">Insights</span><span lang="es">Perspectivas</span></h2>
+    <a class="proj" href="articles/principal-vs-agent.html" style="display:block;text-decoration:none;color:inherit;margin-top:14px">
+      <span class="pill"><span lang="en">Article · IFRS 15 · NDIS and aged care</span><span lang="es">Artículo · NIIF 15 · NDIS y cuidado de mayores</span></span>
+      <h3><span lang="en">Principal or agent? How to recognise NDIS and aged care revenue under IFRS 15</span><span lang="es">¿Principal o agente? Cómo reconocer ingresos de NDIS y cuidado de mayores bajo NIIF 15</span></h3>
+      <p><span lang="en">The control test, six worked examples and an interactive money-flow map: when you report $100 of revenue, and when only the $5 fee. Written in English.</span><span lang="es">La prueba de control, seis ejemplos y un mapa interactivo del flujo de dinero: cuándo reportas $100 de ingreso y cuándo solo la comisión de $5. Escrito en inglés.</span></p>
+      <span class="btn main" style="margin-top:6px"><span lang="en">Read the article</span><span lang="es">Leer el artículo</span></span>
+    </a>
+  </div>
+</section>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2><span lang="en">Let's talk about where your finance systems are heading</span><span lang="es">Hablemos del futuro de tus sistemas financieros</span></h2>
+      <p><span lang="en">Open to senior finance, systems and transformation roles in Melbourne, on-site, hybrid or remote, and to selected consulting work.</span><span lang="es">Abierto a roles senior de finanzas, sistemas y transformación en Melbourne, presenciales, híbridos o remotos, y a proyectos de consultoría.</span></p>
+      <ul class="ways">
+        <li>Email: <a href="mailto:polopatermar@hotmail.com">polopatermar@hotmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/marlon-polo-paternina-15479049/">linkedin.com/in/marlon-polo-paternina-15479049</a></li>
+        <li><span lang="en">Based in St Kilda West, Melbourne</span><span lang="es">Con base en St Kilda West, Melbourne</span></li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label for="n"><span lang="en">Name</span><span lang="es">Nombre</span></label><input id="n" required autocomplete="name">
+      <label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+      <label for="t"><span lang="en">I'm getting in touch about</span><span lang="es">Te escribo por</span></label>
+      <select id="t"><option value="role">A role / Un puesto</option><option value="project">A project / Un proyecto</option><option value="other">Something else / Otro tema</option></select>
+      <label for="m"><span lang="en">Message</span><span lang="es">Mensaje</span></label><textarea id="m" rows="5" required></textarea>
+      <button class="btn main" type="submit" style="justify-self:start;cursor:pointer;font:700 16px 'Plus Jakarta Sans',sans-serif"><span lang="en">Prepare email</span><span lang="es">Preparar correo</span></button>
+      <p class="done" id="ok" role="status"></p>
+      <p class="note"><span lang="en">Draft site: the form opens your email app. A proper form service is added at launch.</span><span lang="es">Sitio en borrador: el formulario abre tu correo. Se añadirá un servicio de formularios al publicar.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>© 2026 Marlon Polo</span><span><span lang="en">Melbourne · English and Spanish</span><span lang="es">Melbourne · Inglés y español</span></span></div>
+</footer>
+
+<script>
+{
+const areas=[
+["Finance transformation & ERP","Transformación financiera y ERP","Requirements, solution design, configuration, data migration, cutover and hypercare. Vendor-side and client-side.","Requisitos, diseño de solución, configuración, migración de datos, salida en vivo y soporte. Desde el proveedor y desde el cliente."],
+["Systems accounting","Contabilidad de sistemas","Owning finance platforms after go-live: data integrity, integrations, chart of accounts, controls and reporting.","Responsable de las plataformas tras la salida en vivo: integridad de datos, integraciones, plan de cuentas, controles y reportes."],
+["Group reporting & close","Reporte de grupo y cierre","Month-end and year-end close, consolidation, intercompany, prepayments, GPFS, variance analysis and board dashboards.","Cierre mensual y anual, consolidación, intercompañías, prepagos, estados financieros, análisis de variaciones y tableros."],
+["AR & credit leadership","Liderazgo de cartera","A seven-person national team covering 20 entities across Australia; policy and procedure design and arrears governance.","Equipo nacional de siete personas para 20 entidades en toda Australia; diseño de políticas, procedimientos y gestión de mora."],
+["Technical accounting","Contabilidad técnica","IFRS, US GAAP and COL GAAP. IFRS 15 revenue, IAS 12 deferred tax, leases, depreciation and provisions.","IFRS, US GAAP y normas colombianas. Ingresos NIIF 15, impuesto diferido NIC 12, arrendamientos y provisiones."],
+["Tax & compliance","Impuestos y cumplimiento","BAS, payroll and income tax returns, corporate tax provision, and business analysis and acceptance testing of KPMG's corporate tax software.","BAS, nómina y declaraciones de renta, provisión de impuestos y análisis de negocio y pruebas de aceptación del software tributario de KPMG."],
+["Automation & AI","Automatización e IA","FloQast reconciliation agents, Power Platform apps and AI-assisted automation of manual finance work.","Agentes de conciliación en FloQast, apps de Power Platform y automatización con IA de procesos manuales."],
+["Advisory & enablement","Asesoría y capacitación","Trusted adviser to stakeholders; training finance and non-finance users; documentation and user manuals.","Asesor de confianza; capacitación a usuarios financieros y no financieros; documentación y manuales."]];
+const ledger=[
+[2025,"D365 Business Central","Initial support","Soporte inicial","Initial implementation support for the shared-services rollout across 11 entities; data migration, cleansing and cutover","Soporte inicial a la implementación en servicios compartidos para 11 entidades; migración, depuración de datos y salida en vivo"],
+[2025,"FloQast","First agent","Primer agente","First reconciliation agent for the group clearance account, removing a manual monthly task from the close","Primer agente de conciliación de la cuenta puente del grupo, eliminando una tarea manual del cierre"],
+[2018,"Microsoft Dynamics NAV","Lead","Líder","KPMG GCMS shared services, 9 companies, all finance modules: requirements, vendor evaluation, configuration, data migration, UAT, user training and support","Servicios compartidos GCMS de KPMG, 9 empresas, todos los módulos financieros: requisitos, evaluación de proveedores, configuración, migración de datos, UAT, capacitación y soporte"],
+[2018,"Corporate tax software","Functional business analyst","Analista funcional de negocio","KPMG Colombia tax practice: requirements with the senior tax manager, specification for the developer, acceptance testing and parallel run against the old software","Práctica tributaria de KPMG Colombia: requisitos con el gerente senior de impuestos, especificación para el desarrollador, pruebas de aceptación y ejecución en paralelo contra el software anterior"],
+[2016,"SEVEN ERP","Consultant","Consultor","End-to-end IFRS implementation across 7 client organisations","Implementación IFRS de punta a punta en 7 organizaciones cliente"],
+[2015,"SAP R/3","Team member","Miembro del equipo","Finance workstream","Frente de finanzas"],
+[2014,"SAP Business One","Team lead","Líder de equipo","Full implementation","Implementación completa"]];
+const jobs=[
+["Oct 2024 – present","oct 2024 – hoy","Group AR Manager & Group Systems Accountant","Gerente de Cartera y Contador de Sistemas del Grupo","Community Housing Ltd · Melbourne",[
+["Transformation","Gave initial implementation support to the D365 Business Central shared-services rollout across 11 entities.","Di soporte inicial a la implementación de D365 Business Central en servicios compartidos en 11 entidades."],
+["Systems","Own the group's finance systems, data integrity and integrations; single point of contact for IT and vendors.","Responsable de los sistemas financieros, la integridad de datos y las integraciones; contacto único con TI y proveedores."],
+["Leadership","Lead a seven-person AR team for 20 entities across Australia and rebuilt the national policy and procedure set.","Lidero un equipo de cartera de siete personas para 20 entidades en toda Australia y rehíce las políticas y procedimientos nacionales."],
+["Automation","Built the group's first FloQast reconciliation agent.","Construí el primer agente de conciliación en FloQast del grupo."],
+["Reporting","Designed the reporting and dashboard layer used for strategic planning.","Diseñé la capa de reportes y tableros para la planeación estratégica."]]],
+["Feb 2023 – May 2024","feb 2023 – may 2024","Finance Accountant","Contador Financiero","Farris Care Services · NDIS and aged care",[
+["Technical","Revenue reconciliation under IFRS 15 across participant accounts and claim processes.","Conciliación de ingresos bajo NIIF 15 en cuentas de participantes y reclamaciones."],
+["Reporting","Monthly, quarterly and annual reporting; external audit, payroll and treasury support.","Reportes mensuales, trimestrales y anuales; apoyo a auditoría, nómina y tesorería."]]],
+["Sep 2022 – Feb 2023","sep 2022 – feb 2023","Assistant Accountant","Asistente Contable","Study First Group · Melbourne",[
+["Close","Month-end close, balance sheet reconciliation, AP, AR, payroll and BAS support.","Cierre mensual, conciliaciones de balance, cuentas por pagar y cobrar, nómina y BAS."]]],
+["May 2017 – Jun 2018","may 2017 – jun 2018","Application Specialist / Systems Accountant","Especialista de Aplicaciones / Contador de Sistemas","KPMG Colombia · Shared services",[
+["Transformation","Took the Microsoft NAV implementation from requirements and vendor evaluation through configuration, data migration and user acceptance testing (UAT), across 9 companies and all finance modules: about six months for the first company, then about one month for each copy.","Llevé la implementación de Microsoft NAV desde los requisitos y la evaluación de proveedores hasta la configuración, la migración de datos y las pruebas de aceptación (UAT), en 9 empresas y con todos los módulos financieros: unos seis meses la primera empresa y cerca de un mes cada copia."],
+["Support","First-level support and in-house system expert for users, escalating to the vendor when needed.","Soporte de primer nivel y experto interno del sistema para los usuarios, con escalamiento al proveedor cuando era necesario."],
+["Analysis","Functional business analyst for KPMG's tax application: turned the tax team's needs into requirements for the developer, tested each feature, and compared its results with the old software.","Analista funcional de la aplicación tributaria de KPMG: convertí las necesidades del equipo de impuestos en requisitos para el desarrollador, probé cada funcionalidad y comparé sus resultados con los del software anterior."],
+["Enablement","Built custom reports and dashboards; trained finance and non-finance users.","Construí reportes y tableros a la medida; capacité a usuarios."]]],
+["Jul 2016 – May 2017","jul 2016 – may 2017","Senior Financial Accountant","Contador Financiero Senior","KPMG Colombia",[
+["Technical","IFRS, US GAAP and COL GAAP; tax provision and IAS 12 deferred tax; GPFS.","IFRS, US GAAP y normas colombianas; provisión de impuestos y NIC 12; estados financieros."],
+["Group","Consolidation (SAP BPC), intercompany reconciliation and P&L variance analysis.","Consolidación (SAP BPC), conciliación intercompañías y análisis de variaciones."]]],
+["Oct 2015 – Jul 2016","oct 2015 – jul 2016","Systems Accountant / Consultant","Contador de Sistemas / Consultor","Digital Ware · ERP vendor",[
+["Delivery","End-to-end IFRS implementation of SEVEN ERP across 7 organisations, with specs, process models and user manuals.","Implementación IFRS del ERP SEVEN en 7 organizaciones, con especificaciones, modelos de procesos y manuales."]]]];
+const svcs=[
+["ERP selection & implementation","Selección e implementación de ERP",["Business Central, NAV, SAP Business One","Requirements and solution design · Requisitos y diseño","Data migration and cutover · Migración y salida en vivo"]],
+["Close automation & AI agents","Automatización del cierre y agentes de IA",["FloQast reconciliation agents","Power Platform apps","No-code AI agents for finance teams"]],
+["Finance systems health check","Diagnóstico de sistemas financieros",["Chart of accounts and controls review","Reporting and dashboards","Training for finance and non-finance users"]]];
+const skills=[
+["ERP","ERP",["D365 Business Central","Dynamics NAV","SAP R/3","SAP Business One","SAP BPC","Epicor","SEVEN","Xero","Oracle"]],
+["Close & automation","Cierre y automatización",["FloQast","Power Platform","Power BI","Power Apps","Advanced Excel","AI agents"]],
+["Technical accounting","Contabilidad técnica",["IFRS","US GAAP","COL GAAP","IFRS 15","IAS 12","Consolidation","Intercompany","GPFS","BAS"]],
+["Sectors","Sectores",["Community housing","Property","Aged care & NDIS","Education","Construction","Utilities","Big 4","ERP software"]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=(en,es)=>`<span lang="en">${esc(en)}</span><span lang="es">${esc(es)}</span>`;
+document.getElementById('areas').innerHTML=areas.map(a=>`<article><h3>${bi(a[0],a[1])}</h3><p>${bi(a[2],a[3])}</p></article>`).join('');
+document.getElementById('rows').innerHTML=ledger.map(r=>`<tr><td class="y">${r[0]}</td><td class="p">${esc(r[1])}</td><td>${bi(r[2],r[3])}</td><td>${bi(r[4],r[5])}</td></tr>`).join('');
+const jobTags=[['D365 Business Central','FloQast','Power Platform','Team leadership'],['IFRS 15','Reconciliations','Audit support'],['AP / AR','BAS','Month-end close'],['Microsoft NAV','Training','Dashboards'],['IAS 12','SAP BPC','GPFS','Consolidation'],['SEVEN ERP','IFRS','Requirements design']];
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job${i===0?' now':''}"><div><div class="when">${bi(j[0],j[1])}</div><div class="org">${esc(j[4])}</div>${i===0?'<span class="nowpill">'+bi('Now','Ahora')+'</span>':''}</div><div><h3>${bi(j[2],j[3])}</h3><ul>${j[5].map(b=>`<li><b>${esc(b[0])}</b> ${bi(b[1],b[2])}</li>`).join('')}</ul><div class="jt">${(jobTags[i]||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<div class="svc"><h3>${bi(s[0],s[1])}</h3><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('skillset').innerHTML=`<h2>${bi('Systems & skills','Sistemas y habilidades')}</h2>`+skills.map(s=>`<h3>${bi(s[0],s[1])}</h3><ul class="chips">${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+
+/* language */
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;document.getElementById('b-en').setAttribute('aria-pressed',l==='en');document.getElementById('b-es').setAttribute('aria-pressed',l==='es');try{localStorage.setItem('mp-lang',l)}catch(e){};draw()};
+document.getElementById('b-en').onclick=()=>setLang('en');
+document.getElementById('b-es').onclick=()=>setLang('es');
+
+/* career chart */
+const s=document.getElementById('s'),fig=document.getElementById('fig');
+const steps=[[2009,1,"Construction & utilities","Construcción y servicios"],[2015,2.1,"ERP vendor","Proveedor ERP"],[2016,3.1,"KPMG",""],[2022,3.5,"Australia",""],[2024,4.6,"Community Housing",""],[2027,4.8,"",""]];
+const miles=[ /* year, kind (e=ERP go-live, r=role), short label, [title en, es], [sub en, es], [detail en, es] */
+[2009.2,'r','',["Construction & utilities","Construcción y servicios"],["2009","2009"],["Where the finance career starts.","Donde empieza la carrera en finanzas."]],
+[2014.5,'e',"SAP B1",["SAP Business One","SAP Business One"],["ERP implementation · 2014","Implementación ERP · 2014"],["First of five ERP implementations.","Primera de cinco implementaciones ERP."]],
+[2015.5,'e',"SAP R/3",["SAP R/3","SAP R/3"],["ERP implementation · 2015","Implementación ERP · 2015"],["Finance modules for a large SAP programme.","Módulos financieros de un programa SAP."]],
+[2016.5,'e',"SEVEN ×7",["SEVEN ERP × 7 organisations","ERP SEVEN × 7 organizaciones"],["Digital Ware, ERP vendor · Oct 2015 – Jul 2016","Digital Ware, proveedor ERP · oct 2015 – jul 2016"],["End-to-end IFRS implementation across seven organisations, with specs, process models and user manuals.","Implementación IFRS de punta a punta en siete organizaciones, con especificaciones, modelos de proceso y manuales."]],
+[2016.55,'r','',["KPMG Colombia","KPMG Colombia"],["Senior Financial Accountant · Jul 2016","Contador Financiero Senior · jul 2016"],["IFRS, US GAAP and COL GAAP, consolidation in SAP BPC, intercompany and variance analysis.","IFRS, US GAAP y normas colombianas, consolidación en SAP BPC, intercompañías y variaciones."]],
+[2018,'e',"NAV",["Microsoft NAV","Microsoft NAV"],["KPMG shared services · May 2017 – Jun 2018","KPMG servicios compartidos · may 2017 – jun 2018"],["Primary liaison for the NAV implementation; built custom reports and trained users.","Enlace principal de la implementación de NAV; reportes a la medida y capacitación."]],
+[2022.7,'r','',["Australia","Australia"],["Study First Group · Sep 2022","Study First Group · sep 2022"],["Assistant Accountant: month-end close, reconciliations, AP, AR, payroll and BAS.","Asistente Contable: cierre, conciliaciones, cuentas por pagar y cobrar, nómina y BAS."]],
+[2023.1,'r','',["Farris Care Services","Farris Care Services"],["Finance Accountant · Feb 2023","Contador Financiero · feb 2023"],["IFRS 15 revenue reconciliation, monthly to annual reporting, audit support.","Conciliación de ingresos NIIF 15, reportes mensuales y anuales, apoyo a auditoría."]],
+[2024.8,'r','',["Community Housing Ltd","Community Housing Ltd"],["Group AR Manager & Group Systems Accountant · Oct 2024","Gerente de Cartera y Contador de Sistemas · oct 2024"],["Owns the group's finance systems and leads a seven-person AR team.","Responsable de los sistemas financieros y de un equipo de siete personas."]],
+[2025.5,'e',"D365 BC",["Dynamics 365 Business Central","Dynamics 365 Business Central"],["Shared services · 11 entities · 2025","Servicios compartidos · 11 entidades · 2025"],["Initial implementation support across 11 entities, plus the first FloQast reconciliation agent.","Soporte inicial de la implementación en 11 entidades y el primer agente de conciliación FloQast."]]];
+const bands=[[2009,2015.75,"Construction & utilities","Construcción y servicios","#ffb84d"],[2015.75,2016.5,"ERP vendor","ERP","#2ee6cf"],[2016.5,2018.5,"KPMG","KPMG","#7fa2ff"],[2022.6,2026.9,"Australia · Community Housing","Australia · Community Housing","#c4a2ff"]];
+const stage=y=>{const b=bands.find(b=>y>=b[0]&&y<b[1]);return b};
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const es=document.documentElement.dataset.lang==='es',narrow=W<560,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const x0=2009,x1=2027,top=58,bot=H-34;
+  const X=y=>(y-x0)/(x1-x0)*W,Y=v=>bot-(v/5)*(bot-top);
+  const lvl=y=>{let v=steps[0][1];for(const st of steps)if(y>=st[0])v=st[1];return v};
+  let d=`M0 ${bot}`,edge=`M0 ${Y(steps[0][1])}`;steps.forEach((st,i)=>{const x=X(st[0]);d+=` L${x} ${i?Y(steps[i-1][1]):bot} L${x} ${Y(st[1])}`;edge+=` L${x} ${i?Y(steps[i-1][1]):Y(st[1])} L${x} ${Y(st[1])}`});d+=` L${W+40} ${Y(4.8)} L${W+40} ${bot} Z`;edge+=` L${W+40} ${Y(4.8)}`;
+  let o=`<defs><linearGradient id="gr" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="gm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  const yrs=narrow?[2009,2015,2021,2026]:[2009,2012,2015,2018,2021,2024,2026];
+  o+=yrs.map(y=>`<line x1="${X(y)}" x2="${X(y)}" y1="40" y2="${bot}" stroke="var(--line)" stroke-dasharray="3 6" opacity=".7"/>`).join('');
+  o+=`<g id="mass" style="transform-origin:0 ${bot}px;animation:rise .9s ease-out both"><path d="${d}" fill="url(#gr)"/><path d="${d}" fill="url(#gm)"/></g>`;
+  o+=`<path d="${edge}" fill="none" stroke="#2ee6cf" stroke-width="3" stroke-linejoin="round" pathLength="1" ${calm?'':'stroke-dasharray="1"'} style="filter:drop-shadow(0 0 6px rgba(46,230,207,.8));${calm?'':'animation:trace 2.2s .3s ease-out both'}"/>`;
+  o+=`<line x1="0" x2="${W}" y1="${bot}" y2="${bot}" stroke="var(--line)" stroke-width="2"/>`;
+  o+=yrs.map(y=>`<text x="${X(y)}" y="${bot+22}" text-anchor="${y===2009?'start':y===2026?'end':'middle'}" dx="${y===2009?12:y===2026?-12:0}" fill="var(--mute)">${y}</text>`).join('');
+  /* stage ribbons */
+  bands.forEach(b=>{const xa=X(b[0])+2,xb=Math.min(W-4,X(b[1]))-2,w=xb-xa,lab=es?b[3]:b[2];o+=`<rect x="${xa}" y="8" width="${w}" height="22" rx="11" fill="${b[4]}" fill-opacity=".22" stroke="${b[4]}" stroke-opacity=".7"/>`;if(w>lab.length*7.2+18&&!(narrow&&w<110))o+=`<text x="${xa+w/2}" y="23.5" text-anchor="middle" fill="#fff" style="font-size:11.5px">${esc(lab)}</text>`});
+  /* milestones */
+  miles.forEach((m,i)=>{if(narrow&&m[1]==='r'&&i!==8)return;const x=X(m[0]),y=Y(lvl(m[0]+.01)),erp=m[1]==='e',ly=y-14-(erp&&i%2&&!narrow?18:0);
+    if(erp&&!calm)o+=`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="var(--coral)" stroke-width="2"><animate attributeName="r" values="6;18" dur="2.4s" begin="${i*.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.4s" begin="${i*.3}s" repeatCount="indefinite"/></circle>`;
+    o+=`<circle class="mk" data-m="${i}" cx="${x}" cy="${y}" r="${erp?6:5}" fill="${erp?'#fff':'#0a1128'}" stroke="${erp?'#ffb84d':'#fff'}" stroke-width="3.5" tabindex="0" role="button" aria-label="${esc((es?m[3][1]:m[3][0])+', '+(es?m[4][1]:m[4][0]))}"/><circle class="mk" data-m="${i}" cx="${x}" cy="${y}" r="16" fill="transparent"/>`;
+    if(erp&&(!narrow||i%2===1))o+=`<text x="${x}" y="${ly}" text-anchor="middle" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px;pointer-events:none">${esc(m[2])}</text>`});
+  o+=`<g id="now"><circle cx="${X(2026.8)}" cy="${Y(4.8)}" r="5" fill="#2ee6cf"/>${calm?'':`<circle cx="${X(2026.8)}" cy="${Y(4.8)}" r="5" fill="none" stroke="#2ee6cf" stroke-width="2"><animate attributeName="r" values="5;20" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle>`}</g>`;
+  o+=`<g id="cur" style="display:none;pointer-events:none"><line id="curl" y1="34" y2="${bot}" stroke="#fff" stroke-opacity=".75"/><text id="cury" y="48" text-anchor="middle" fill="#fff" style="paint-order:stroke;stroke:#0a1128;stroke-width:4px"></text></g>`;
+  o+=`<text x="14" y="${top+6}" fill="var(--ink)" style="font-size:13px">${es?'○ implementación ERP · toca un punto':'○ ERP go-live · hover or tap a dot'}</text>`;
+  s.innerHTML=o;
+}
+(()=>{let tip=document.getElementById('tip');if(!tip){tip=document.createElement('div');tip.id='tip';tip.className='ctip';tip.hidden=true;fig.appendChild(tip)}
+ const show=el=>{const m=miles[+el.dataset.m],es=document.documentElement.dataset.lang==='es',L=es?1:0;tip.innerHTML=`<b>${esc(m[3][L])}</b><em>${esc(m[4][L])}</em><p>${esc(m[5][L])}</p>`;tip.hidden=false;const cx=+el.getAttribute('cx'),cy=+el.getAttribute('cy'),w=Math.min(300,fig.clientWidth-20);tip.style.width=w+'px';const left=Math.max(10,Math.min(fig.clientWidth-w-10,cx-w/2));tip.style.left=left+'px';const h=tip.offsetHeight;tip.style.top=(cy>fig.clientHeight/2?Math.max(40,cy-h-18):Math.min(fig.clientHeight-h-40,cy+18))+'px'};
+ const hide=()=>{tip.hidden=true};
+ fig.addEventListener('pointerover',e=>{const el=e.target.closest('.mk');if(el)show(el)});
+ fig.addEventListener('pointerout',e=>{if(e.target.closest('.mk'))hide()});
+ fig.addEventListener('focusin',e=>{const el=e.target.closest('.mk');if(el)show(el)});
+ fig.addEventListener('focusout',hide);
+ fig.addEventListener('click',e=>{const el=e.target.closest('.mk');if(el)show(el);else hide()});
+ fig.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ fig.addEventListener('pointermove',e=>{const c=document.getElementById('cur');if(!c)return;const r=s.getBoundingClientRect(),px=e.clientX-r.left;if(px<0||px>r.width){c.style.display='none';return}const yr=2009+px/r.width*18,st=stage(yr),es=document.documentElement.dataset.lang==='es';c.style.display='';document.getElementById('curl').setAttribute('x1',px);document.getElementById('curl').setAttribute('x2',px);const t=document.getElementById('cury');t.setAttribute('x',Math.max(24,Math.min(r.width-24,px)));t.textContent=Math.floor(yr)+(st?' · '+(es?st[3]:st[2]).split(' · ')[0]:'')});
+ fig.addEventListener('pointerleave',()=>{const c=document.getElementById('cur');if(c)c.style.display='none'});
+})();
+const ro=new ResizeObserver(draw);ro.observe(fig);
+let saved=null;try{saved=localStorage.getItem('mp-lang')}catch(e){}
+setLang(saved==='es'?'es':'en');
+
+
+/* demo 1: one bank credit, 24 invoices */
+{
+const TOTAL=4832000;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const w=Array.from({length:24},()=>.6+rnd());const sw=w.reduce((a,b)=>a+b,0);
+const amts=w.map(x=>Math.round(x/sw*TOTAL));amts[23]+=TOTAL-amts.reduce((a,b)=>a+b,0);
+const money=c=>'$'+(c/100).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const box=document.getElementById('inv'),rl=document.getElementById('rl'),rv=document.getElementById('rv');
+box.innerHTML=amts.map(a=>`<div class="inv">${money(a).replace(/\.\d\d$/,'')}</div>`).join('');
+const chips=[...box.children];let timer=null,sum=0;
+const show=()=>{const es=document.documentElement.dataset.lang==='es';rl.textContent=(es?'Aplicado ':'Matched ')+money(sum);rv.textContent=money(TOTAL-sum);rv.className='var'+(sum===TOTAL?' ok':'')};
+const reset=()=>{clearInterval(timer);sum=0;chips.forEach(c=>c.classList.remove('on'));show()};
+const run=()=>{reset();let i=0;const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(fast){chips.forEach((c,k)=>{c.classList.add('on');sum+=amts[k]});show();return}
+  timer=setInterval(()=>{if(i>=24){clearInterval(timer);return}chips[i].classList.add('on');sum+=amts[i];i++;show()},110)};
+document.getElementById('rrun').onclick=run;document.getElementById('rrst').onclick=reset;
+new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});show();
+}
+/* demo 2: ECL roll-forward waterfall */
+{
+const steps=[['Opening','Inicial',1250000,0],['Additions','Adiciones',310000,1],['Releases','Liberaciones',-120000,1],['Write-offs','Castigos',-85000,1],['Closing','Final',1355000,0]];
+const max=1700000,wf=document.getElementById('wf'),wl=document.getElementById('wl');
+let run=0;const bars=[];
+const k=n=>'$'+Math.abs(n/1000).toLocaleString('en-AU')+'k';
+const cols=['var(--red)','#0a8f5b','var(--coral)','var(--coral)','var(--red)'];
+wf.innerHTML=steps.map((s,i)=>`<div><b>${s[2]<0?'−':s[3]?'+':''}${k(s[2])}</b><i style="background:${cols[i]}"></i></div>`).join('');
+wl.innerHTML=steps.map(s=>`<span><span lang="en">${s[0]}</span><span lang="es">${s[1]}</span></span>`).join('');
+const els=[...wf.querySelectorAll('i')];
+let base=0;const geo=steps.map((s,i)=>{let lo,hi;if(i===0){lo=0;hi=s[2]}else if(i===4){lo=0;hi=s[2]}else{const a=base,b=base+s[2];lo=Math.min(a,b);hi=Math.max(a,b)}if(i===0)base=s[2];else if(i<4)base+=s[2];return[lo,hi]});
+const H=190;
+const place=(on)=>els.forEach((e,i)=>{const [lo,hi]=geo[i];e.parentNode.style.paddingBottom=(on?lo/max*H:0)+'px';e.style.height=(on?(hi-lo)/max*H:0)+'px'});
+const chk=document.getElementById('wc');
+const set=()=>{const es=document.documentElement.dataset.lang==='es';chk.textContent=(es?'✓ Cuadra con el libro mayor: $1,355,000':'✓ Ties to the ledger: $1,355,000')};
+const play=()=>{place(false);set();requestAnimationFrame(()=>requestAnimationFrame(()=>place(true)))};
+place(true);set();
+document.getElementById('wrp').onclick=play;
+new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+}
+
+
+/* ERP delivery phases */
+{
+const P=[
+["Requirements","Requisitos",
+ ["Understand what the business actually needs, before looking at any software.","Entender lo que el negocio realmente necesita, antes de mirar cualquier software."],
+ [["Gathered information to understand what the business needs.","Reuní información para entender lo que el negocio necesita."],["Turned it into one structured requirements spreadsheet.","Lo convertí en una hoja de requisitos estructurada."]],
+ ["Requirements spreadsheet","Hoja de requisitos"]],
+["Vendor fit check","Validación con proveedores",
+ ["Make each vendor commit, in writing, to what their software can do.","Lograr que cada proveedor se comprometa por escrito con lo que su software puede hacer."],
+ [["Sent the requirements spreadsheet to the vendors.","Envié la hoja de requisitos a los proveedores."],["Asked each vendor to confirm, requirement by requirement, whether the software complies.","Pedí a cada proveedor confirmar, requisito por requisito, si el software cumple."]],
+ ["Vendor responses per requirement","Respuestas por requisito"]],
+["Evaluation","Evaluación",
+ ["Judge the vendors on evidence, not on the sales pitch.","Juzgar a los proveedores con evidencia, no con el discurso de ventas."],
+ [["Evaluated the written responses against the requirements.","Evalué las respuestas escritas frente a los requisitos."],["Combined that with live demos, checking each functionality the vendors showed.","Lo combiné con demos en vivo, verificando cada funcionalidad mostrada."]],
+ ["Evaluation based on responses and demos","Evaluación basada en respuestas y demos"]],
+["Selection","Selección",
+ ["Choose the system the business can run with.","Elegir el sistema con el que el negocio puede operar."],
+ [["Selected the system based on the evaluation.","Seleccioné el sistema según la evaluación."],["Then moved the project into implementation.","Luego pasé el proyecto a la implementación."]],
+ ["System selected","Sistema seleccionado"]],
+["Team training","Capacitación del equipo",
+ ["Get the project team ready before touching the configuration.","Preparar al equipo del proyecto antes de tocar la configuración."],
+ [["Went through the implementation phase with the vendor and the team.","Recorrí la fase de implementación con el proveedor y el equipo."],["Completed training, after which I was assigned as the person responsible for configuration.","Completé la capacitación, y luego fui asignado como responsable de la configuración."]],
+ ["Trained team, configuration owner assigned","Equipo capacitado, responsable de configuración asignado"]],
+["Configuration","Configuración",
+ ["Build the finance setup in the system.","Construir la configuración financiera en el sistema."],
+ [["Configured general ledger, accounts payable, accounts receivable and bank.","Configuré contabilidad general, cuentas por pagar, cuentas por cobrar y bancos."],["Configured reporting, access and security, and fixed assets.","Configuré reportes, accesos y seguridad, y activos fijos."],["Migrated the opening data into the new system.","Migré los datos iniciales al nuevo sistema."],["Owned the configuration end to end.","Fui responsable de la configuración de punta a punta."]],
+ ["One base configuration, with data loaded","Una configuración base, con datos cargados"]],
+["Testing (UAT)","Pruebas (UAT)",
+ ["Prove that the system works for finance before real users depend on it. The formal name is user acceptance testing, or UAT.","Probar que el sistema funciona para finanzas antes de que los usuarios dependan de él. El nombre formal es pruebas de aceptación de usuario, o UAT."],
+ [["Was responsible for testing the configured system.","Fui responsable de probar el sistema configurado."],["Wrote the test cases and ran the tests together with the users.","Escribí los casos de prueba y ejecuté las pruebas junto con los usuarios."],["Checked that the finance processes work as the business expects.","Verifiqué que los procesos financieros funcionan como espera el negocio."]],
+ ["Tested and accepted configuration","Configuración probada y aceptada"]],
+["User training","Capacitación de usuarios",
+ ["Make the people who will use the system confident in it.","Lograr que quienes usarán el sistema se sientan seguros con él."],
+ [["Trained the finance users on the new system.","Capacité a los usuarios de finanzas en el nuevo sistema."],["Built custom reports and dashboards, and taught finance and non-finance users to use them.","Construí reportes y tableros a la medida, y enseñé a usuarios de finanzas y de otras áreas a usarlos."]],
+ ["Trained users","Usuarios capacitados"]],
+["Go-live support","Soporte de salida a producción",
+ ["Keep the business running after the switch. In IT this is first-line support (also called Level 1), backed by escalation to the vendor.","Mantener la operación después del cambio. En TI se llama soporte de primer nivel (Level 1), con escalamiento al proveedor."],
+ [["Was the first-line support and the in-house expert on the system for the users.","Fui el soporte de primer nivel y el experto interno del sistema para los usuarios."],["Solved questions and issues myself first.","Resolví primero las dudas y problemas por mi cuenta."],["When I could not solve something, escalated it to the vendor (second-line support) and followed it through.","Cuando no pude resolver algo, lo escalé al proveedor (soporte de segundo nivel) y le di seguimiento."]],
+ ["Users supported, issues resolved or escalated","Usuarios atendidos, problemas resueltos o escalados"]],
+["Roll-out","Despliegue",
+ ["Do the work once, then replicate it.","Hacer el trabajo una vez y luego replicarlo."],
+ [["Implemented Microsoft NAV, with all finance modules, across nine companies.","Implementé Microsoft NAV, con todos los módulos financieros, en nueve empresas."],["The first company took about six months. Each copy after that took about one month.","La primera empresa tomó unos seis meses. Cada copia posterior tomó alrededor de un mes."],["Paid for one implementation, then replicated the same setup across the other entities, company by company.","Se pagó una implementación y repliqué la misma configuración en las demás entidades, empresa por empresa."]],
+ ["9 companies live from one implementation: about 6 months for the first, about 1 month for each copy","9 empresas operando desde una implementación: unos 6 meses la primera, cerca de 1 mes cada copia"]]];
+const tabs=document.getElementById('phs'),body=document.getElementById('phb');
+const es=()=>document.documentElement.dataset.lang==='es';
+const L=a=>es()?a[1]:a[0];
+tabs.innerHTML=P.map((p,i)=>`<button class="ph1" role="tab" aria-selected="${i===0}" data-i="${i}"><i>${i+1}</i><span><span lang="en">${p[0]}</span><span lang="es">${p[1]}</span></span></button>`).join('');
+let cur=0;
+const show=i=>{cur=i;tabs.querySelectorAll('.ph1').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const p=P[i];
+ body.innerHTML=`<h3><span lang="en">${i+1}. ${p[0]}</span><span lang="es">${i+1}. ${p[1]}</span></h3><p class="lead"><span lang="en">${p[2][0]}</span><span lang="es">${p[2][1]}</span></p><ul>${p[3].map(b=>`<li><span lang="en">${b[0]}</span><span lang="es">${b[1]}</span></li>`).join('')}</ul><span class="out"><span lang="en">Output: ${p[4][0]}</span><span lang="es">Resultado: ${p[4][1]}</span></span>`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.ph1');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:P.length-1))%P.length;show(n);tabs.children[n].focus()}});
+show(0);
+}
+
+/* Tax software role steps */
+{
+const T=[
+["Requirements","Requisitos","Requirements discovery","Levantamiento de requisitos",
+ ["Understand how the tax work really runs, from the person who runs it.","Entender cómo funciona realmente el trabajo tributario, de quien lo hace."],
+ [["Sat down with the senior tax manager to understand what the application had to do.","Me senté con el gerente senior de impuestos para entender lo que la aplicación debía hacer."],["The tax team owned the rules. I owned understanding them well enough to write them down.","El equipo de impuestos era dueño de las reglas. Yo me encargaba de entenderlas lo suficiente para documentarlas."]],
+ ["The tax need, understood","La necesidad tributaria, entendida"]],
+["Specification","Especificación","Functional specification","Especificación funcional",
+ ["Turn expert knowledge into something a developer can build.","Convertir el conocimiento del experto en algo que un desarrollador pueda construir."],
+ [["Wrote the requirements down and made them clear and unambiguous for the developer.","Escribí los requisitos y los dejé claros y sin ambigüedades para el desarrollador."],["Acted as the translator between the tax team and the technical team.","Fui el traductor entre el equipo de impuestos y el equipo técnico."]],
+ ["Requirements the developer could build from","Requisitos listos para que el desarrollador construya"]],
+["Build","Construcción","Development","Desarrollo",
+ ["The developer builds, feature by feature.","El desarrollador construye, funcionalidad por funcionalidad."],
+ [["The developer built each feature from the specification.","El desarrollador construyó cada funcionalidad a partir de la especificación."],["Each finished feature came back to me to be checked.","Cada funcionalidad terminada volvía a mí para ser verificada."]],
+ ["Features ready to test","Funcionalidades listas para probar"]],
+["Test cases","Casos de prueba","Test scenarios from the business","Escenarios de prueba del negocio",
+ ["Test with the tax department's own cases, not my own assumptions.","Probar con los casos del propio departamento de impuestos, no con mis supuestos."],
+ [["The tax department sent me specific cases to test against.","El departamento de impuestos me envió casos específicos para probar."],["I used those cases to test each finished feature.","Usé esos casos para probar cada funcionalidad terminada."]],
+ ["Specific cases from the tax area","Casos específicos del área de impuestos"]],
+["Acceptance testing","Pruebas de aceptación","User acceptance testing (UAT)","Pruebas de aceptación de usuario (UAT)",
+ ["Check that the developer delivered what tax asked for.","Verificar que el desarrollador entregó lo que impuestos pidió."],
+ [["Validated what the developer built against the tax department's cases.","Validé lo que construyó el desarrollador contra los casos del departamento de impuestos."],["Confirmed whether each feature met the tax department's expectation.","Confirmé si cada funcionalidad cumplía la expectativa del departamento de impuestos."]],
+ ["Feature accepted or sent back","Funcionalidad aceptada o devuelta"]],
+["Parallel run","Ejecución en paralelo","Parallel-run (back-to-back) testing","Prueba en paralelo (back-to-back)",
+ ["Prove the new application gives the same answer as the old one.","Demostrar que la nueva aplicación da la misma respuesta que la anterior."],
+ [["Ran the same scenarios through the old software and the new application.","Corrí los mismos escenarios en el software anterior y en la nueva aplicación."],["Compared the results: they had to be equal.","Comparé los resultados: debían ser iguales."]],
+ ["Evidence that old and new results match","Evidencia de que los resultados anterior y nuevo coinciden"]]];
+const tabs=document.getElementById('txs'),body=document.getElementById('txb');
+tabs.innerHTML=T.map((p,i)=>`<button class="ph1" role="tab" aria-selected="${i===0}" data-i="${i}"><i>${i+1}</i><span><span lang="en">${p[0]}</span><span lang="es">${p[1]}</span></span></button>`).join('');
+let cur=0;
+const show=i=>{cur=i;tabs.querySelectorAll('.ph1').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const p=T[i];
+ body.innerHTML=`<h3><span lang="en">${i+1}. ${p[2]}</span><span lang="es">${i+1}. ${p[3]}</span></h3><p class="lead"><span lang="en">${p[4][0]}</span><span lang="es">${p[4][1]}</span></p><ul>${p[5].map(b=>`<li><span lang="en">${b[0]}</span><span lang="es">${b[1]}</span></li>`).join('')}</ul><span class="out"><span lang="en">Output: ${p[6][0]}</span><span lang="es">Resultado: ${p[6][1]}</span></span>`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.ph1');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:T.length-1))%T.length;show(n);tabs.children[n].focus()}});
+show(0);
+}
+/* scroll progress */
+{const pg=document.getElementById('pg');const f=()=>{const d=document.documentElement;const m=d.scrollHeight-d.clientHeight;pg.style.width=(m>0?d.scrollTop/m*100:0)+'%'};addEventListener('scroll',f,{passive:true});f()}
+/* rotating role */
+{
+const rot=document.getElementById('rot');
+const words={en:['Finance systems lead','ERP transformation lead','Group reporting specialist','AI automation builder','IFRS 9 software founder'],es:['Líder de sistemas financieros','Líder de transformación ERP','Especialista en reporte de grupo','Constructor de automatización con IA','Fundador de software IFRS 9']};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ let wi=0,ci=0,del=false;
+ const tick=()=>{const l=document.documentElement.dataset.lang==='es'?'es':'en';const w=words[l][wi%words[l].length];
+  if(!del){ci++;rot.textContent=w.slice(0,ci);if(ci>=w.length){del=true;return setTimeout(tick,1700)}return setTimeout(tick,55)}
+  ci--;rot.textContent=w.slice(0,ci);if(ci<=0){del=false;wi++;return setTimeout(tick,300)}setTimeout(tick,28)};
+ setTimeout(tick,1200);
+}
+}
+/* count-up stats */
+{
+const els=[...document.querySelectorAll('.figs .big')];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const to=els.map(e=>+e.textContent);els.forEach(e=>e.textContent='0');
+ const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);els.forEach((el,i)=>el.textContent=Math.round(to[i]*e));if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+}
+
+/* Power BI style report demos (illustrative data) */
+{
+const C={a:'#2ee6cf',b:'#ffd27a',c:'#ff7a7a',d:'#7fa2ff',e:'#a78bfa'};
+const reports=[
+{tab:'Clearance account',title:'Clearance account report',
+ what:'Matches the money received in the bank to the tenant or customer allocations behind it, for each entity and month, and shows only what is out of balance. It reads the payment code from each bank description, groups bulk receipts and matches within a three-day window.',
+ before:['Bank receipts were matched by hand in Excel to the allocations posted in the ledger, per entity and per month','Three payment types made it slow: single deposits, bulk direct debits and bulk government payments','Bulk payments had to be traced to the individual accounts they covered','Unmatched items were carried forward in a workbook and chased each month'],
+ after:['The matching rules run automatically: single deposits, bulk direct debits and bulk payments linked by the code in the description','Eight cards show at a glance how far out of balance the account is, how many lines need review and what % of receipts are matched','Click any figure to see the exact lines behind it','Unmatched items carry forward to the next month by themselves'],
+ control:['A register shows every line with its match group, the rule that matched it and its status','Management sees the out-of-balance amount by entity, category and month, not just a total','Nothing is matched without a recorded reason, which gives auditors a clean trail'],
+ time:{manual:720,report:90,ml:'1 to 2 days',rl:'1 to 2 hours',per:'entity each month',saveText:'About 1 to 2 days saved per entity each month',assume:'Moves from matching every line by hand to reviewing exceptions only. Across five entities this is roughly 5 to 10 working days a month returned to the team.'}},
+{tab:'Bank consolidation',title:'Bank consolidation across 20 entities',
+ what:'Brings about 65 bank accounts from 20 entities into one view. Each account shows whether it is Current, Due, Late or Never reconciled, how many days overdue, and the gap between the general ledger, the bank ledger and the statement balance.',
+ before:['To know whether an account was reconciled, someone had to message each officer or open each company in the ERP one by one','There was no view across entities, so problems surfaced at month-end, often when the auditor asked','Chasing late reconciliations meant one person following up with a dozen others','Officers had no simple view of where their own accounts stood'],
+ after:['One report lists every account with its status, frequency, days overdue and last statement date','An account is only flagged late on days the bank actually moved, so there are no false alarms, and each account is judged on its own rhythm: daily, weekly or monthly','Officers see only their own entities, and the data refreshes in the morning and again after lunch','A weekly automatic email goes to the named officer when an account is more than 10 movement days behind'],
+ control:['Evidence that every account in every entity is reconciled, and when','A 30-day traffic-light grid shows the pattern for every account, so repeat late accounts stand out','Month-end sign-off becomes one review of the red rows'],
+ time:{manual:150,report:20,ml:'2 to 3 hours',rl:'reviewing red rows only',per:'day',saveText:'About 2 to 3 hours of daily chasing removed',assume:'The follow-up that used to be done by hand every day is replaced by the weekly automatic alert and a single review of the accounts that are late.'}},
+{tab:'Intercompany reconciliation',title:'Intercompany reconciliation',
+ what:'Compares what each entity says it is owed by the others against what the others say they owe, for every pair of entities, and lists the differences by pair with the oldest open item. It also catches items posted through ordinary journals, which the ERP intercompany report does not show.',
+ before:['Checking one pair meant opening two companies side by side and comparing the receivable with the payable','Up to 276 pairs are possible across about 24 entities','The ERP report misses anything posted as an ordinary journal instead of through the intercompany feature','Differences were found late, which delayed eliminations at consolidation'],
+ after:['A partner matrix shows every entity pair on one screen, with differences highlighted','A worklist lists open lines, unmatched first, with the days each has been open','A matched register shows each match, the rule that made it (same description, same amount within five days, reversals) and the days between the two sides','A check card confirms the net of all lines is zero'],
+ control:['Unmatched and unknown-partner amounts are tracked as their own measures','Every match is explained by a rule, so the tie-out can be reviewed and evidenced','A data-quality page exposes posting problems at source, so repeat differences can be fixed'],
+ time:{manual:1200,report:240,ml:'2 to 3 days',rl:'under half a day',per:'month-end',saveText:'About 2 to 3 days of tie-out reduced to under half a day',assume:'Eliminations are ready earlier, and mismatches that the ERP report cannot see are caught.'}},
+{tab:'Aged receivables',title:'Aged receivables',
+ what:'Ageing, DSO, collection effectiveness and overdue balances for every company in one report, with true point-in-time ageing for any chosen as-of date and drill-down from the group to the single customer entry.',
+ before:['An aged-debtor report was run for each company and the results stitched together in Excel','DSO and collection effectiveness were not tracked consistently','Managers asked for a new analysis each time they had a question','The monthly receivables pack took hours to assemble'],
+ after:['About 21 companies are found automatically and refreshed several times a day','Executive overview: balance, overdue %, DSO against target, collected month-to-date and collection effectiveness against target','Ageing detail, top debtors with credit-limit use, and a ledger-entry drill-down by contract, program, cost centre and project','Managers filter by company, state, posting group and date themselves'],
+ control:['Arrears risk and oldest items are visible every day, with a ready priority list for collections','Targets for DSO, collections and effectiveness are on the page, so performance is tracked the same way every month','Movement against last month shows quickly whether the balance is improving'],
+ time:{manual:300,report:15,ml:'4 to 6 hours',rl:'automatic',per:'month',saveText:'The monthly receivables pack goes from about 4 to 6 hours to automatic',assume:'Collections start each day from a ready-made list instead of a fresh export.'}}
+];
+const tabs=document.getElementById('tabs'),rep=document.getElementById('rep');
+const stc={'Open':'rgba(255,122,122,.2);color:#ff9b9b','In review':'rgba(255,210,122,.2);color:#ffd27a','Submitted':'rgba(127,162,255,.2);color:#9db8ff','Approved':'rgba(46,230,207,.2);color:#2ee6cf','Current':'rgba(46,230,207,.2);color:#2ee6cf','Matched':'rgba(46,230,207,.2);color:#2ee6cf','Unmatched':'rgba(255,122,122,.2);color:#ff9b9b','Due':'rgba(255,122,122,.2);color:#ff9b9b'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${m} min`};
+const ul=a=>`<ul>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+const sl=l=>`<div class="sl">${l.map(s=>`<span><i>${s[0]}</i>${s[1]} &#9662;</span>`).join('')}</div>`;
+const kc=(l,v,s,c)=>`<div class="kc" style="border-top-color:${c}"><span>${l}</span><b>${v}</b>${s?`<em>${s}</em>`:''}</div>`;
+const pt=(a,i)=>`<div class="ptabs">${a.map((x,k)=>`<span class="${k===i?'on':''}">${x}</span>`).join('')}</div>`;
+const chip=(t,c)=>`<span class="sc" style="background:${c}1f;color:${c}">${t}</span>`;
+const wrap=(th,inner)=>`<div class="pbl" role="img" aria-label="Example Power BI report page" style="--pbg:${th.bg};--pac:${th.ac};--pri:${th.ink}"><div class="pbs">${inner}</div></div>`;
+/* ---- invented sample data (seeded, so it is the same on every visit) ---- */
+const rnd=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261130);
+const ri=(a,b)=>Math.floor(a+rnd()*(b-a+1));
+const fmt=n=>Math.round(n).toLocaleString('en-AU'),money=n=>'$'+fmt(n),mm=n=>'$'+(n/1e6).toFixed(1)+'M';
+const ENT=['Alder Housing','Birch Services','Cedar Holdings','Dune Developments','Elm Care','Fern Property','Grove Living','Harbor Trust','Iris Communities','Juniper Support','Kestrel Homes','Linden Group','Maple Tenancies','Nova Assets','Oak Ridge','Pine Rentals','Quill Services','Reed Finance','Sage Lettings','Thistle Works'];
+const dd=d=>String(d).padStart(2,'0');
+const MONS=['Nov 2026','Oct 2026','Sep 2026'],MN={'Nov 2026':11,'Oct 2026':10,'Sep 2026':9};
+const R_='#D13438',A_='#E8830A',G_='#107C10';
+/* clearance lines */
+const CATS=['Direct debit','Card receipts','Bulk receipts','Cheque and other'];
+const CLR=[];MONS.forEach(m=>{for(let k=0;k<110;k++){const c=CATS[[0,0,1,1,1,2,2,3][ri(0,7)]],a=[ri(400,9000),ri(80,3200),ri(1500,26000),ri(300,5000)][CATS.indexOf(c)],r=rnd(),
+ st=r<.89?'Matched':r<.955?'Partly matched':'Unmatched',off=st==='Matched'?0:st==='Partly matched'?Math.round(a*(.04+rnd()*.12)):a;
+ CLR.push({m,ent:ENT[ri(0,19)],day:ri(1,28),cat:c,debit:a,credit:a-off,st})}});
+/* bank accounts */
+const BANKS=['Harbour Bank','Summit Bank','Metro Credit Union','Coastal Bank'],ATYP=['Operating','Rent receipts','Trust','Savings','Clearing','Payroll'];
+const CNT=[4,3,4,3,3,3,3,4,3,4,4,3,3,3,3,3,3,3,3,3],DUE=[6,17,29,41,52],LATE=[23,58],NEVER=[44];
+const ACC=[];ENT.forEach((e,ei)=>{for(let k=0;k<CNT[ei];k++){const n=ACC.length,s=DUE.includes(n)?'Due':LATE.includes(n)?'Late':NEVER.includes(n)?'Never reconciled':'Current',
+ q=(ATYP[(ei+k)%6]==='Savings'||ATYP[(ei+k)%6]==='Trust')&&s==='Current'&&n%2,bal=ri(8000,260000),
+ gl=s==='Due'?ri(300,2400):s==='Late'?0:(rnd()<.06?ri(40,500):0);
+ ACC.push({ent:e,ei,name:BANKS[(n*7+ei)%4]+' · '+ATYP[(ei+k)%6]+' ··'+ri(1000,9999),s,freq:q?'Quarterly':'Monthly',
+ od:s==='Due'?ri(3,12):s==='Late'?ri(33,41):s==='Never reconciled'?'n/a':0,
+ last:s==='Current'?(q?'30/09/2026':'30/11/2026'):s==='Due'?'31/10/2026':s==='Late'?'30/09/2026':'never',bal,led:bal+gl,out:s==='Current'?ri(0,3):ri(1,6),gl,
+ mon:s==='Current'?[1,1,1,1,1,1]:s==='Due'?[1,1,1,1,1,0]:s==='Late'?[1,1,1,1,0,0]:[0,0,0,0,0,0]})}});
+/* intercompany */
+const ICE=ENT.slice(0,12),PAIRS=[];
+for(let a=0;a<12;a++)for(let b=a+1;b<12;b++){const rec=ri(0,10)<7?ri(2000,64000):0;if(!rec)continue;const hit=rnd()<.2,diff=hit?ri(150,1600)*(rnd()<.5?1:-1):0,n=ri(3,5);
+ const cuts=[];let left=rec;for(let k=0;k<n;k++){const v=k===n-1?left:Math.round(rec/n*(.6+rnd()*.8));cuts.push(Math.min(v,left));left-=cuts[k]}
+ const bad=hit?ri(0,n-1):-1,lines=cuts.map((v,k)=>({d:ri(1,28),doc:'IC'+ri(10000,99999),desc:['Management fee','Shared services recharge','Payroll recharge','Loan interest','Cost allocation'][ri(0,4)],rec:v,pay:k===bad?v-diff:v,ok:k!==bad}));
+ PAIRS.push({a,b,rec,pay:rec-diff,diff,lines,age:hit?ri(2,14):0,rule:['Same reference','Exact amount and date','Sum of lines','Rule on description'][ri(0,3)]})}
+/* receivables */
+const ARC=[...ENT,'Umber Lettings'],STS=['NSW','VIC','QLD','WA','SA','TAS'];
+const ARD=ARC.map((c,k)=>{const base=ri(300000,900000),cur=Math.round(base*(.88+rnd()*.07)),rest=base-cur;return{c,st:STS[k%6],b:[cur,Math.round(rest*.5),Math.round(rest*.25),Math.round(rest*.15),Math.round(rest*.1)],dso:ri(24,35),cei:ri(90,98),col:Math.round(base*(.7+rnd()*.15))}});
+const CUS=[];for(let k=0;k<70;k++){const co=ARD[ri(0,20)],ov=rnd()<.45?ri(300,38000):0;CUS.push({id:'C'+(10400+k*13),co:co.c,st:co.st,bal:ov+ri(800,16000),ov,old:ov?ri(5,120):0,pay:dd(ri(1,28))+'/11/2026'})}
+const S=[0,1,2,3].map(()=>({p:0,ent:'All',st:'All',mon:'Nov 2026',cat:'All',q:'',pair:null,co:'All',state:'All',age:'All'}));
+const sel=(k,l,o,v)=>`<label class="sl1"><i>${l}</i><select data-k="${k}">${o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+const pgs=(arr,p)=>`<div class="ptabs" role="tablist">${arr.map((x,k)=>`<button type="button" role="tab" aria-selected="${k===p}" class="${k===p?'on':''}" data-pg="${k}">${x}</button>`).join('')}</div>`;
+const th2=(a)=>`<tr>${a.map(x=>`<th>${x}</th>`).join('')}</tr>`;
+const tbl=(h,rows,cls)=>`<div class="tw ${cls||''}"><table class="mx"><thead>${th2(h)}</thead><tbody>${rows}</tbody></table></div>`;
+const stChip=s=>chip(s,s==='Matched'||s==='Current'?G_:s==='Unmatched'||s==='Late'?R_:s==='Never reconciled'?'#7A1F1F':A_);
+const shell=(i,t,inner)=>`<div class="pbl" role="group" aria-label="Interactive example Power BI report" style="--pbg:${t.bg};--pac:${t.ac};--pri:${t.ink}"><div class="pbs">${inner}</div></div>`;
+const bars=(rows,col)=>rows.map(x=>`<div class="hb"><span>${x[0]}</span><div><i style="width:${Math.max(2,x[1]/Math.max(...rows.map(y=>y[1]),1)*100)}%;background:${col}"></i></div><em>${x[2]}</em></div>`).join('');
+
+const canvas=i=>{const s=S[i];
+ if(i===0){const t={bg:'#F5F4F1',ac:'#31506E',ink:'#201F1E'};
+  const pages=['Reconciliation','Register','Summary'];
+  const inM=CLR.filter(l=>l.m===s.mon),f=inM.filter(l=>(s.ent==='All'||l.ent===s.ent)&&(s.cat==='All'||l.cat===s.cat)&&(s.st==='All'||l.st===s.st));
+  const sum=(a,k)=>a.reduce((x,l)=>x+(k==='diff'?l.debit-l.credit:l[k]),0);
+  const deb=sum(f,'debit'),cre=sum(f,'credit'),oob=deb-cre,um=sum(f.filter(l=>l.st==='Unmatched'),'diff'),pm=sum(f.filter(l=>l.st==='Partly matched'),'diff'),rev=f.filter(l=>l.st!=='Matched');
+  const row=l=>`<tr><td class="fl">${l.st==='Matched'?'':'&#9873;'}</td><td>${stChip(l.st)}</td><td>${l.ent}</td><td>${dd(l.day)}/${dd(MN[l.m])}/2026</td><td>${l.cat}</td><td>${fmt(l.debit)}</td><td>${fmt(l.credit)}</td><td class="${l.debit-l.credit?'neg':''}">${fmt(l.debit-l.credit)}</td></tr>`;
+  const H=['','Status','Entity','Date','Category','Debit','Credit','Difference'];
+  const sls=`<div class="sl">${sel('mon','Month',MONS,s.mon)}${sel('ent','Entity',['All',...ENT],s.ent)}${sel('cat','Category',['All',...CATS],s.cat)}${sel('st','Status',['All','Matched','Partly matched','Unmatched'],s.st)}</div>`;
+  let body;
+  if(s.p===0){body=`<div class="ph">Clearance account reconciliation</div>${sls}
+  <div class="kg k4">${kc('Out of balance by',money(oob),'',R_)}${kc('Lines to review',rev.length,'',A_)}${kc('Debits',money(deb),'',t.ac)}${kc('Credits',money(cre),'',t.ac)}${kc('Unmatched receipts',money(um),'',R_)}${kc('Partly matched (off by)',money(pm),'',A_)}${kc('Receipts matched %',(deb?cre/deb*100:100).toFixed(1)+'%','',G_)}${kc('Net balance',(oob?'-':'')+money(oob),'',t.ink)}</div>
+  ${tbl(['Category','Debits','Credits','Difference','Out of balance'],CATS.map(c=>{const g=f.filter(l=>l.cat===c),d=sum(g,'debit'),k=sum(g,'credit');return`<tr><td>${c}</td><td>${fmt(d)}</td><td>${fmt(k)}</td><td>${fmt(d-k)}</td><td class="${d-k?'neg':''}">${fmt(d-k)}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td>${fmt(deb)}</td><td>${fmt(cre)}</td><td>${fmt(oob)}</td><td class="${oob?'neg':''}">${fmt(oob)}</td></tr>`)}
+  <div class="cb"><b>Lines to review (${rev.length}). Choose a status above to filter, or open the Register page for every line.</b></div>${tbl(H,rev.slice(0,8).map(row).join('')||'<tr><td colspan="8">Nothing to review for this selection.</td></tr>')}`}
+  else if(s.p===1){const q=s.q.toLowerCase(),g=f.filter(l=>!q||(l.ent+l.cat+l.st).toLowerCase().includes(q));
+   body=`<div class="ph">Register<span class="asof">${g.length} lines</span></div>${sls}<input class="sq" data-k="q" placeholder="Search entity, category or status" value="${esc(s.q)}" aria-label="Search the register">${tbl(H,g.map(row).join('')||'<tr><td colspan="8">No lines.</td></tr>','scr')}`}
+  else{const g=inM.filter(l=>s.ent==='All'||l.ent===s.ent);
+   body=`<div class="ph">Summary by entity</div>${sls}${tbl(['Entity','Lines','Debits','Credits','Out of balance','Matched %'],ENT.filter(e=>s.ent==='All'||e===s.ent).map(e=>{const a=inM.filter(l=>l.ent===e),d=sum(a,'debit'),k=sum(a,'credit');return`<tr><td>${e}</td><td>${a.length}</td><td>${fmt(d)}</td><td>${fmt(k)}</td><td class="${d-k?'neg':''}">${fmt(d-k)}</td><td>${d?(k/d*100).toFixed(1):'100.0'}%</td></tr>`}).join(''),'scr')}
+   <div class="cb"><b>Out of balance by month</b>${bars(MONS.slice().reverse().map(m=>{const a=CLR.filter(l=>l.m===m&&(s.ent==='All'||l.ent===s.ent)),o=sum(a,'debit')-sum(a,'credit');return[m,o,money(o)]}),R_)}</div>`}
+  return shell(i,t,body+pgs(pages,s.p))}
+ if(i===1){const t={bg:'#F5F7FA',ac:'#1B4B8F',ink:'#1A2433'};
+  const pages=['Overview','Reconciliation status','Monthly activity','Daily grid'],SS=['Current','Due','Late','Never reconciled'];
+  const f=ACC.filter(a=>(s.ent==='All'||a.ent===s.ent)&&(s.st==='All'||a.s===s.st)),c=k=>f.filter(a=>a.s===k).length;
+  const kcb=(l,v,col,k)=>`<div class="kc kbtn${s.st===k?' sel':''}" tabindex="0" role="button" data-set="st" data-v="${k}" style="border-top-color:${col}"><span>${l}</span><b>${v}</b></div>`;
+  const side=`<div class="side"><b>Bank reconciliation</b>${pages.map((x,k)=>`<button type="button" class="nv${k===s.p?' on':''}" data-pg="${k}">${x}</button>`).join('')}<hr><s>Entity<select data-k="ent">${['All',...ENT].map(x=>`<option${x===s.ent?' selected':''}>${x}</option>`).join('')}</select></s><s>Status group<select data-k="st">${['All',...SS].map(x=>`<option${x===s.st?' selected':''}>${x}</option>`).join('')}</select></s><s>As-of date<em>30 Nov 2026</em></s><button type="button" class="clr" data-reset="1">Clear filters</button></div>`;
+  const kp=`<div class="kg k5">${kcb('Accounts total',f.length,t.ac,'All')}${kcb('Current',c('Current'),G_,'Current')}${kcb('Due',c('Due'),'#FAB219','Due')}${kcb('Late or critical',c('Late'),R_,'Late')}${kcb('Never reconciled',c('Never reconciled'),'#7A1F1F','Never reconciled')}</div>`;
+  let body;
+  if(s.p===0)body=`<div class="ph">Overview<span class="asof">As of 30 Nov 2026</span></div>${kp}<div class="cb"><b>Accounts by entity and status (click a card above to filter)</b>${ENT.filter(e=>s.ent==='All'||e===s.ent).map(e=>{const a=f.filter(x=>x.ent===e);return a.length?`<div class="seg"><span>${e}</span><div>${SS.map((k,j)=>{const n=a.filter(x=>x.s===k).length;return n?`<i style="flex:${n};background:${[G_,'#FAB219',R_,'#7A1F1F'][j]}" title="${k}: ${n}">${n}</i>`:''}).join('')}</div></div>`:''}).join('')}</div>`;
+  else if(s.p===1)body=`<div class="ph">Reconciliation status<span class="asof">As of 30 Nov 2026</span></div>${kp}${tbl(['Account','Status','Frequency','Days overdue','Last statement','Statement bal.','Ledger bal.','Open items','GL variance'],ENT.filter(e=>f.some(a=>a.ent===e)).map(e=>`<tr class="grp"><td colspan="9">${e}</td></tr>`+f.filter(a=>a.ent===e).map(a=>`<tr><td>${a.name}</td><td>${stChip(a.s)}</td><td>${a.freq}</td><td>${a.od}</td><td>${a.last}</td><td>${fmt(a.bal)}</td><td>${fmt(a.led)}</td><td>${a.out}</td><td class="${a.gl?'neg':''}">${fmt(a.gl)}</td></tr>`).join('')).join('')||'<tr><td colspan="9">No accounts for this selection.</td></tr>','scr tall')}`;
+  else if(s.p===2){const M=['Jun','Jul','Aug','Sep','Oct','Nov'];body=`<div class="ph">Monthly activity<span class="asof">Accounts reconciled per month</span></div>${tbl(['Entity',...M],ENT.filter(e=>s.ent==='All'||e===s.ent).map(e=>{const a=f.filter(x=>x.ent===e);return a.length?`<tr><td>${e}</td>${M.map((m,k)=>{const n=a.filter(x=>x.mon[k]).length,col=n===a.length?G_:n?A_:R_;return`<td style="color:${col};font-weight:600">${n}/${a.length}</td>`}).join('')}</tr>`:''}).join(''),'scr tall')}`}
+  else body=`<div class="ph">Daily grid<span class="asof">November 2026: a bank day is flagged only when the bank moved</span></div><div class="dgrid"><div class="dh"><span></span>${Array.from({length:30},(_,k)=>`<b>${k+1}</b>`).join('')}</div>${ENT.filter(e=>s.ent==='All'||e===s.ent).map((e,r)=>{const a=f.filter(x=>x.ent===e);if(!a.length)return'';const bad=a.some(x=>x.s!=='Current');return`<div class="dr"><span>${e}</span>${Array.from({length:30},(_,k)=>{const mv=((k*7+r*3)%5)!==0;return`<i class="${!mv?'e':bad&&k>=(a.some(x=>x.s==='Late')?3:20)?'x':'o'}"></i>`}).join('')}</div>`}).join('')}</div><p class="key"><i class="o"></i> bank moved and reconciled <i class="x"></i> bank moved, not reconciled <i class="e"></i> no bank movement</p>`;
+  return `<div class="pbl" role="group" aria-label="Interactive example Power BI report" style="--pbg:${t.bg};--pac:${t.ac};--pri:${t.ink}">${side}<div class="pbs">${body}${pgs(pages,s.p)}</div></div>`}
+ if(i===2){const t={bg:'#F5F4F1',ac:'#31506E',ink:'#201F1E'};
+  const pages=['Partner matrix','Pair worklist','IC feature','Matched register','Data probe'];
+  const nm=x=>ICE[x],pk=p=>nm(p.a)+' and '+nm(p.b),open=PAIRS.filter(p=>p.diff),tot=open.reduce((x,p)=>x+Math.abs(p.diff),0),recT=PAIRS.reduce((x,p)=>x+p.rec,0);
+  const sp=s.pair!==null?PAIRS[s.pair]:open[0];if(s.pair===null)s.pair=PAIRS.indexOf(open[0]);
+  const kp=`<div class="kg k4">${kc('Unmatched $',money(tot),'',R_)}${kc('Pairs with a difference',open.length,'of '+PAIRS.length,A_)}${kc('Matched % of receivables',((1-tot/recT)*100).toFixed(1)+'%','',G_)}${kc('Net of all lines','$0','must be 0',t.ink)}</div>`;
+  let body;
+  if(s.p===0)body=`<div class="ph">Intercompany partner matrix</div><div class="sl">${sel('mon','Month',['Nov 2026'],'Nov 2026')}</div>${kp}<div class="tw"><table class="mx hm"><thead><tr><th>Owed by / to</th>${ICE.map((e,k)=>`<th title="${e}">${e.split(' ')[0]}</th>`).join('')}</tr></thead><tbody>${ICE.map((e,r)=>`<tr><td>${e}</td>${ICE.map((x,c)=>{if(r===c)return'<td class="dg">-</td>';const p=PAIRS.findIndex(q=>(q.a===r&&q.b===c)||(q.a===c&&q.b===r));if(p<0)return'<td class="dg">.</td>';const d=Math.abs(PAIRS[p].diff);return d?`<td class="hot${s.pair===p?' pick':''}" data-pair="${p}" tabindex="0" role="button" style="background:rgba(209,52,56,${Math.min(.8,.25+d/2500)})" title="Open ${pk(PAIRS[p])}">${fmt(d)}</td>`:`<td class="ok">0</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="key">Click a red cell to open that pair. ${PAIRS.length} partner pairs with activity this month.</p>`;
+  else if(s.p===1)body=`<div class="ph">Pair worklist<span class="asof">${open.length} pairs to clear</span></div>${kp}${tbl(['Pair','Receivable','Payable','Difference','Unmatched lines','Oldest open item','Status'],open.slice().sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff)).map(p=>`<tr class="clk" tabindex="0" data-pair="${PAIRS.indexOf(p)}" data-goto="2"><td>${pk(p)}</td><td>${fmt(p.rec)}</td><td>${fmt(p.pay)}</td><td class="neg">${fmt(p.diff)}</td><td>${p.lines.filter(l=>!l.ok).length}</td><td>${p.age} days</td><td>${chip('Difference',R_)}</td></tr>`).join(''),'scr')}<p class="key">Click a row to see the lines behind it.</p>`;
+  else if(s.p===2){const p=sp,L=(k)=>p.lines.map(l=>`<tr><td>${dd(l.d)}/11/2026</td><td>${l.doc}</td><td>${l.desc}</td><td>${fmt(l[k])}</td><td>${l.ok?chip('Matched',G_):chip('Unmatched',R_)}</td></tr>`).join('');
+   body=`<div class="ph">IC feature: ${pk(p)}</div><div class="sl">${sel('pairsel','Pair',PAIRS.map(pk),pk(p))}</div><div class="cg"><div class="cb"><b>${nm(p.a)} receivable from ${nm(p.b)}: ${money(p.rec)}</b>${tbl(['Date','Document','Description','Amount','Status'],L('rec'))}</div><div class="cb"><b>${nm(p.b)} payable to ${nm(p.a)}: ${money(p.pay)}</b>${tbl(['Date','Document','Description','Amount','Status'],L('pay'))}</div></div><div class="kg k4">${kc('Difference',money(p.diff),'',p.diff?R_:G_)}${kc('Unmatched lines',p.lines.filter(l=>!l.ok).length,'',A_)}${kc('Oldest open item',p.age+' days','',t.ac)}${kc('Status',p.diff?'To clear':'Matched','',p.diff?R_:G_)}</div>`}
+  else if(s.p===3){const m=PAIRS.filter(p=>!p.diff&&(s.ent==='All'||nm(p.a)===s.ent||nm(p.b)===s.ent)),rows=m.flatMap(p=>p.lines.map(l=>({p,l})));
+   body=`<div class="ph">Matched register<span class="asof">${rows.length} matched lines</span></div><div class="sl">${sel('ent','Entity',['All',...ICE],s.ent)}</div>${tbl(['Pair','Date','Document','Amount','Rule that matched'],rows.map(x=>`<tr><td>${pk(x.p)}</td><td>${dd(x.l.d)}/11/2026</td><td>${x.l.doc}</td><td>${fmt(x.l.rec)}</td><td>${x.p.rule}</td></tr>`).join('')||'<tr><td colspan="5">No matched lines for this selection.</td></tr>','scr')}`}
+  else body=`<div class="ph">Data probe: is the report complete?</div>${tbl(['Check','Result','Status'],[['Net of all intercompany lines is zero','$0',chip('Pass',G_)],['Lines posted by ordinary journals (missed by the ERP report)','14 lines, '+money(38420),chip('Included',G_)],['Lines with an unknown partner','3 lines, $310',chip('Review',A_)],['Pairs with a difference',open.length+' pairs, '+money(tot),chip('Review',A_)],['Duplicate documents','0',chip('Pass',G_)],['Entities with no partner code set','0',chip('Pass',G_)]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join(''))}`;
+  return shell(i,t,body+pgs(pages,s.p))}
+ const t={bg:'#FAF9F7',ac:'#27896C',ink:'#1A1917'},O='#E64A19',G=G_;
+ const pages=['Executive overview','Ageing detail','Customer overdue','Customer detail'],BK=['Current','1 to 30','31 to 60','61 to 90','90+'];
+ const F=ARD.filter(c=>(s.co==='All'||c.c===s.co)&&(s.state==='All'||c.st===s.state)),bs=BK.map((_,k)=>F.reduce((x,c)=>x+c.b[k],0)),bal=bs.reduce((x,y)=>x+y,0),ov=bal-bs[0];
+ const avg=k=>F.length?F.reduce((x,c)=>x+c[k],0)/F.length:0;
+ const sls=`<div class="sl">${sel('co','Company',['All',...ARC],s.co)}${sel('state','State',['All',...STS],s.state)}</div>`;
+ let body;
+ if(s.p===0){const f=[.93,.94,.955,.97,.985,1],mo=['Jun','Jul','Aug','Sep','Oct','Nov'];
+  body=`<div class="ph">Executive overview</div>${sls}<div class="kg k5">${kc('AR balance',mm(bal),'',t.ac)}${kc('Overdue',mm(ov),(bal?ov/bal*100:0).toFixed(1)+'% overdue',O)}${kc('DSO',Math.round(avg('dso'))+' days','target 30',avg('dso')<=30?G:O)}${kc('Collected MTD',mm(F.reduce((x,c)=>x+c.col,0)),'',G)}${kc('CEI',Math.round(avg('cei'))+'%','target 95%',avg('cei')>=95?G:O)}</div>
+  <div class="cg"><div class="cb"><b>Ageing profile</b><div class="cols">${bs.map((v,k)=>`<div><i style="height:${Math.max(6,v/Math.max(bs[0],1)*100)}%;background:${k?O:G}"></i><span>${BK[k]}</span><em>${mm(v)}</em></div>`).join('')}</div></div>
+  <div class="cb"><b>Balance by month</b><div class="cols">${f.map((x,k)=>`<div><i style="height:${Math.max(6,x*100*.95)}%;background:${t.ac}"></i><span>${mo[k]}</span><em>${mm(bal*x)}</em></div>`).join('')}</div></div></div>
+  <div class="cb"><b>Overdue by state</b>${bars(STS.map(x=>[x,ARD.filter(c=>c.st===x&&(s.co==='All'||c.c===s.co)).reduce((a,c)=>a+c.b[1]+c.b[2]+c.b[3]+c.b[4],0)]).map(x=>[x[0],x[1],mm(x[1])]),O)}</div>`}
+ else if(s.p===1)body=`<div class="ph">Ageing detail</div>${sls}${tbl(['Company','State',...BK,'Total'],F.map(c=>`<tr><td>${c.c}</td><td>${c.st}</td>${c.b.map((v,k)=>`<td class="${k>1&&v>60000?'neg':''}">${fmt(v)}</td>`).join('')}<td>${fmt(c.b.reduce((x,y)=>x+y,0))}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td></td>${bs.map(v=>`<td>${fmt(v)}</td>`).join('')}<td>${fmt(bal)}</td></tr>`,'scr tall')}`;
+ else{const C=CUS.filter(c=>(s.co==='All'||c.co===s.co)&&(s.state==='All'||c.st===s.state));
+  if(s.p===2)body=`<div class="ph">Customer overdue</div>${sls}<div class="cb"><b>Top 10 customers by overdue balance</b>${bars(C.filter(c=>c.ov).sort((a,b)=>b.ov-a.ov).slice(0,10).map(c=>[c.id,c.ov,money(c.ov)+' · '+c.old+' days']),O)||'No overdue customers.'}</div>`;
+  else{const q=s.q.toLowerCase(),g=C.filter(c=>(!q||c.id.toLowerCase().includes(q)||c.co.toLowerCase().includes(q))&&(s.age==='All'||(s.age==='Overdue'?c.ov>0:c.ov===0)));
+   body=`<div class="ph">Customer detail<span class="asof">${g.length} customers</span></div>${sls.replace('</div>',sel('age','Ageing',['All','Overdue','Current only'],s.age==='Current only'?'Current only':s.age)+'</div>')}<input class="sq" data-k="q" placeholder="Search customer or company" value="${esc(s.q)}" aria-label="Search customers">${tbl(['Customer','Company','State','Balance','Overdue','Oldest item','Last payment'],g.map(c=>`<tr><td>${c.id}</td><td>${c.co}</td><td>${c.st}</td><td>${fmt(c.bal)}</td><td class="${c.ov?'neg':''}">${fmt(c.ov)}</td><td>${c.old?c.old+' days':'-'}</td><td>${c.pay}</td></tr>`).join(''),'scr')}`}}
+ return shell(i,t,body+pgs(pages,s.p))
+};
+
+const PBI=['clear','bank','ic','ar'];
+const render=i=>{const d=reports[i];
+ tabs.innerHTML=reports.map((x,k)=>`<button role="tab" aria-selected="${k===i}" data-k="${k}">${esc(x.tab)}</button>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>render(+b.dataset.k));
+ const pct=Math.round((d.time.manual-d.time.report)/d.time.manual*100);
+ rep.innerHTML=`<div class="rtext"><h3>${esc(d.title)}</h3><p>${esc(d.what)}</p>
+ <div class="rcols"><div><h4>Before: the manual process</h4>${ul(d.before)}</div>
+ <div><h4>With the report</h4>${ul(d.after)}</div>
+ <div><h4>Control and management</h4>${ul(d.control)}</div></div>
+ <div class="tm"><div class="tmh"><b>${esc(d.time.saveText)}</b><span>${pct}% less effort</span></div>
+ <div class="tmr"><span>Manual</span><div class="tbar"><i data-w="100" style="background:#ff7a7a"></i></div><em>${esc(d.time.ml)}</em></div>
+ <div class="tmr"><span>With report</span><div class="tbar"><i data-w="${Math.max(4,d.time.report/d.time.manual*100)}" style="background:#2ee6cf"></i></div><em>${esc(d.time.rl)}</em></div>
+ <p class="tma"><b>Estimate, per ${esc(d.time.per)}; to be confirmed with measured figures.</b> ${esc(d.time.assume)}</p></div></div>
+ <div class="pcv" data-i="${i}"><p class="phint">Interactive demo, built to work like Power BI: click page tabs, slicers, charts and matrix rows. <a href="powerbi/index.html#${PBI[i]}-0" target="_blank" rel="noopener">Open full screen</a></p><iframe class="pbf" title="Interactive example: ${esc(d.title)}" loading="lazy" src="powerbi/index.html#${PBI[i]}-0"></iframe></div>`;
+ const go=()=>rep.querySelectorAll('.bar i,.tbar i').forEach(e=>e.style.width=e.dataset.w+'%');
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)go();else requestAnimationFrame(()=>requestAnimationFrame(go));
+};
+render(0);
+const redraw=(i,keep)=>{const box=rep.querySelector('.pcb');if(!box)return;box.innerHTML=canvas(i);if(keep){const e=box.querySelector('[data-k="'+keep+'"]');if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(_){}}}};
+const cur=()=>tabs.querySelector('[aria-selected="true"]')?+tabs.querySelector('[aria-selected="true"]').dataset.k:0;
+rep.addEventListener('click',e=>{const i=cur(),s=S[i];let x;
+ if(x=e.target.closest('[data-pg]')){s.p=+x.dataset.pg;redraw(i)}
+ else if(x=e.target.closest('[data-pair]')){s.pair=+x.dataset.pair;if(x.dataset.goto)s.p=+x.dataset.goto;else s.p=2;redraw(i)}
+ else if(x=e.target.closest('[data-set]')){s[x.dataset.set]=s[x.dataset.set]===x.dataset.v?'All':x.dataset.v;redraw(i)}
+ else if(e.target.closest('[data-reset]')){s.ent='All';s.st='All';redraw(i)}});
+rep.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const x=e.target.closest('[data-pair],[data-set]');if(x){e.preventDefault();x.click()}}});
+rep.addEventListener('change',e=>{const x=e.target.closest('select[data-k]');if(!x)return;const i=cur(),s=S[i];if(x.dataset.k==='pairsel'){const n=PAIRS.findIndex(p=>ICE[p.a]+' and '+ICE[p.b]===x.value);s.pair=n}else s[x.dataset.k]=x.value;redraw(i)});
+rep.addEventListener('input',e=>{const x=e.target.closest('input[data-k]');if(!x)return;const i=cur();S[i][x.dataset.k]=x.value;redraw(i,x.dataset.k)});
+}
+/* hero pointer parallax */
+{
+const hero=document.querySelector('.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+}
+
+/* form: draft only, opens the visitor's mail app */
+document.getElementById('f').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),m=document.getElementById('m').value.trim(),t=document.getElementById('t');
+  const ok=document.getElementById('ok');ok.style.display='block';
+  const es=document.documentElement.dataset.lang==='es';
+  if(!n||!e||!m||!/^\S+@\S+\.\S+$/.test(e)){ok.textContent=es?'Completa nombre, un email válido y mensaje.':'Please add your name, a valid email and a message.';return}
+  const href='mailto:polopatermar@hotmail.com?subject='+encodeURIComponent(t.options[t.selectedIndex].text+' — '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+'\n'+e);
+  ok.textContent=es?'Abriendo tu correo. Si no se abre, escribe a polopatermar@hotmail.com.':'Opening your email app. If nothing opens, write to polopatermar@hotmail.com.';
+  try{window.location.href=href}catch(err){}
+});
+}
+</script>
+</body>
+</html>

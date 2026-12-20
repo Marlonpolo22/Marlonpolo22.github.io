@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principal or agent? Revenue in NDIS and aged care under IFRS 15 | Marlon Polo</title>
+<meta name="description" content="How NDIS and aged care providers decide between gross and net revenue under IFRS 15 and AASB 15: the control test, six worked examples and an interactive money-flow map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fe,#0a1020);--ink:light-dark(#0b1630,#eef2ff);--mute:light-dark(#4b5675,#aab5d8);--line:light-dark(#dde5f6,#27325c);--panel:light-dark(#fff,#121b38);--blue:light-dark(#2750f2,#7fa2ff);--teal:light-dark(#0b7d6f,#2ee6cf);--warm:light-dark(#b45309,#ffd27a);--soft:light-dark(#eaf0ff,#17224a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--blue)}
+.top{background:#0a1128;color:#eef2ff;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(36px,5vw,64px);background-image:radial-gradient(60% 90% at 85% 0%,rgba(47,107,255,.45),transparent),radial-gradient(40% 70% at 0% 100%,rgba(46,230,207,.2),transparent)}
+.top a.back{color:#9db8ff;text-decoration:none;font-weight:600;font-size:15px}
+.top h1{font-size:clamp(30px,5vw,54px);line-height:1.12;letter-spacing:-.025em;margin:18px 0 14px;max-width:20ch;font-weight:800}
+.top p{max-width:60ch;color:#cdd6ee;font-size:18px;margin:0}
+.by{margin-top:18px;font-size:14px;color:#9db8ff;font-weight:600}
+main{max-width:860px;margin:0 auto;padding:36px max(5vw,16px) 80px}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.02em;margin:44px 0 10px}
+h3{font-size:19px;margin:24px 0 6px}
+p{margin:0 0 14px}.mute{color:var(--mute)}
+.note{background:var(--soft);border-radius:16px;padding:14px 18px;font-size:15px;color:var(--mute)}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:18px 0}
+.rule b{color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h4{margin:0 0 4px;font-size:16px}.card p{font-size:15px;color:var(--mute);margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.p{background:rgba(39,80,242,.14);color:var(--blue)}.a{background:rgba(11,125,111,.15);color:var(--teal)}.z{background:rgba(180,83,9,.15);color:var(--warm)}
+.lab{border:1px solid var(--line);border-radius:26px;background:var(--panel);padding:20px;margin:18px 0;box-shadow:0 18px 44px rgba(20,40,120,.12)}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sel button{font:600 14px inherit;font-family:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.sel button[aria-pressed=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);border-color:transparent;color:#fff}
+.sel button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+svg{width:100%;height:auto;display:block}svg text{font:700 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}svg .s{font-weight:500;font-size:12px;fill:var(--mute)}
+.ind{list-style:none;margin:8px 0 0;padding:0;font-size:15px}.ind li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ind i{font-style:normal;font-weight:800;flex:none;width:2.6em}.yes{color:var(--blue)}.no{color:var(--teal)}
+.verdict{border-radius:16px;padding:14px 16px;margin-top:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.cmp{width:100%;font-size:15px}.cmp td,.cmp th{vertical-align:top}
+.src li{margin-bottom:6px;font-size:15px}
+.arg{font-size:14.5px;color:var(--mute);margin:8px 0 0}.bars .bar{margin:8px 0}.bars span.l{display:flex;justify-content:space-between;font-size:15px;font-weight:600}.bars i{display:block;height:24px;background:var(--blue);border-radius:4px;min-width:3px}.bars .k i{background:var(--warm)}.cmp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:16px 0}@media(max-width:720px){.cmp2{grid-template-columns:minmax(0,1fr)}}.cta{background:linear-gradient(135deg,#0b1a4d,#1f3fbf);color:#eef2ff;border-radius:24px;padding:26px 28px;margin-top:40px}.cta a{color:#2ee6cf;font-weight:700}
+@media(max-width:720px){.cards,.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../index.html">&larr; Marlon Polo</a>
+  <h1>Principal or agent? How to recognise NDIS and aged care revenue under IFRS 15</h1>
+  <p>One question decides whether you report $100 of revenue or $5: do you control the service before the customer gets it? Here is how to answer it, with worked examples from disability and aged care.</p>
+  <div class="by">By Marlon Polo · Finance systems and technical accounting · Melbourne</div>
+</header>
+<main>
+<p class="note">General information from my experience in NDIS and aged care accounting. It is not accounting or audit advice. Contract terms decide the answer, so agree each judgement with your auditor. Examples use invented figures.</p>
+
+<h2>Why this question matters</h2>
+<p>Disability and aged care providers rarely deliver everything with their own staff. They subcontract therapy, arrange gardening and cleaning, hold funds for a participant, or pay third-party invoices from a plan. In each case money passes through the provider, and the accounting question is whether that money is the provider's revenue or someone else's.</p>
+<p>Get it wrong and the income statement is misstated in two places: revenue and the matching costs. Profit usually stays the same, which is why this error can hide for years. It changes margins, growth rates, ratios and any covenant or funding metric built on revenue.</p>
+
+<h2>What IFRS 15 says</h2>
+<p>In Australia the same rules sit in AASB 15, the Australian version of IFRS 15. Not-for-profit providers also need to consider AASB 1058. The principal-versus-agent guidance is in Appendix B, paragraphs B34 to B38.</p>
+<div class="rule">
+  <p><b>Step 1, B34A: identify each specified service.</b> Decide what distinct service the customer is actually getting. One contract can contain several, and the answer can differ for each.</p>
+  <p><b>Step 2, B35 and B35A: do you control it before it transfers?</b> You are a <b>principal</b> if you control the service before the customer receives it. That includes controlling a good you obtain from someone else, a right to a service you can direct the other party to perform for you, or a service you combine with others into the final service you promise.</p>
+  <p><b>Step 3, B37: look at the indicators.</b> Control is more likely when (a) you are primarily responsible for delivering the service, (b) you carry inventory or capacity risk before or after, and (c) you have discretion in setting the price. B37A says the weight of each indicator depends on the contract.</p>
+  <p style="margin:0"><b>Result, B35 and B36.</b> A principal recognises revenue for the <b>gross</b> amount the customer pays. An agent arranges for another party to provide the service and recognises only its <b>fee or commission</b>, the net amount. If the agent earns no fee, it recognises no revenue: the money is a pass-through and sits in the balance sheet.</p>
+</div>
+<p>Care is consumed as it is given, so it can look impossible to control it first. The standard deals with this: a service is an asset, even if only for a moment (paragraph 33), and a principal can control a <i>right</i> to another party's service when that right lets it direct the other party to deliver on its behalf (B35A(b)). That is the key paragraph for subcontracted care.</p>
+<p class="mute">The test is control, not who invoices, who touches the money, or which presentation looks bigger. Reporting gross revenue can make a provider look larger, but that is never the reason to choose it.</p>
+
+<h2>Four situations, one test</h2>
+<div class="cards">
+ <div class="card"><span class="tag p">Principal</span><h4>Your own staff deliver the care</h4><p>You employ the support workers or nurses. You control the service, carry the delivery risk and set the price within the funding limits.</p></div>
+ <div class="card"><span class="tag p">Principal</span><h4>You subcontract and stay responsible</h4><p>You hold the service agreement, choose the subcontractor, answer for quality and set what the participant pays. You direct the other party's service on your behalf (B35A).</p></div>
+ <div class="card"><span class="tag a">Agent</span><h4>Plan management</h4><p>You pay providers the participant has chosen, from the participant's funds. You do not control their service. Your revenue is the plan management fee only.</p></div>
+ <div class="card"><span class="tag z">Pass-through</span><h4>Arranging a service with no fee</h4><p>The client chooses the gardener and you just forward the invoice. With no mark-up, fee or commission there is no revenue to record.</p></div>
+</div>
+
+<h2>Try it: the money-flow map</h2>
+<p class="mute">Pick one of eight situations. The map shows where the money goes, the three IFRS 15 indicators, and the revenue that results.</p>
+<div class="lab" id="lab">
+  <div class="sel" id="sel" role="group" aria-label="Choose a situation"></div>
+  <div class="grid2">
+    <div><svg id="map" viewBox="0 0 560 300" role="img" aria-label="Money flow map"></svg></div>
+    <div id="side"></div>
+  </div>
+  <table id="je"></table>
+</div>
+
+<h2>Why the answer follows from the standard</h2>
+<h3>Own staff: control is obvious</h3>
+<p>When your employees deliver a personal care shift, you direct how and when it is done, you carry the cost of idle or unfilled shifts, and you are accountable to the participant and to the quality regulators. All three B37 indicators point to control, so you recognise the full amount you earn for the shift, and the wages go to expenses.</p>
+<h3>Subcontracted care: control through direction</h3>
+<p>The subcontractor case is the one most often argued the wrong way. B35A lets a provider control a service performed by someone else if it obtains the right to that service and can direct the other party to deliver it for the provider's own customer. If you set the price, choose the subcontractor and carry the complaint, you are a principal even though a third party did the work. If the participant picked the provider and you only pay the invoice, you are not.</p>
+<h3>Plan management and pass-through: no control, so net</h3>
+<p>A plan manager does not deliver the support, does not set the provider's price and does not carry the delivery risk. It arranges and pays. B36 therefore limits revenue to the plan management fee. The invoices it pays are money held for others, not income. The same logic applies when an aged care provider forwards a client-chosen supplier's invoice with or without an admin fee.</p>
+<h3>Mixed contracts: assess each service</h3>
+<p>B34A requires the assessment per specified service. One package can hold direct nursing (principal) and equipment hire arranged for the client (agent). Applying one answer to the whole contract is the usual shortcut and the usual error.</p>
+
+<h2>Same work, same profit, very different revenue</h2>
+<p>Take the subcontracted therapy example scaled up: the participant pays $7,000 and the subcontractor costs $5,600. The conclusion does not change profit by a dollar. It changes every measure built on revenue.</p>
+<div class="cmp2 bars"><div><h3>As principal (gross)</h3><div class="bar"><span class="l">Revenue<b>$7,000</b></span><i style="width:100%"></i></div><div class="bar"><span class="l">Cost of service<b>$5,600</b></span><i style="width:80%"></i></div><div class="bar k"><span class="l">Margin, 20% of revenue<b>$1,400</b></span><i style="width:20%"></i></div></div>
+<div><h3>If wrongly treated as agent (net)</h3><div class="bar"><span class="l">Revenue<b>$1,400</b></span><i style="width:20%"></i></div><div class="bar"><span class="l">Cost of service<b>$0</b></span><i style="width:0"></i></div><div class="bar k"><span class="l">Margin, 100% of revenue<b>$1,400</b></span><i style="width:20%"></i></div></div></div>
+<p>Gross revenue makes an organisation look larger. Net revenue makes it look more profitable. Neither is a choice: the contract and the control test decide, and readers need to be told how the judgement was made.</p>
+
+<h2>Five common mistakes</h2>
+<ul>
+<li><b>"A third party delivered it, so we are the agent."</b> Not necessarily. A principal may use a subcontractor to deliver on its behalf (B35). Ask who controls the service, not who performs it.</li>
+<li><b>"We add no margin, so we are the agent."</b> Margin is not the test. A principal that sells at cost still records the gross amount, with an equal cost. Zero revenue is right only for an agent that earns no fee.</li>
+<li><b>"The money came into our account, so it is revenue."</b> Amounts collected for third parties are not part of the transaction price (paragraph 47). Money received in advance for our own future services is a contract liability until we deliver (paragraph 106).</li>
+<li><b>"The government pays, so it must be different."</b> The test asks who controls the service before the person receives it. The source of the payment does not answer that.</li>
+<li><b>"One customer, one answer."</b> A provider can be a principal for some services and an agent for others in the same contract (B34).</li>
+</ul>
+
+<h2>What an auditor will ask for</h2>
+<table class="cmp">
+ <tr><th>Evidence</th><th>Why it matters</th></tr>
+ <tr><td>The service agreement and subcontract</td><td>Who is obliged to deliver, and who the customer can hold responsible.</td></tr>
+ <tr><td>Who sets the price</td><td>Discretion over price is an indicator of control (B37(c)).</td></tr>
+ <tr><td>Who chose the provider</td><td>A client-chosen supplier points towards an agent.</td></tr>
+ <tr><td>Complaints and quality records</td><td>Primary responsibility for delivery (B37(a)).</td></tr>
+ <tr><td>A written judgement per service type</td><td>IFRS 15 asks for the significant judgements to be disclosed, and a clear policy saves time every period.</td></tr>
+</table>
+
+<h2>A practical way to run it</h2>
+<ul>
+ <li>List every service type and decide principal, agent or pass-through once, in writing, with the reasoning.</li>
+ <li>Set up separate revenue and liability accounts in the system so the answer is built in, not remembered.</li>
+ <li>Choose the timing. Ongoing care is normally recognised over time, because the person receives and consumes it as it is given (paragraph 35(a)). Where billing by the hour matches the value delivered, revenue can follow the amount you have a right to invoice (B16).</li>
+ <li>Disclose it: describe the services, highlighting any you only arrange for another party (paragraph 119(c)), and explain the significant judgements (paragraph 123).</li>
+ <li>Review the list when a contract, a funding rule or a program changes. For example, home care moved to the Support at Home program on 1 November 2025, which can change who contracts for what.</li>
+</ul>
+
+<div class="cta"><b>Working through this in your organisation?</b><br>I design the accounting policy, the system set-up and the reconciliation that make the answer auditable. <a href="../index.html#contact">Get in touch</a>.</div>
+
+<h2>Sources</h2>
+<ul class="src">
+ <li>IFRS 15, Appendix B, paragraphs B34 to B38 (principal versus agent), and the IFRS Interpretations Committee agenda decision on <a href="https://www.IFRS.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2022/principal-versus-agent-software-reseller-may-2022.pdf">principal versus agent</a> (May 2022), which restates the steps.</li>
+ <li>IFRS 15, paragraphs 33, 35(a), 47, 106, 119(c), 123, B16 and B34 to B38, and Illustrative Examples 45 (agent), 46A (principal using a service provider) and 48A (principal and agent in one contract). <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/">ifrs.org</a>.</li>
+ <li>AASB 15 Revenue from Contracts with Customers, the Australian equivalent, with the same Appendix B. Not-for-profit providers also need to consider AASB 1058, which this article does not cover.</li>
+ <li>On responsibility in aged care: Aged Care Quality and Safety Commission, <a href="https://agedcarequality.gov.au/providers/guidance-associated-providers">guidance on associated providers</a>.</li>
+ <li>Australian Government Department of Health, <a href="https://www.health.gov.au/our-work/support-at-home/about">Support at Home program</a>, which started on 1 November 2025.</li>
+</ul>
+</main>
+<script>
+const ex=[
+{k:'Own-staff care',sec:'NDIS',what:'Your support workers deliver personal care. The participant\'s funding pays you $10,000 for the month.',arg:'No other party is involved, so there is nobody to be an agent for. You perform the service yourself and record the full price.',
+ from:{n:'Funder / participant',v:10000},mid:'You (provider)',to:{n:'Your own staff',v:7200},toLbl:'wages',rev:10000,verdict:'p',
+ ind:[['Primary responsibility',1,'You deliver and answer for the service'],['Capacity risk',1,'You pay staff whether or not shifts are filled'],['Price discretion',1,'You set your rate within funding limits']],
+ je:[['Dr Receivable / cash',10000,0],['Cr Revenue: support services',0,10000],['Dr Employee costs',7200,0],['Cr Wages payable',0,7200]]},
+{k:'Subcontracted therapy',sec:'NDIS',what:'You hold the service agreement and engage a therapist to deliver sessions to your participant. You bill $1,000 and pay the therapist $800.',arg:'B35A(b): you hold a right to the therapist\'s service and can direct them to deliver it for your participant. B37(a): you are primarily responsible to the participant. IFRS 15 Example 46A has almost the same facts, with an office maintenance contractor, and concludes principal.',
+ from:{n:'Funder / participant',v:1000},mid:'You (provider)',to:{n:'Subcontractor',v:800},toLbl:'subcontract cost',rev:1000,verdict:'p',
+ ind:[['Primary responsibility',1,'The participant looks to you, not the therapist'],['Capacity risk',0,'You hire the therapist after the participant signs. IFRS 15 Example 46A is still a principal on facts like these'],['Price discretion',1,'You set the price charged to the participant']],
+ je:[['Dr Receivable / cash',1000,0],['Cr Revenue: therapy',0,1000],['Dr Subcontractor cost',800,0],['Cr Payables',0,800]]},
+{k:'Plan management',sec:'NDIS',what:'You pay the invoices a participant\'s chosen providers send. $50,000 of invoices is paid from the participant\'s funds, and you earn a $1,200 plan management fee.',arg:'B36: you never control the supports you pay for. The invoices are collected for others and sit outside your transaction price (paragraph 47). Your own promise is the administration service, and the fee is the revenue for it.',
+ from:{n:'Funder / participant',v:51200},mid:'You (plan manager)',to:{n:'Participant\'s providers',v:50000},toLbl:'invoices passed on',rev:1200,verdict:'a',
+ ind:[['Primary responsibility',0,'The chosen providers deliver the support'],['Capacity risk',0,'You carry no delivery or capacity risk'],['Price discretion',0,'Providers set their own prices']],
+ je:[['Dr Cash received',51200,0],['Cr Amounts held for providers (liability)',0,50000],['Cr Revenue: plan management fee',0,1200],['Dr Amounts held for providers',50000,0],['Cr Cash paid to providers',0,50000]]},
+{k:'Arranged gardening',sec:'Aged care',what:'A home care client chooses a gardener. You forward the $400 invoice and add a $40 admin fee. (If there were no fee, revenue would be nil.)',arg:'B36: you only arrange the service, so your revenue is the fee. With no fee at all, revenue is nil and the money is a pure pass-through.',
+ from:{n:'Client / funding',v:440},mid:'You (care provider)',to:{n:'Gardener chosen by client',v:400},toLbl:'invoice passed on',rev:40,verdict:'a',
+ ind:[['Primary responsibility',0,'Assumed here. A registered aged care provider often stays responsible for others who deliver for it, so check this one'],['Capacity risk',0,'You bear no risk if the work is not done'],['Price discretion',0,'The gardener sets the price; you add a fee']],
+ je:[['Dr Cash received',440,0],['Cr Amounts held for supplier (liability)',0,400],['Cr Revenue: admin fee',0,40],['Dr Amounts held for supplier',400,0],['Cr Cash paid to gardener',0,400]]},
+{k:'Subcontracted cleaning',sec:'Aged care',what:'You choose the cleaning contractor, set what the client pays ($500), answer for quality and build it into the care plan. You pay the contractor $380.',arg:'B35A(b) and B37: you can direct the contractor, you answer for the work and you set the price, as in Example 46A. Choosing to pay the contractor only after the client signs does not change the answer.',
+ from:{n:'Client / funding',v:500},mid:'You (care provider)',to:{n:'Cleaning contractor',v:380},toLbl:'subcontract cost',rev:500,verdict:'p',
+ ind:[['Primary responsibility',1,'You select the contractor and handle complaints'],['Capacity risk',0,'You commit to the contractor only after the client signs. That does not change the answer'],['Price discretion',1,'You set the price the client pays']],
+ je:[['Dr Receivable / cash',500,0],['Cr Revenue: domestic assistance',0,500],['Dr Subcontractor cost',380,0],['Cr Payables',0,380]]},
+{k:'Mixed package',sec:'Aged care',what:'One package: nursing by your own staff ($3,000 billed, $2,100 wages) plus equipment hire arranged for the client ($800 collected, $760 paid to the supplier).',arg:'B34: assess each distinct service on its own. IFRS 15 Example 48A covers an entity that provides some services itself and only arranges access to another party\'s service.',
+ from:{n:'Client / funding',v:3800},mid:'You (care provider)',to:{n:'Staff wages + equipment supplier',v:2860},toLbl:'costs and pass-through',rev:3040,verdict:'z',
+ ind:[['Nursing: principal',1,'Own staff, you control it: revenue $3,000'],['Equipment: agent',0,'Supplier chosen by the client: fee $40 only'],['Result',2,'Assess each service: $3,000 + $40 = $3,040']],
+ je:[['Dr Cash received',3800,0],['Cr Revenue: nursing',0,3000],['Cr Amounts held for supplier (liability)',0,760],['Cr Revenue: equipment arrangement fee',0,40],['Dr Employee costs',2100,0],['Cr Wages payable',0,2100],['Dr Amounts held for supplier',760,0],['Cr Cash paid to supplier',0,760]]}
+,{k:'Equipment at cost',sec:'NDIS',what:'A participant chooses a $2,000 shower chair and buys it from a supplier. You pay the invoice as a favour and are repaid exactly $2,000. The supplier handles delivery, returns and warranty.',arg:'You never control the chair and earn nothing for arranging it, so there is no revenue (B36). The reason is the lack of control, not the lack of margin. If you bought chairs for your own stock and resold them at cost, you would be a principal with $2,000 of revenue and $2,000 of cost (B35A(a)).',
+ from:{n:'Participant',v:2000},mid:'You (provider)',to:{n:'Chair supplier',v:2000},toLbl:'invoice passed on',rev:0,verdict:'a',
+ ind:[['Primary responsibility',0,'The supplier answers for the chair'],['Capacity risk',0,'You hold no stock'],['Price discretion',0,'The supplier sets the price']],
+ je:[['Dr Receivable from participant',2000,0],['Cr Cash paid to supplier',0,2000]]},
+{k:'Person chooses the worker',sec:'Aged care',what:'An older person finds their own gardener and agrees a $900 price. You sign the gardener\'s contract, pay the $900 and charge the person $1,000.',arg:'The contract decides. For agent: the person chose the worker and the price. For principal: a registered aged care provider generally stays responsible for what its associated providers do, which supports B37(a). That is strong evidence but not the whole test. If you can direct and replace the gardener, you control the right to the service and record $1,000 (B35A(b)). If you only process payment for a deal between the person and the gardener, you record $100 (B36). Document this one carefully.',
+ from:{n:'Client / funding',v:1000},mid:'You (care provider)',to:{n:'Gardener',v:900},toLbl:'paid to gardener',rev:1000,revT:'$1,000 or $100',verdict:'c',
+ ind:[['Who chose worker and price',0,'The person did, which points to agent'],['Legal responsibility',1,'A registered provider generally stays responsible for associated providers (B37(a))'],['Right to direct and replace',2,'Decisive: if yes, principal at $1,000; if no, agent at $100']],
+ je:[['If principal: Dr Receivable',1000,0],['If principal: Cr Revenue',0,1000],['If principal: Dr Subcontractor cost',900,0],['If principal: Cr Payables',0,900]]}
+];
+const $=s=>document.querySelector(s),m=n=>'$'+n.toLocaleString('en-AU');
+const sel=$('#sel');let cur=0;
+sel.innerHTML=ex.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${e.k}<small style="opacity:.7"> · ${e.sec}</small></button>`).join('');
+const V={p:['Principal: recognise gross revenue','p'],a:['Agent: recognise only the fee','a'],z:['Mixed: assess each service','z'],c:['The contract decides','z']};
+function show(i){cur=i;const e=ex[i];sel.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ const col=e.verdict==='p'?'#2f6bff':e.verdict==='a'?'#0b9d8a':'#d97706';
+ const w=v=>Math.max(8,Math.round(v/e.from.v*26));
+ $('#map').innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="${col}"/></marker></defs>
+ <rect x="8" y="110" width="140" height="80" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/><text x="78" y="146" text-anchor="middle">${e.from.n.split(' / ')[0]}</text><text x="78" y="166" text-anchor="middle" class="s">${e.from.n.includes('/')?e.from.n.split(' / ')[1]:''}</text>
+ <rect x="208" y="90" width="150" height="120" rx="18" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="3"/><text x="283" y="128" text-anchor="middle">${e.mid}</text><text x="283" y="156" text-anchor="middle" class="s">revenue recognised</text><text x="283" y="184" text-anchor="middle" style="font-size:${e.revT?15:20}px;fill:${col}">${e.revT||m(e.rev)}</text>
+ <rect x="418" y="110" width="134" height="80" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/><text x="485" y="146" text-anchor="middle">${e.to.n.length>20?e.to.n.slice(0,e.to.n.lastIndexOf(' ',20)):e.to.n}</text><text x="485" y="166" text-anchor="middle" class="s">${e.to.n.length>20?e.to.n.slice(e.to.n.lastIndexOf(' ',20)+1):''}</text>
+ <line x1="150" y1="150" x2="204" y2="150" stroke="${col}" stroke-width="${w(e.from.v)}" marker-end="url(#ar)"/><text x="178" y="${150-w(e.from.v)/2-8}" text-anchor="middle" class="s">${m(e.from.v)} in</text>
+ <line x1="360" y1="150" x2="414" y2="150" stroke="var(--mute)" stroke-width="${w(e.to.v)}" stroke-opacity=".7" marker-end="url(#ar)"/><text x="388" y="${150-w(e.to.v)/2-8}" text-anchor="middle" class="s">${m(e.to.v)} out</text>
+ <text x="388" y="232" text-anchor="middle" class="s">${e.toLbl}</text>`;
+ $('#side').innerHTML=`<p style="margin:0 0 6px;font-size:15px">${e.what}</p>${e.arg?`<p class="arg">${e.arg}</p>`:''}<ul class="ind">${e.ind.map(x=>`<li><i class="${x[1]===1?'yes':x[1]===0?'no':''}">${x[1]===2?'=':x[1]?'Yes':'No'}</i><span><b>${x[0]}.</b> ${x[2]}</span></li>`).join('')}</ul><div class="verdict" style="background:${col}22;color:var(--ink);border:2px solid ${col}">${V[e.verdict][0]}: ${e.revT||m(e.rev)}</div>`;
+ $('#je').innerHTML=`<tr><th>Journal</th><th class="n">Debit</th><th class="n">Credit</th></tr>`+e.je.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]?m(r[1]):''}</td><td class="n">${r[2]?m(r[2]):''}</td></tr>`).join('')}
+sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+</script>
+</body>
+</html>
