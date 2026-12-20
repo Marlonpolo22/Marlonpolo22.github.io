@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Principal or agent? Revenue in NDIS and aged care under IFRS 15 | Marlon Polo</title>
-<meta name="description" content="How NDIS and aged care providers decide between gross and net revenue under IFRS 15 and AASB 15: the control test, six worked examples and an interactive money-flow map.">
+<meta name="description" content="How NDIS and aged care providers decide between gross and net revenue under IFRS 15 and AASB 15: the control test, eight worked examples and an interactive money-flow map.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +34,7 @@ p{margin:0 0 14px}.mute{color:var(--mute)}
 .sel button{font:600 14px inherit;font-family:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
 .sel button[aria-pressed=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);border-color:transparent;color:#fff}
 .sel button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 svg{width:100%;height:auto;display:block}svg text{font:700 13px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}svg .s{font-weight:500;font-size:12px;fill:var(--mute)}
 .ind{list-style:none;margin:8px 0 0;padding:0;font-size:15px}.ind li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.ind i{font-style:normal;font-weight:800;flex:none;width:2.6em}.yes{color:var(--blue)}.no{color:var(--teal)}
 .verdict{border-radius:16px;padding:14px 16px;margin-top:12px;font-weight:700}
@@ -83,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}td,th
 <div class="lab" id="lab">
   <div class="sel" id="sel" role="group" aria-label="Choose a situation"></div>
   <div class="grid2">
-    <div><svg id="map" viewBox="0 0 560 300" role="img" aria-label="Money flow map"></svg></div>
+    <div><svg id="map" viewBox="0 0 560 210" role="img" aria-label="Money flow map"></svg></div>
     <div id="side"></div>
   </div>
   <table id="je"></table>
@@ -185,14 +185,16 @@ sel.innerHTML=ex.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="$
 const V={p:['Principal: recognise gross revenue','p'],a:['Agent: recognise only the fee','a'],z:['Mixed: assess each service','z'],c:['The contract decides','z']};
 function show(i){cur=i;const e=ex[i];sel.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  const col=e.verdict==='p'?'#2f6bff':e.verdict==='a'?'#0b9d8a':'#d97706';
- const w=v=>Math.max(8,Math.round(v/e.from.v*26));
- $('#map').innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="${col}"/></marker></defs>
- <rect x="8" y="110" width="140" height="80" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/><text x="78" y="146" text-anchor="middle">${e.from.n.split(' / ')[0]}</text><text x="78" y="166" text-anchor="middle" class="s">${e.from.n.includes('/')?e.from.n.split(' / ')[1]:''}</text>
- <rect x="208" y="90" width="150" height="120" rx="18" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="3"/><text x="283" y="128" text-anchor="middle">${e.mid}</text><text x="283" y="156" text-anchor="middle" class="s">revenue recognised</text><text x="283" y="184" text-anchor="middle" style="font-size:${e.revT?15:20}px;fill:${col}">${e.revT||m(e.rev)}</text>
- <rect x="418" y="110" width="134" height="80" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/><text x="485" y="146" text-anchor="middle">${e.to.n.length>20?e.to.n.slice(0,e.to.n.lastIndexOf(' ',20)):e.to.n}</text><text x="485" y="166" text-anchor="middle" class="s">${e.to.n.length>20?e.to.n.slice(e.to.n.lastIndexOf(' ',20)+1):''}</text>
- <line x1="150" y1="150" x2="204" y2="150" stroke="${col}" stroke-width="${w(e.from.v)}" marker-end="url(#ar)"/><text x="178" y="${150-w(e.from.v)/2-8}" text-anchor="middle" class="s">${m(e.from.v)} in</text>
- <line x1="360" y1="150" x2="414" y2="150" stroke="var(--mute)" stroke-width="${w(e.to.v)}" stroke-opacity=".7" marker-end="url(#ar)"/><text x="388" y="${150-w(e.to.v)/2-8}" text-anchor="middle" class="s">${m(e.to.v)} out</text>
- <text x="388" y="232" text-anchor="middle" class="s">${e.toLbl}</text>`;
+ const w=v=>Math.max(3,Math.min(8,Math.round(v/e.from.v*8)));
+ const wrap=(s,n)=>{const out=[];let c='';s.split(' ').forEach(x=>{if((c+' '+x).trim().length>n){out.push(c);c=x}else c=(c+' '+x).trim()});out.push(c);return out};
+ const tx=(lines,x,y,cls)=>lines.map((l,k)=>`<text x="${x}" y="${y+k*17}" text-anchor="middle"${cls?` class="${cls}"`:''}>${l}</text>`).join('');
+ const L=wrap(e.from.n.replace(' / ',' or '),16),R=wrap(e.to.n,16);
+ $('#map').innerHTML=`<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0 0L10 5 0 10z" fill="${col}"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0 0L10 5 0 10z" fill="#7a86a8"/></marker></defs>
+ <rect x="6" y="40" width="140" height="130" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>${tx(L,76,78)}${tx(['pays',m(e.from.v)],76,78+L.length*17+6,'s')}
+ <rect x="206" y="20" width="150" height="170" rx="18" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="3"/>${tx(wrap(e.mid,16),281,58)}<text x="281" y="112" text-anchor="middle" class="s">revenue recognised</text><text x="281" y="146" text-anchor="middle" style="font-size:${e.revT?16:24}px;fill:${col}">${e.revT||m(e.rev)}</text>
+ <rect x="416" y="40" width="138" height="130" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>${tx(R,485,78)}${tx([e.toLbl,m(e.to.v)],485,78+R.length*17+6,'s')}
+ <line x1="150" y1="105" x2="196" y2="105" stroke="${col}" stroke-width="${w(e.from.v)}" marker-end="url(#ar1)"/>
+ <line x1="360" y1="105" x2="406" y2="105" stroke="#7a86a8" stroke-width="${w(e.to.v)}" marker-end="url(#ar2)"/>`;
  $('#side').innerHTML=`<p style="margin:0 0 6px;font-size:15px">${e.what}</p>${e.arg?`<p class="arg">${e.arg}</p>`:''}<ul class="ind">${e.ind.map(x=>`<li><i class="${x[1]===1?'yes':x[1]===0?'no':''}">${x[1]===2?'=':x[1]?'Yes':'No'}</i><span><b>${x[0]}.</b> ${x[2]}</span></li>`).join('')}</ul><div class="verdict" style="background:${col}22;color:var(--ink);border:2px solid ${col}">${V[e.verdict][0]}: ${e.revT||m(e.rev)}</div>`;
  $('#je').innerHTML=`<tr><th>Journal</th><th class="n">Debit</th><th class="n">Credit</th></tr>`+e.je.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]?m(r[1]):''}</td><td class="n">${r[2]?m(r[2]):''}</td></tr>`).join('')}
 sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
