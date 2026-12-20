@@ -349,6 +349,22 @@ footer{background:#070d20;color:#9aa6cc}
  .hcbars .fill{position:absolute;top:0;bottom:0;left:0;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:800;font-size:13px;white-space:nowrap}
  .hcbars .cap{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
  @media(max-width:900px){.hcgrid{grid-template-columns:minmax(0,1fr)}.hcbars .row{grid-template-columns:minmax(0,1fr)}.hcctl{grid-template-columns:minmax(0,1fr)}}
+ .fqflow{display:grid;grid-template-columns:1fr auto 1.15fr auto 1.15fr auto 1fr;gap:8px;align-items:stretch;margin:0 0 22px}
+ .fqflow i{font-style:normal;align-self:center;font-size:22px;color:var(--mute)}
+ .fqn{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow)}
+ .fqn small{color:var(--mute);font-size:13px}
+ button.fqn{cursor:pointer}button.fqn[aria-pressed=true]{border-color:#2f6bff;background:var(--soft)}
+ .fqsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .fqsteps button{font:inherit;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;display:flex;gap:8px}
+ .fqsteps button i{font-style:normal;font-weight:800;color:var(--red);flex:none}
+ .fqsteps button[aria-selected=true]{background:linear-gradient(100deg,#2f6bff,#7c3aed);color:#fff;border-color:transparent}.fqsteps button[aria-selected=true] i{color:#fff}
+ .fqref{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:12px}
+ .fqref>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg,transparent);font-size:14px}
+ .fqref code{display:block;font:600 13.5px ui-monospace,Menlo,monospace;margin-top:4px;word-break:break-all}
+ .fqref .out{border-color:#2f6bff;background:var(--soft)}
+ .fqref .rule{grid-column:1/-1;font-size:14px;color:var(--mute)}
+ .bkt td.ok{color:#0b7d6f;font-weight:800}.bkt td.no{color:#b3261e;font-weight:800}
+ @media(max-width:900px){.fqflow{grid-template-columns:minmax(0,1fr)}.fqflow i{transform:rotate(90deg);justify-self:center}.fqsteps{grid-template-columns:repeat(2,minmax(0,1fr))}.fqref{grid-template-columns:minmax(0,1fr)}.fqref .arr{transform:rotate(90deg);justify-self:center}}
 </style>
 </head>
 <body>
@@ -532,26 +548,39 @@ footer{background:#070d20;color:#9aa6cc}
 
 <section class="band soft" id="demos">
   <div class="wrap">
-    <h2><span lang="en">See it work</span><span lang="es">Míralo funcionar</span></h2>
-    <p class="lede" style="margin-bottom:28px"><span lang="en">Two things I build, in miniature. Press the buttons.</span><span lang="es">Dos cosas que construyo, en miniatura. Pulsa los botones.</span></p>
-    <div class="demos">
-      <div class="demo">
-        <h3><span lang="en">One bank credit, 24 invoices</span><span lang="es">Un crédito bancario, 24 facturas</span></h3>
-        <p class="sub"><span lang="en">The 1:many match, where a bulk remittance is split across tenant invoices.</span><span lang="es">La conciliación 1:muchos, donde una remesa se reparte entre facturas de inquilinos.</span></p>
-        <div class="dhead"><span class="amt" id="rt">$48,320.00</span><span class="mute" id="rl"></span></div>
-        <div class="chips2" id="inv" aria-live="polite"></div>
-        <div class="drow"><span>Variance <span class="var" id="rv"></span></span><span><button class="dbtn" id="rrun"><span lang="en">Run match</span><span lang="es">Ejecutar</span></button> <button class="dbtn alt" id="rrst"><span lang="en">Reset</span><span lang="es">Reiniciar</span></button></span></div>
-        <p class="smallnote"><span lang="en">Illustrative sample amounts, not real client data.</span><span lang="es">Montos de ejemplo, no son datos reales de clientes.</span></p>
+    <h2><span lang="en">See it work: two FloQast AI agents, one workflow</span><span lang="es">Míralo funcionar: dos agentes de IA en FloQast, un solo flujo</span></h2>
+    <p class="lede" style="margin-bottom:22px"><span lang="en">I built two agents that work as a pair. The first prepares the data from Business Central so it can be read properly. The second matches it using rules I wrote as an accountant. An agent cannot transform data until someone tells it exactly what to do, so the value is in the knowledge I gave it. Click through each stage.</span><span lang="es">Construí dos agentes que trabajan en pareja. El primero prepara los datos de Business Central para que puedan leerse bien. El segundo los concilia con reglas que escribí como contador. Un agente no puede transformar datos hasta que alguien le dice exactamente qué hacer, así que el valor está en el conocimiento que le di. Recorre cada etapa.</span></p>
+    <div class="fqflow" aria-label="Workflow">
+      <div class="fqn"><b>Business Central</b><small><span lang="en">Specific GL accounts</span><span lang="es">Cuentas contables específicas</span></small></div>
+      <i aria-hidden="true">→</i>
+      <button type="button" class="fqn fqb" data-tab="0"><b><span lang="en">Agent 1: Normalization</span><span lang="es">Agente 1: Normalización</span></b><small><span lang="en">12 steps · unique payment reference</span><span lang="es">12 pasos · referencia de pago única</span></small></button>
+      <i aria-hidden="true">→</i>
+      <button type="button" class="fqn fqb" data-tab="1"><b><span lang="en">Agent 2: AI matching</span><span lang="es">Agente 2: Conciliación con IA</span></b><small><span lang="en">My matching rules · up to 99% matched</span><span lang="es">Mis reglas de conciliación · hasta 99% conciliado</span></small></button>
+      <i aria-hidden="true">→</i>
+      <div class="fqn"><b><span lang="en">Matched, plus exceptions</span><span lang="es">Conciliado, más excepciones</span></b><small><span lang="en">Only the rest needs a person</span><span lang="es">Solo el resto requiere una persona</span></small></div>
+    </div>
+    <div class="phbody fqbody">
+      <div id="fqp0">
+        <h3><span lang="en">Agent 1: from raw ledger lines to one clean, unique payment reference</span><span lang="es">Agente 1: de líneas contables crudas a una referencia de pago limpia y única</span></h3>
+        <p class="lead"><span lang="en">It pulls the lines from the chosen GL accounts, then runs twelve steps I defined. Click a step.</span><span lang="es">Extrae las líneas de las cuentas elegidas y ejecuta doce pasos que yo definí. Haz clic en un paso.</span></p>
+        <div class="fqsteps" id="fqs" role="tablist"></div>
+        <p class="bkwhy" id="fqsd"></p>
+        <h4 style="margin:18px 0 8px"><span lang="en">Step 9 in action: the reference depends on the source</span><span lang="es">El paso 9 en acción: la referencia depende del origen</span></h4>
+        <div class="bkrow" id="fqsrc" role="tablist"></div>
+        <div class="fqref" id="fqref"></div>
       </div>
-      <div class="demo">
-        <h3><span lang="en">Expected credit loss roll-forward</span><span lang="es">Conciliación de pérdida crediticia esperada</span></h3>
-        <p class="sub"><span lang="en">Opening + additions − releases − write-offs = closing, with nothing netted.</span><span lang="es">Saldo inicial + adiciones − liberaciones − castigos = saldo final, sin netear.</span></p>
-        <div class="wf" id="wf"></div>
-        <div class="wl" id="wl"></div>
-        <div class="drow"><span class="var ok" id="wc"></span><button class="dbtn" id="wrp"><span lang="en">Replay</span><span lang="es">Repetir</span></button></div>
-        <p class="smallnote"><span lang="en">Illustrative sample amounts, not real client data.</span><span lang="es">Montos de ejemplo, no son datos reales de clientes.</span></p>
+      <div id="fqp1" hidden>
+        <h3><span lang="en">Agent 2: matching with rules, not just debit equals credit</span><span lang="es">Agente 2: conciliación con reglas, no solo débito igual a crédito</span></h3>
+        <p class="lead"><span lang="en">Many payments match in value and should not match. My rules add more evidence: the reference, the dimensions (property), the days apart and the description or tenant. Switch the rules off to see the problem.</span><span lang="es">Muchos pagos coinciden en valor y no deberían conciliarse. Mis reglas agregan evidencia: la referencia, las dimensiones (propiedad), los días de diferencia y la descripción o el inquilino. Apaga las reglas para ver el problema.</span></p>
+        <div class="bkrow" id="fqm" role="tablist"></div>
+        <div class="bkscroll"><table class="bkt" id="fqt"></table></div>
+        <p class="bkwhy" id="fqmw"></p>
       </div>
     </div>
+    <h3 style="margin:30px 0 6px"><span lang="en">Try the two agents yourself</span><span lang="es">Prueba tú mismo los dos agentes</span></h3>
+    <p class="mute" style="margin:0 0 12px"><span lang="en">An interactive mock-up in the style of an AI close-automation tool: run the normalization agent, switch my matching rules on and off, and watch what happens to the results. It is an illustration, not a screenshot of any product.</span><span lang="es">Una maqueta interactiva al estilo de una herramienta de automatización del cierre con IA: ejecuta el agente de normalización, activa y desactiva mis reglas de conciliación y observa qué pasa con los resultados. Es una ilustración, no una captura de ningún producto.</span></p>
+    <iframe class="pbf" title="Interactive demo: normalization and matching agents" loading="lazy" src="floqast/index.html"></iframe>
+    <p class="smallnote"><span lang="en">All names, references and amounts are invented to illustrate the logic. No real tenant or bank data is shown.</span><span lang="es">Todos los nombres, referencias y montos son inventados para ilustrar la lógica. No se muestran datos reales de inquilinos ni bancos.</span></p>
   </div>
 </section>
 
@@ -824,42 +853,50 @@ let saved=null;try{saved=localStorage.getItem('mp-lang')}catch(e){}
 setLang(saved==='es'?'es':'en');
 
 
-/* demo 1: one bank credit, 24 invoices */
+/* FloQast two-agent showcase */
 {
-const TOTAL=4832000;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const w=Array.from({length:24},()=>.6+rnd());const sw=w.reduce((a,b)=>a+b,0);
-const amts=w.map(x=>Math.round(x/sw*TOTAL));amts[23]+=TOTAL-amts.reduce((a,b)=>a+b,0);
-const money=c=>'$'+(c/100).toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});
-const box=document.getElementById('inv'),rl=document.getElementById('rl'),rv=document.getElementById('rv');
-box.innerHTML=amts.map(a=>`<div class="inv">${money(a).replace(/\.\d\d$/,'')}</div>`).join('');
-const chips=[...box.children];let timer=null,sum=0;
-const show=()=>{const es=document.documentElement.dataset.lang==='es';rl.textContent=(es?'Aplicado ':'Matched ')+money(sum);rv.textContent=money(TOTAL-sum);rv.className='var'+(sum===TOTAL?' ok':'')};
-const reset=()=>{clearInterval(timer);sum=0;chips.forEach(c=>c.classList.remove('on'));show()};
-const run=()=>{reset();let i=0;const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(fast){chips.forEach((c,k)=>{c.classList.add('on');sum+=amts[k]});show();return}
-  timer=setInterval(()=>{if(i>=24){clearInterval(timer);return}chips[i].classList.add('on');sum+=amts[i];i++;show()},110)};
-document.getElementById('rrun').onclick=run;document.getElementById('rrst').onclick=reset;
-new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});show();
-}
-/* demo 2: ECL roll-forward waterfall */
-{
-const steps=[['Opening','Inicial',1250000,0],['Additions','Adiciones',310000,1],['Releases','Liberaciones',-120000,1],['Write-offs','Castigos',-85000,1],['Closing','Final',1355000,0]];
-const max=1700000,wf=document.getElementById('wf'),wl=document.getElementById('wl');
-let run=0;const bars=[];
-const k=n=>'$'+Math.abs(n/1000).toLocaleString('en-AU')+'k';
-const cols=['var(--red)','#0a8f5b','var(--coral)','var(--coral)','var(--red)'];
-wf.innerHTML=steps.map((s,i)=>`<div><b>${s[2]<0?'−':s[3]?'+':''}${k(s[2])}</b><i style="background:${cols[i]}"></i></div>`).join('');
-wl.innerHTML=steps.map(s=>`<span><span lang="en">${s[0]}</span><span lang="es">${s[1]}</span></span>`).join('');
-const els=[...wf.querySelectorAll('i')];
-let base=0;const geo=steps.map((s,i)=>{let lo,hi;if(i===0){lo=0;hi=s[2]}else if(i===4){lo=0;hi=s[2]}else{const a=base,b=base+s[2];lo=Math.min(a,b);hi=Math.max(a,b)}if(i===0)base=s[2];else if(i<4)base+=s[2];return[lo,hi]});
-const H=190;
-const place=(on)=>els.forEach((e,i)=>{const [lo,hi]=geo[i];e.parentNode.style.paddingBottom=(on?lo/max*H:0)+'px';e.style.height=(on?(hi-lo)/max*H:0)+'px'});
-const chk=document.getElementById('wc');
-const set=()=>{const es=document.documentElement.dataset.lang==='es';chk.textContent=(es?'✓ Cuadra con el libro mayor: $1,355,000':'✓ Ties to the ledger: $1,355,000')};
-const play=()=>{place(false);set();requestAnimationFrame(()=>requestAnimationFrame(()=>place(true)))};
-place(true);set();
-document.getElementById('wrp').onclick=play;
-new MutationObserver(set).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+const $=id=>document.getElementById(id);
+const sp=(a,b)=>`<span lang="en">${a}</span><span lang="es">${b}</span>`;
+const S=[
+['Pull the lines','Extraer las líneas','Pulls entries from the selected clearing GL accounts in Business Central.','Extrae los asientos de las cuentas de compensación elegidas en Business Central.'],
+['Keep open items','Dejar partidas abiertas','Keeps only open, unmatched lines for the period.','Deja solo las líneas abiertas y sin conciliar del periodo.'],
+['Classify the source','Clasificar el origen','Tags each line as direct debit, bulk payment, direct transfer or other.','Marca cada línea como débito directo, pago masivo, transferencia directa u otro.'],
+['Clean the text','Limpiar el texto','Removes bank codes, extra spaces and inconsistent capitals from descriptions.','Quita códigos bancarios, espacios sobrantes y mayúsculas inconsistentes en las descripciones.'],
+['Find the payer','Identificar al pagador','Extracts the tenant or payer identifier from the description.','Extrae el identificador del inquilino o pagador desde la descripción.'],
+['Find the property','Identificar la propiedad','Extracts the property code, so it can be used as a dimension.','Extrae el código de propiedad, para usarlo como dimensión.'],
+['Standardise dates','Estandarizar fechas','Puts posting and value dates in one format.','Pone las fechas de registro y de valor en un solo formato.'],
+['Standardise amounts','Estandarizar montos','Aligns signs and decimals so debits and credits compare correctly.','Alinea signos y decimales para que débitos y créditos se comparen bien.'],
+['Build the reference','Construir la referencia','Builds a unique payment reference using the rule for that source (see below).','Construye una referencia de pago única con la regla de ese origen (ver abajo).'],
+['Check it is unique','Verificar que sea única','Adds a suffix if two lines would get the same reference.','Agrega un sufijo si dos líneas recibirían la misma referencia.'],
+['Add the dimensions','Agregar las dimensiones','Writes property and entity as separate columns for the matching rules.','Escribe propiedad y entidad en columnas separadas para las reglas de conciliación.'],
+['Validate and hand over','Validar y entregar','Checks nothing is blank or duplicated, then sends one clean file to the AI matching agent.','Verifica que nada esté vacío o duplicado y envía un archivo limpio al agente de conciliación.']];
+const SRC=[
+['Direct debit','Débito directo','DD 1204 RENT CLR J SMITH 12 OAK ST','A$412.50','DD-20261204-T0152-P031','Reference = DD + batch date + tenant ID + property.','Referencia = DD + fecha del lote + ID del inquilino + propiedad.'],
+['Bulk payment','Pago masivo','BULK CR 240 ITEMS REF 8841','A$48,320.00','BLK-8841-0001 … BLK-8841-0240','Reference = BLK + bulk batch number + item sequence, one per tenant line.','Referencia = BLK + número de lote + secuencia, una por línea de inquilino.'],
+['Direct transfer','Transferencia directa','TRANSFER FROM M LEE REF ELM7','A$395.00','TRF-ELM7-T0288','Reference = TRF + bank reference + tenant ID.','Referencia = TRF + referencia bancaria + ID del inquilino.']];
+const C=[
+['A','A$412.50','J Smith','12 Oak St','3 Dec',1,1,1,1,'Same value, same reference, property and tenant, 1 day apart','Mismo valor, misma referencia, propiedad e inquilino, 1 día de diferencia'],
+['B','A$412.50','M Lee','7 Elm St','4 Dec',1,0,0,0,'Same value, but different tenant and property','Mismo valor, pero distinto inquilino y propiedad'],
+['C','A$412.50','J Smith','12 Oak St','3 Nov',1,1,1,0,'Same tenant and property, but 31 days apart (last month\'s rent)','Mismo inquilino y propiedad, pero 31 días de diferencia (el alquiler del mes pasado)']];
+let st=0,src=0,rules=1,tab=0;
+const draw=()=>{
+ document.querySelectorAll('.fqb').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tab===tab));
+ $('fqp0').hidden=tab!==0;$('fqp1').hidden=tab!==1;
+ $('fqs').innerHTML=S.map((s,i)=>`<button type="button" role="tab" aria-selected="${i===st}" data-k="s" data-i="${i}"><i>${i+1}</i>${sp(s[0],s[1])}</button>`).join('');
+ $('fqsd').innerHTML=sp(`<b>Step ${st+1}.</b> ${S[st][2]}`,`<b>Paso ${st+1}.</b> ${S[st][3]}`);
+ $('fqsrc').innerHTML=SRC.map((s,i)=>`<button type="button" role="tab" aria-selected="${i===src}" data-k="src" data-i="${i}">${sp(s[0],s[1])}</button>`).join('');
+ const r=SRC[src];
+ $('fqref').innerHTML=`<div><small>${sp('Raw ledger line','Línea contable cruda')}</small><code>${r[2]}</code><code>${r[3]}</code></div><span class="arr" aria-hidden="true">→</span><div class="out"><small>${sp('Unique payment reference','Referencia de pago única')}</small><code>${r[4]}</code></div><p class="rule" style="margin:0">${sp(r[5],r[6])}</p>`;
+ $('fqm').innerHTML=[[1,'Value + my rules','Valor + mis reglas'],[0,'Value only','Solo valor']].map(x=>`<button type="button" role="tab" aria-selected="${rules===x[0]}" data-k="m" data-i="${x[0]}">${sp(x[1],x[2])}</button>`).join('');
+ const th=`<thead><tr><th>${sp('Ledger candidate','Candidato contable')}</th><th class="n">${sp('Value','Valor')}</th><th>${sp('Tenant','Inquilino')}</th><th>${sp('Property','Propiedad')}</th><th>${sp('Posted','Fecha')}</th><th>${sp('Verdict','Resultado')}</th></tr></thead>`;
+ let rows='',n=0;
+ C.forEach(c=>{const m=rules?(c[5]&&c[6]&&c[7]&&c[8]):c[5];if(m)n++;rows+=`<tr><td>${c[0]}</td><td class="n">${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td><td>${c[4]}</td><td class="${m?(rules?'ok':'no'):'no'}">${m?(rules?sp('Match','Concilia'):sp('Match (wrong)','Concilia (mal)')):sp('Rejected: '+c[9],'Rechazado: '+c[10])}</td></tr>`});
+ $('fqt').innerHTML=`<caption style="text-align:left;padding:8px 10px;font-size:13.5px">${sp('Bank credit to match: A$412.50 from J Smith, 12 Oak St, 4 Dec, reference DD-20261204-T0152-P031','Crédito bancario por conciliar: A$412.50 de J Smith, 12 Oak St, 4 dic, referencia DD-20261204-T0152-P031')}</caption>`+th+'<tbody>'+rows+'</tbody>';
+ $('fqmw').innerHTML=rules?sp('With my rules, one candidate matches and two are rejected. The rules (value, reference, property, days, tenant) are my accounting knowledge, written once for the agent. Around 99% of lines then match with no human touch, and only real exceptions come to a person.','Con mis reglas, un candidato concilia y dos se rechazan. Las reglas (valor, referencia, propiedad, días, inquilino) son mi conocimiento contable, escrito una vez para el agente. Alrededor del 99% de las líneas concilia sin intervención humana, y solo las excepciones reales llegan a una persona.'):sp(`Matching on value alone finds ${n} candidates for one bank credit. Two of them are wrong, and a person would have to untangle them. That is why debit equals credit is not enough.`,`Conciliar solo por valor encuentra ${n} candidatos para un crédito bancario. Dos están mal y una persona tendría que desenredarlos. Por eso débito igual a crédito no basta.`);
+};
+document.getElementById('demos').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.tab!==undefined)tab=+b.dataset.tab;else if(b.dataset.k==='s')st=+b.dataset.i;else if(b.dataset.k==='src')src=+b.dataset.i;else if(b.dataset.k==='m')rules=+b.dataset.i;draw()});
+draw();
 }
 
 

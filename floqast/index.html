@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two AI agents: normalization and matching (illustrative demo)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0c1226);--panel:light-dark(#fff,#141d3a);--ink:light-dark(#0c1630,#eef2ff);--mute:light-dark(#566083,#a9b4d6);--line:light-dark(#dde3f2,#28335c);--blue:#2f6bff;--vio:#7c3aed;--ok:light-dark(#0b7d6f,#2ee6cf);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#e8eeff,#1a2650)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(100deg,#0b1a4d,#2f3fbf);color:#fff}
+header b{font-size:15px}header span{opacity:.8;font-size:12.5px}
+nav{display:flex;gap:6px;padding:10px 18px 0;flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom:0;background:var(--panel);color:var(--mute);padding:9px 14px;border-radius:12px 12px 0 0;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--blue)}
+main{background:var(--panel);margin:0 18px 18px;border:1px solid var(--line);border-radius:0 14px 14px 14px;padding:18px}
+h2{margin:0 0 4px;font-size:18px}p.s{margin:0 0 14px;color:var(--mute)}
+.prompt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:13.5px;white-space:pre-wrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;color:#fff;background:linear-gradient(100deg,var(--blue),var(--vio))}
+.btn.alt{background:var(--soft);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;gap:8px;color:var(--mute)}
+.st i{font-style:normal;font-weight:800;flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--soft);color:var(--ink)}
+.st.on{color:var(--ink);border-color:var(--blue)}.st.done{color:var(--ink)}.st.done i{background:var(--ok);color:#fff}
+.sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}th{background:var(--soft);text-align:left;padding:8px 10px;white-space:nowrap}td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right}
+code{font:600 12px ui-monospace,Menlo,monospace}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.card h3{margin:0 0 6px;font-size:14px}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.rule:first-of-type{border-top:0}.rule input{margin-top:3px;accent-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--mute);font-size:12px}
+.ok{color:var(--ok);font-weight:800}.bad{color:var(--bad);font-weight:800}
+.note{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.foot{margin:0 18px 16px;color:var(--mute);font-size:12px}
+@media(max-width:760px){.steps,.two,.kpis{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><b>Month-end bank clearing: two agents, one workflow</b><span>Illustrative demo built in the style of an AI close-automation tool. All names and amounts are invented.</span></header>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="0">1 · Normalization agent</button><button role="tab" aria-selected="false" data-t="1">2 · Matching setup</button><button role="tab" aria-selected="false" data-t="2">3 · Results</button></nav>
+<main>
+<section id="p0">
+ <h2>Normalization agent</h2><p class="s">An agent only does what it is told. This one was given the instruction below, which turns raw ledger and bank text into clean, comparable data.</p>
+ <div class="prompt">Pull open lines from the clearing GL accounts in Business Central. Classify each line as direct debit, bulk payment or direct transfer. Clean the description, find the tenant and the property, standardise dates and amounts, then build a unique payment reference using the rule for that source. Make sure each reference is unique, add the property and entity as columns, validate, and send one file to the matching agent.</div>
+ <p style="margin:12px 0"><button class="btn" id="run0">Run the agent</button> <button class="btn alt" id="rst0">Reset</button></p>
+ <div class="steps" id="steps"></div>
+ <div class="sc"><table id="tn"></table></div>
+ <p class="s" style="margin-top:8px">Reference rules: direct debit = DD + batch date + tenant ID + property · bulk = BLK + batch number + item sequence · transfer = TRF + bank reference + tenant ID.</p>
+</section>
+<section id="p1" hidden>
+ <h2>Matching setup</h2><p class="s">Two files go in: the Business Central ledger lines and the normalized bank file. The rules are plain-language statements I wrote as an accountant. Switch them on and off, then see the effect on the Results tab.</p>
+ <div class="two">
+  <div class="card"><h3>Sources</h3><p style="margin:4px 0"><b>File 1:</b> Business Central, clearing account (6 ledger lines)</p><p style="margin:4px 0"><b>File 2:</b> Normalized bank file (6 bank lines)</p><p class="s" style="margin:8px 0 0">Both files carry the same columns after step 11: date, amount, reference, tenant, property.</p></div>
+  <div class="card"><h3>Matching rules</h3><div id="rules"></div></div>
+ </div>
+</section>
+<section id="p2" hidden>
+ <h2>Results</h2><p class="s">Press the button to run the matching with the rules you chose.</p>
+ <p style="margin:0 0 10px"><button class="btn" id="run2">Run AI matching</button></p>
+ <div class="kpis" id="kp"></div>
+ <div class="sc"><table id="tm"></table></div>
+ <h3 style="margin:16px 0 4px;font-size:14px">Unmatched transactions</h3><div class="sc"><table id="tu"></table></div>
+ <div class="note" id="nt"></div>
+</section>
+</main>
+<p class="foot">Context: on the real month-end the same logic ran on about 1,240 clearing lines, with roughly 99% matched automatically and the rest sent to a person as exceptions (figures illustrative).</p>
+<script>
+const $=id=>document.getElementById(id);
+const STEPS=['Pull open lines from the GL accounts','Keep open, unmatched items','Classify the source','Clean the description','Find the tenant','Find the property','Standardise dates','Standardise amounts','Build the unique reference','Check the reference is unique','Add property and entity columns','Validate and hand over'];
+const BANK=[
+{id:'B1',src:'Direct debit',raw:'DD 1204 RENT CLR J SMITH 12 OAK ST',amt:412.5,d:4,ref:'DD-20261204-T0152-P031',tn:'J Smith',tid:'T0152',prop:'12 Oak St'},
+{id:'B2',src:'Direct debit',raw:'DD 1204 RENT CLR A BROWN 3 PINE AVE',amt:380,d:4,ref:'DD-20261204-T0177-P012',tn:'A Brown',tid:'T0177',prop:'3 Pine Ave'},
+{id:'B3',src:'Direct debit',raw:'DD 1204 RENT CLR M LEE 7 ELM ST',amt:412.5,d:4,ref:'DD-20261204-T0288-P044',tn:'M Lee',tid:'T0288',prop:'7 Elm St'},
+{id:'B4',src:'Bulk payment',raw:'BULK CR 3 ITEMS REF 8841',amt:1190,d:4,ref:'BLK-8841-0001…0003',tn:'(3 tenants)',tid:'',prop:'various',bulk:1},
+{id:'B5',src:'Direct transfer',raw:'TRANSFER FROM R NGUYEN REF ELM9',amt:395,d:5,ref:'TRF-ELM9-T0301',tn:'R Nguyen',tid:'T0301',prop:'9 Elm St'},
+{id:'B6',src:'Direct transfer',raw:'TRANSFER REF 77',amt:250,d:5,ref:'TRF-77-?',tn:'unknown',tid:'',prop:'unknown'}];
+const GL=[
+{id:'G3',tn:'M Lee',tid:'T0288',prop:'7 Elm St',amt:412.5,d:4},
+{id:'G6',tn:'J Smith',tid:'T0152',prop:'12 Oak St',amt:412.5,d:-27},
+{id:'G1',tn:'J Smith',tid:'T0152',prop:'12 Oak St',amt:412.5,d:3},
+{id:'G2',tn:'A Brown',tid:'T0177',prop:'3 Pine Ave',amt:380,d:4},
+{id:'G4a',tn:'P Cole',tid:'T0201',prop:'5 Gum Rd',amt:400,d:4,bk:1},{id:'G4b',tn:'S Ito',tid:'T0210',prop:'8 Fig Ct',amt:390,d:4,bk:1},{id:'G4c',tn:'D Reyes',tid:'T0222',prop:'2 Ash Ln',amt:400,d:4,bk:1},
+{id:'G5',tn:'R Nguyen',tid:'T0301',prop:'9 Elm St',amt:395,d:5}];
+const RULES=[['v','Value: amounts must agree to the cent.',1],['r','Reference: the tenant in the bank reference must be the tenant on the ledger line.',1],['p','Dimension: the property must be the same.',1],['d','Days: the two dates must be within 5 days.',1],['b','Bulk credits: the batch total must equal the sum of the tenant lines it contains.',1]];
+const on={};RULES.forEach(r=>on[r[0]]=1);
+const money=n=>n.toLocaleString('en-AU',{minimumFractionDigits:2});
+let stp=-1,timer=null,tab=0;
+function drawSteps(){ $('steps').innerHTML=STEPS.map((s,i)=>`<div class="st ${i<stp?'done':i===stp?'on':''}"><i>${i<stp?'✓':i+1}</i>${s}</div>`).join('');
+ const done=stp>=STEPS.length;
+ $('tn').innerHTML=`<thead><tr><th>Source</th><th>Raw bank text</th><th class="n">Amount</th><th>Tenant</th><th>Property</th><th>Unique payment reference</th></tr></thead><tbody>`+BANK.map(b=>`<tr><td>${b.src}</td><td><code>${b.raw}</code></td><td class="n">${money(b.amt)}</td><td>${stp>=5?b.tn:'…'}</td><td>${stp>=6?b.prop:'…'}</td><td><code>${stp>=9?b.ref:'…'}</code></td></tr>`).join('')+'</tbody>'; }
+function run0(){clearInterval(timer);stp=0;$('run0').disabled=true;drawSteps();timer=setInterval(()=>{stp++;drawSteps();if(stp>=STEPS.length){clearInterval(timer);$('run0').disabled=false}},520)}
+$('run0').onclick=run0;$('rst0').onclick=()=>{clearInterval(timer);stp=-1;$('run0').disabled=false;drawSteps()};
+$('rules').innerHTML=RULES.map(r=>`<label class="rule"><input type="checkbox" data-r="${r[0]}" checked><span>${r[1]}</span></label>`).join('');
+$('rules').addEventListener('change',e=>{on[e.target.dataset.r]=e.target.checked?1:0});
+function match(){
+ const used=new Set(),res=[];
+ BANK.forEach(b=>{
+  if(b.bulk){
+   const parts=GL.filter(g=>g.bk&&(!on.d||Math.abs(g.d-b.d)<=5));const sum=parts.reduce((a,g)=>a+g.amt,0);
+   if(on.b&&Math.abs(sum-b.amt)<.005){parts.forEach(p=>used.add(p.id));res.push({b,g:parts.map(p=>p.id).join('+'),ok:1,why:'1 bank credit : 3 ledger lines, batch total ties'})}
+   else res.push({b,g:null,why:on.b?'batch total does not tie':'bulk rule is off'});return}
+  const c=GL.find(g=>!used.has(g.id)&&!g.bk&&(!on.v||Math.abs(g.amt-b.amt)<.005)&&(!on.r||(b.tid&&g.tid===b.tid))&&(!on.p||g.prop===b.prop)&&(!on.d||Math.abs(g.d-b.d)<=5)&&(on.v||on.r||on.p||on.d));
+  if(c){used.add(c.id);res.push({b,g:c.id,ok:c.tid===b.tid&&c.d>-5,why:c.tid===b.tid&&c.d>-5?'value, reference, property and days agree':'wrong tenant or wrong month'})}
+  else res.push({b,g:null,why:'no ledger line passes the rules'})});
+ return{res,used}}
+function run2(){const{res,used}=match();const m=res.filter(r=>r.g),good=m.filter(r=>r.ok).length,wrong=m.length-good;
+ $('kp').innerHTML=`<div class="kpi"><b>${BANK.length}</b><span>bank lines</span></div><div class="kpi"><b class="ok">${good}</b><span>correct matches</span></div><div class="kpi"><b class="${wrong?'bad':'ok'}">${wrong}</b><span>wrong matches</span></div><div class="kpi"><b>${res.length-m.length}</b><span>exceptions for a person</span></div>`;
+ $('tm').innerHTML=`<thead><tr><th>Bank line</th><th class="n">Amount</th><th>Matched to</th><th>Result</th></tr></thead><tbody>`+res.filter(r=>r.g).map(r=>`<tr><td><code>${r.b.ref}</code></td><td class="n">${money(r.b.amt)}</td><td>${r.g}</td><td class="${r.ok?'ok':'bad'}">${r.ok?'Match':'False match'}: ${r.why}</td></tr>`).join('')+'</tbody>';
+ $('tu').innerHTML=`<thead><tr><th>Date</th><th class="n">Amount</th><th>Reference 1</th><th>Reference 2</th><th>Why</th></tr></thead><tbody>`+res.filter(r=>!r.g).map(r=>`<tr><td>${r.b.d} Dec</td><td class="n">${money(r.b.amt)}</td><td><code>${r.b.ref}</code></td><td>${r.b.tn}</td><td>${r.why}</td></tr>`).join('')+GL.filter(g=>!used.has(g.id)).map(g=>`<tr><td>${g.d<0?'3 Nov':g.d+' Dec'}</td><td class="n">${money(g.amt)}</td><td>${g.id} (ledger)</td><td>${g.tn}</td><td>open ledger item with no bank line</td></tr>`).join('')+'</tbody>';
+ $('nt').innerHTML=wrong?`With these rules the agent makes ${wrong} wrong match${wrong>1?'es':''}: payments with the same value were paired with the wrong tenant or month. Turn the reference, property and days rules back on.`:`Every match is correct. The only items left are real exceptions: a bank line with no tenant, and last month's open ledger item. A person reviews just those, and the audit trail records each decision.`}
+$('run2').onclick=run2;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));[0,1,2].forEach(i=>$('p'+i).hidden=i!==tab)});
+drawSteps();
+</script></body></html>
