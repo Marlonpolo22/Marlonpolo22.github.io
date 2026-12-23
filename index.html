@@ -1149,7 +1149,13 @@ const reports=[
  before:['An aged-debtor report was run for each company and the results stitched together in Excel','DSO and collection effectiveness were not tracked consistently','Managers asked for a new analysis each time they had a question','The monthly receivables pack took hours to assemble'],
  after:['About 21 companies are found automatically and refreshed several times a day','Executive overview: balance, overdue %, DSO against target, collected month-to-date and collection effectiveness against target','Ageing detail, top debtors with credit-limit use, and a ledger-entry drill-down by contract, program, cost centre and project','Managers filter by company, state, posting group and date themselves'],
  control:['Arrears risk and oldest items are visible every day, with a ready priority list for collections','Targets for DSO, collections and effectiveness are on the page, so performance is tracked the same way every month','Movement against last month shows quickly whether the balance is improving'],
- time:{manual:300,report:15,ml:'4 to 6 hours',rl:'automatic',per:'month',saveText:'The monthly receivables pack goes from about 4 to 6 hours to automatic',assume:'Collections start each day from a ready-made list instead of a fresh export.'}}
+ time:{manual:300,report:15,ml:'4 to 6 hours',rl:'automatic',per:'month',saveText:'The monthly receivables pack goes from about 4 to 6 hours to automatic',assume:'Collections start each day from a ready-made list instead of a fresh export.'}},
+{tab:'IFRS financial statements',title:'IFRS financial statements and analysis',
+ what:'A full set of financial statements for a fictional outdoor equipment group with five entities: financial position, profit or loss and other comprehensive income under IFRS 18, changes in equity, cash flows and notes. A management summary, ratios, segments and month-by-month variances sit on top, and every figure opens down to the journal behind it.',
+ bh:'Why it matters',
+ before:['Statements rebuilt in a spreadsheet each period are slow to check and easy to break','When a number is questioned, someone has to go back to the ledger and search for it','Analysis is often written in a separate file, so it can stop agreeing with the statements'],
+ after:['Click any statement line to see its accounts, its 24-month trend and the IFRS standard behind it, then open the journals','Switch the profit or loss between IFRS 18 and IAS 1, by function or by nature, and the cash flow between the indirect and direct methods','A summary in plain words says what moved profit and cash, by month, entity and segment'],
+ control:['Each statement shows its own checks: assets less liabilities equals equity, cash agrees, and both cash flow methods agree','Adjusted profit is reconciled to operating profit, as IFRS 18 requires for management-defined measures','Changes of at least $100k and 10% are highlighted, so the review starts where it matters']}
 ];
 const tabs=document.getElementById('tabs'),rep=document.getElementById('rep');
 const stc={'Open':'rgba(255,122,122,.2);color:#ff9b9b','In review':'rgba(255,210,122,.2);color:#ffd27a','Submitted':'rgba(127,162,255,.2);color:#9db8ff','Approved':'rgba(46,230,207,.2);color:#2ee6cf','Current':'rgba(46,230,207,.2);color:#2ee6cf','Matched':'rgba(46,230,207,.2);color:#2ee6cf','Unmatched':'rgba(255,122,122,.2);color:#ff9b9b','Due':'rgba(255,122,122,.2);color:#ff9b9b'};
@@ -1268,19 +1274,19 @@ const canvas=i=>{const s=S[i];
  return shell(i,t,body+pgs(pages,s.p))
 };
 
-const PBI=['clear','bank','ic','ar'];
+const PBI=['clear','bank','ic','ar','fs'];
 const render=i=>{const d=reports[i];
  tabs.innerHTML=reports.map((x,k)=>`<button role="tab" aria-selected="${k===i}" data-k="${k}">${esc(x.tab)}</button>`).join('');
  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>render(+b.dataset.k));
- const pct=Math.round((d.time.manual-d.time.report)/d.time.manual*100);
+ const pct=d.time?Math.round((d.time.manual-d.time.report)/d.time.manual*100):0;
  rep.innerHTML=`<div class="rtext"><h3>${esc(d.title)}</h3><p>${esc(d.what)}</p>
- <div class="rcols"><div><h4>Before: the manual process</h4>${ul(d.before)}</div>
+ <div class="rcols"><div><h4>${esc(d.bh||'Before: the manual process')}</h4>${ul(d.before)}</div>
  <div><h4>With the report</h4>${ul(d.after)}</div>
  <div><h4>Control and management</h4>${ul(d.control)}</div></div>
- <div class="tm"><div class="tmh"><b>${esc(d.time.saveText)}</b><span>${pct}% less effort</span></div>
+ ${d.time?`<div class="tm"><div class="tmh"><b>${esc(d.time.saveText)}</b><span>${pct}% less effort</span></div>
  <div class="tmr"><span>Manual</span><div class="tbar"><i data-w="100" style="background:#ff7a7a"></i></div><em>${esc(d.time.ml)}</em></div>
  <div class="tmr"><span>With report</span><div class="tbar"><i data-w="${Math.max(4,d.time.report/d.time.manual*100)}" style="background:#2ee6cf"></i></div><em>${esc(d.time.rl)}</em></div>
- <p class="tma"><b>Estimate, per ${esc(d.time.per)}; to be confirmed with measured figures.</b> ${esc(d.time.assume)}</p></div></div>
+ <p class="tma"><b>Estimate, per ${esc(d.time.per)}; to be confirmed with measured figures.</b> ${esc(d.time.assume)}</p></div>`:''}</div>
  <div class="pcv" data-i="${i}"><p class="phint">Interactive demo, built to work like Power BI: click page tabs, slicers, charts and matrix rows. <a href="powerbi/index.html#${PBI[i]}-0" target="_blank" rel="noopener">Open full screen</a></p><iframe class="pbf" title="Interactive example: ${esc(d.title)}" loading="lazy" src="powerbi/index.html#${PBI[i]}-0"></iframe></div>`;
  const go=()=>rep.querySelectorAll('.bar i,.tbar i').forEach(e=>e.style.width=e.dataset.w+'%');
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)go();else requestAnimationFrame(()=>requestAnimationFrame(go));

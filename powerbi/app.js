@@ -31,12 +31,13 @@ const impact = {
       <section><h2>Before and after</h2><div class="scroll"><table class="st-t"><thead><tr><th>Report</th><th>Before</th><th>After</th><th class="r">Time before</th><th class="r">Time after</th></tr></thead><tbody>${rowsT.map(r => `<tr><th><button class="lk" data-r="${r[5]}">${esc(r[0])}</button></th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="r nw">${esc(r[3])}</td><td class="r nw good">${esc(r[4])}</td></tr>`).join('')}<tr class="tot"><th>Total</th><td colspan="2">Hours a month across the four processes</td><td class="r nw">≈100–170</td><td class="r nw good">≈17</td></tr></tbody></table></div>
       <p class="st-n">Hour figures are estimates of the manual effort each report replaced.</p></section>
       <section><h2>The reports</h2><div class="st-cards">${cards.map(c => `<article><div class="st-ch"><h3>${esc(c[1])}</h3><span>${esc(c[2])}</span></div><p class="st-m">${esc(c[3])}</p><ul>${c[4].map(x => `<li>${esc(x)}</li>`).join('')}</ul><button data-r="${c[0]}">Open the report</button></article>`).join('')}</div></section>
+      <section class="st-fs"><div><h2>And one that produces the financial statements</h2><p>A full IFRS set for a fictional outdoor equipment group: financial position, profit or loss (IFRS 18), changes in equity, cash flows and notes. It adds a management summary, ratios and variance analysis, and every figure drills down to the journal.</p></div><button data-r="fs">Open the IFRS report</button></section>
       <section class="st-how"><h2>How it is built</h2><ol>
         <li><b>Source.</b> Business Central online via the Analytics API (OData), one call per company, throttle-safe with retry and back-off.</li>
         <li><b>Model.</b> Power Query (M) shapes ledger entries; DAX carries the matching rules, point-in-time ageing, DSO and CEI.</li>
         <li><b>Report.</b> PBIP / PBIR source files, a custom theme per report, synced slicers, cross-filtering and drill-through.</li>
         <li><b>Run.</b> Scheduled refresh, row-level security so each officer sees only their entities, Power Automate alerts.</li></ol>
-        <p class="st-n">Every company, bank account, tenant and amount on this site is fictional (Northwind Housing Group). The pages, visuals, measures and matching rules match the production reports.</p></section>
+        <p class="st-n">Every company, bank account, tenant and amount on this site is fictional (Northwind Housing Group and Arden Ridge Outdoor Group). The pages, visuals, measures and matching rules of the four operational reports match the production versions; the IFRS report follows the design of a production one, with a new example.</p></section>
     </div>`;
     el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => go(b.dataset.r, 0));
   }

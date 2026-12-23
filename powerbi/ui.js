@@ -235,7 +235,7 @@ function fit() {
   const rep = S.rep; if (!rep || !rep.pages) return;
   const host = $('#stage'), cv = $('#canvas'), wrap = $('#wrap');
   const W = host.clientWidth - 32, H = host.clientHeight - 32;
-  const sc = S.fit === 'page' ? Math.min(W / rep.w, H / rep.h) : W / rep.w;
+  const sc = Math.max(rep.minScale || 0, S.fit === 'page' ? Math.min(W / rep.w, H / rep.h) : W / rep.w);
   cv.style.transform = `scale(${sc})`; wrap.style.width = rep.w * sc + 'px'; wrap.style.height = rep.h * sc + 'px';
 }
 addEventListener('resize', fit);
@@ -244,6 +244,7 @@ function go(repId, pi) {
   S.open = null; if (S.xf[repId] && pi != null) S.xf[repId] = null;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.r === repId));
   $('#rtitle').textContent = S.rep.title;
+  $('#bname').textContent = S.rep.brand || 'Northwind Housing Group · Finance reports';
   const h = repId + (S.rep.pages ? '-' + (S.page[repId] || 0) : ''); if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
   try { localStorage.setItem('pbi-last', h); } catch (e) {}
   draw();
