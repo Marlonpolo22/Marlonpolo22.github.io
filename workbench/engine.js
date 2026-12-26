@@ -19,7 +19,7 @@
     cos: 22900000, employee: 8650000, opex: 3050000,
     // contract
     contracts: 6, price: 840000, sspEquip: 620000, sspInstall: 60000, sspMonitor: 220000,
-    unitCost: 510000, deliverMonth: 3, installLag: 1, monitorTerm: 24, installDistinct: true,
+    unitCost: 510000, deliverMonth: 3, installLag: 1, monitorTerm: 24, installDistinct: true, refundable: true,
     // lease
     leaseStart: 3, leaseTerm: 60, leasePay: 24500, leaseGrowth: 3, leaseRate: 7.2, leaseAdvance: true,
     // tax
@@ -51,9 +51,17 @@
     const liability = billed - total;
     const nextYear = (n * aEquip - equip) + (n * aInstall - install) + upto(monthsFY + monthsNext) - monitor;
     const current = Math.min(liability, nextYear);
+    // Tax: a debt for work still to be done is not yet income only while the customer could get the money back (TR 2014/1).
+    // The equipment is supplied and its cost deductible on delivery, whatever the accounts do.
+    const cost = R(n * i.unitCost * equipShare);
+    const unearnedTax = delivered && i.refundable ? (n * aInstall - install) + (n * aMonitor - monitor) : 0;
+    const taxIncome = billed - unearnedTax, taxCost = delivered ? n * i.unitCost : 0;
+    // Size of the financing effect if monitoring paid in advance earned interest at the company's borrowing rate, one contract
+    let finance = 0;
+    for (let k = 1; k <= i.monitorTerm; k++) finance += aMonitor / i.monitorTerm * (Math.pow(1 + i.leaseRate / 100, (i.installLag + k) / 12) - 1);
     return { n, ssp, discount: ssp - i.price, aEquip, aInstall, aMonitor, commission, progress,
       monthsFY, equip, install, monitor, total, billed, gst: R(billed * RULES.gst), liability, current, nonCurrent: liability - current,
-      cost: R(n * i.unitCost * equipShare) };
+      cost, costDeferred: taxCost - cost, unearnedTax, taxIncome, taxCost, finance: R(finance) };
   }
 
   /* ---------- AASB 16 ---------- */
@@ -91,17 +99,18 @@
 
   /* ---------- rate test, AASB 112 ---------- */
   function tax(i, rv, ls) {
-    const assessable = i.sales + rv.total + i.passive;
+    const revenue = i.sales + rv.total + i.passive, assessable = i.sales + rv.taxIncome + i.passive;
     const turnover = assessable + i.affiliates;
     const passiveShare = assessable > 0 ? i.passive / assessable : 0;
     const base = turnover < RULES.turnoverCap && passiveShare <= RULES.passiveCap;
     const rate = base ? RULES.rateLow : RULES.rateHigh, r0 = i.priorRate / 100;
 
-    const pbt = assessable - i.cos - rv.cost - i.employee - i.opex - i.dep - ls.dep - ls.interest;
+    const pbt = revenue - i.cos - rv.cost - i.employee - i.opex - i.dep - ls.dep - ls.interest;
     const perm = i.entertainment + i.fines;
     const lines = [
       { id: 'ent', label: 'Entertainment that is not deductible', amt: i.entertainment, kind: 'perm' },
       { id: 'fine', label: 'Fines and penalties', amt: i.fines, kind: 'perm' },
+      { id: 'contract', label: 'Contract income taxed before it is recognised, less related cost', amt: (rv.taxIncome - rv.total) - (rv.taxCost - rv.cost), kind: 'temp' },
       { id: 'dep', label: 'Accounting depreciation less tax depreciation', amt: i.dep - i.taxDep, kind: 'temp' },
       { id: 'lease', label: 'Lease depreciation and interest less rent paid', amt: ls.difference, kind: 'temp' },
       { id: 'leave', label: 'Employee leave: movement in provision', amt: i.leaveClose - i.leaveOpen, kind: 'temp' },
@@ -131,6 +140,8 @@
       row('ecl', 'Expected credit loss allowance', i.eclOpen, 0, i.eclClose, 0, false),
       row('super', 'Unpaid superannuation', i.superOpen, 0, i.superClose, 0, false)
     ];
+    if (rv.liability !== rv.unearnedTax) rows.push(row('cl', 'Contract liability', 0, 0, rv.liability, rv.unearnedTax, false));
+    if (rv.costDeferred) rows.push(row('cost', 'Equipment cost not yet expensed', 0, 0, rv.costDeferred, 0, true));
     rows.push({ id: 'loss', label: 'Tax losses carried forward', od: i.lossOpen, cd: lossRec, dto: R(i.lossOpen * r0), dtc: R(lossRec * rate), loss: true });
     const sum = (k, f) => rows.reduce((s, x) => s + (f(x[k]) ? x[k] : 0), 0);
     const dtaO = sum('dto', v => v > 0), dtlO = -sum('dto', v => v < 0), dtaC = sum('dtc', v => v > 0), dtlC = -sum('dtc', v => v < 0);
@@ -145,14 +156,14 @@
       { id: 'unrec', label: 'Tax losses not recognised', amt: R(unrec * rate) }
     ];
     const gap = expense - rec.reduce((s, x) => s + x.amt, 0);
-    return { assessable, turnover, headroom: RULES.turnoverCap - turnover, passiveShare, base, rate, r0, pbt, perm, lines, before, used, newLoss,
+    return { revenue, assessable, turnover, headroom: RULES.turnoverCap - turnover, passiveShare, base, rate, r0, pbt, perm, lines, before, used, newLoss,
       taxable, current, payable: current - i.payg, lossClose, lossRec, unrec, ppeC, ppeT, rows, dtaO, dtlO, dtaC, dtlC, netO, netC, deferred, expense,
       rec, gap, etr: pbt !== 0 ? expense / pbt : 0, npat: pbt - expense, smallBusiness: turnover < RULES.iawoCap };
   }
 
   /* ---------- who reports what ---------- */
   function obligations(i, rv, ls, tx) {
-    const size = { rev: tx.assessable, assets: i.otherAssets + tx.ppeC + ls.rou, staff: i.staff };
+    const size = { rev: tx.revenue, assets: i.otherAssets + tx.ppeC + ls.rou, staff: i.staff };
     const test = lim => { const hit = { rev: size.rev >= lim.rev, assets: size.assets >= lim.assets, staff: size.staff >= lim.staff };
       return { lim, hit, count: hit.rev + hit.assets + hit.staff, met: hit.rev + hit.assets + hit.staff >= 2 }; };
     const fy27 = test(RULES.large.fy27), fy28 = test(RULES.large.fy28);
