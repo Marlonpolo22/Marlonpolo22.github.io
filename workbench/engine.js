@@ -36,21 +36,24 @@
     // Allocate for one contract, the last obligation takes the rounding so the parts equal the price
     const aEquip = R(share(i.sspEquip)), aInstall = R(share(i.sspInstall)), aMonitor = i.price - aEquip - aInstall;
     const commission = i.deliverMonth + i.installLag;
-    const equipMonth = i.installDistinct ? i.deliverMonth : commission;
-    const delivered = i.deliverMonth <= 11, equipDone = equipMonth <= 11, installDone = commission <= 11;
+    const delivered = i.deliverMonth <= 11;
+    // Installation on the customer's site is met over time (paragraph 35(b)): share of the installation months that fall by 30 June
+    const progress = delivered ? Math.min(1, (12 - i.deliverMonth) / (i.installLag + 1)) : 0;
+    // A combined equipment and installation obligation follows the same progress; distinct equipment is met on delivery
+    const equipShare = i.installDistinct ? (delivered ? 1 : 0) : progress;
     const monthsFY = Math.max(0, Math.min(i.monitorTerm, 11 - commission));
     const monthsBeforeNext = Math.max(0, commission - 11);
     const monthsNext = Math.max(0, Math.min(i.monitorTerm - monthsFY, 12 - monthsBeforeNext));
     const upto = m => i.monitorTerm > 0 ? R(n * aMonitor * m / i.monitorTerm) : 0;
-    const equip = equipDone ? n * aEquip : 0, install = installDone ? n * aInstall : 0, monitor = upto(monthsFY);
+    const equip = R(n * aEquip * equipShare), install = R(n * aInstall * progress), monitor = upto(monthsFY);
     const total = equip + install + monitor;
     const billed = delivered ? n * i.price : 0;
     const liability = billed - total;
-    const nextYear = (equipDone ? 0 : n * aEquip) + (installDone ? 0 : n * aInstall) + upto(monthsFY + monthsNext) - monitor;
+    const nextYear = (n * aEquip - equip) + (n * aInstall - install) + upto(monthsFY + monthsNext) - monitor;
     const current = Math.min(liability, nextYear);
-    return { n, ssp, discount: ssp - i.price, aEquip, aInstall, aMonitor, commission, equipMonth, equipDone, installDone,
+    return { n, ssp, discount: ssp - i.price, aEquip, aInstall, aMonitor, commission, progress,
       monthsFY, equip, install, monitor, total, billed, gst: R(billed * RULES.gst), liability, current, nonCurrent: liability - current,
-      cost: equipDone ? n * i.unitCost : 0 };
+      cost: R(n * i.unitCost * equipShare) };
   }
 
   /* ---------- AASB 16 ---------- */
@@ -167,8 +170,8 @@
     // d(account, amount): a positive amount is a debit, a negative one is a credit
     const d = (a, v) => v >= 0 ? [a, v, 0] : [a, 0, -v];
     add('R1', 'Invoice the contracts on delivery', 'AASB 15.106', 'revenue', [d('Trade receivables', rv.billed + rv.gst), d('Contract liability', -rv.billed), d('GST payable', -rv.gst)]);
-    add('R2', 'Equipment: control passes to the customer', 'AASB 15.38', 'revenue', [d('Contract liability', rv.equip), d('Revenue: equipment', -rv.equip), d('Cost of sales', rv.cost), d('Inventory', -rv.cost)]);
-    add('R3', 'Installation completed', 'AASB 15.31', 'revenue', [d('Contract liability', rv.install), d('Revenue: installation', -rv.install)]);
+    add('R2', i.installDistinct ? 'Equipment: control passes on delivery' : 'Equipment: progress on the combined obligation', i.installDistinct ? 'AASB 15.38' : 'AASB 15.35(b)', 'revenue', [d('Contract liability', rv.equip), d('Revenue: equipment', -rv.equip), d('Cost of sales', rv.cost), d('Inventory', -rv.cost)]);
+    add('R3', 'Installation: progress to 30 June', 'AASB 15.35(b)', 'revenue', [d('Contract liability', rv.install), d('Revenue: installation', -rv.install)]);
     add('R4', 'Monitoring service, ' + rv.monthsFY + ' months to 30 June', 'AASB 15.35(a)', 'revenue', [d('Contract liability', rv.monitor), d('Revenue: monitoring', -rv.monitor)]);
     add('L1', 'Recognise the lease at commencement', 'AASB 16.22', 'lease', [d('Right-of-use asset', ls.rou0), d('Lease liability', -ls.liab0), d('Cash', -ls.first)]);
     add('L2', 'Depreciate the right-of-use asset', 'AASB 16.31', 'lease', [d('Depreciation: right-of-use asset', ls.dep), d('Right-of-use asset', -ls.dep)]);
