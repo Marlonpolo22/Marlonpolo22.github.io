@@ -39,6 +39,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .logo b{color:var(--coral)}
 .links{display:flex;gap:6px;flex-wrap:wrap}
 .links a{text-decoration:none;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--mute)}
+@media(min-width:1100px){nav .wrap{padding-left:0;padding-right:0;max-width:min(1180px,90vw);gap:12px;flex-wrap:nowrap}.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 10px;font-size:14.5px;white-space:nowrap}}
 .links a:hover{background:var(--soft);color:var(--ink)}
 .lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
 .lang button{font:700 13px "Plus Jakarta Sans",sans-serif;background:none;color:var(--mute);border:0;padding:8px 14px;min-height:38px;border-radius:999px;cursor:pointer}
@@ -378,6 +379,7 @@ footer{background:#070d20;color:#9aa6cc}
       <a href="#ledger"><span lang="en">Implementations</span><span lang="es">Implementaciones</span></a>
       <a href="#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
       <a href="#reporting"><span lang="en">Reporting</span><span lang="es">Reportes</span></a>
+      <a href="#workbench"><span lang="en">IFRS & tax</span><span lang="es">IFRS e impuestos</span></a>
       <a href="#demos"><span lang="en">Demos</span><span lang="es">Demos</span></a>
       <a href="#projects"><span lang="en">Projects</span><span lang="es">Proyectos</span></a>
       <a href="#services"><span lang="en">Services</span><span lang="es">Servicios</span></a>
@@ -592,6 +594,16 @@ footer{background:#070d20;color:#9aa6cc}
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="rep" id="rep"></div>
     <p class="smallnote">Illustrative sample data modelled on the kinds of reports I build. All names and figures are invented.</p>
+  </div>
+</section>
+
+<section class="band soft" id="workbench">
+  <div class="wrap">
+    <h2><span lang="en">Australian IFRS and tax, in one workbench</span><span lang="es">IFRS e impuestos de Australia, en un solo lugar</span></h2>
+    <p class="lede" style="margin-bottom:20px;max-width:62ch"><span lang="en">Sign four more contracts and watch the company cross a tax threshold. Revenue, leases, current tax and deferred tax share one set of figures, so the journals and the tax note update with every change.</span><span lang="es">Firma cuatro contratos más y mira cómo la empresa cruza un umbral tributario. Ingresos, arrendamientos, impuesto corriente e impuesto diferido comparten las mismas cifras, así que los asientos y la nota de impuestos se actualizan con cada cambio.</span></p>
+    <p><a class="btn main" href="workbench/index.html"><span lang="en">Open the workbench</span><span lang="es">Abrir la herramienta</span></a></p>
+    <iframe class="pbf" title="Australian IFRS and tax workbench" loading="lazy" src="workbench/index.html" style="background:var(--bg);margin-top:20px"></iframe>
+    <p class="smallnote"><span lang="en">Covers AASB 15, AASB 16, AASB 112, the 25% or 30% company rate test and the ASIC reporting limits for 2027 and 2028. Invented company and figures. A demonstration, not advice.</span><span lang="es">Cubre AASB 15, AASB 16, AASB 112, la prueba de tasa del 25% o 30% y los límites de reporte de ASIC para 2027 y 2028. Empresa y cifras inventadas. Es una demostración, no asesoría. Herramienta en inglés.</span></p>
   </div>
 </section>
 

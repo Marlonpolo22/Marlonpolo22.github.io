@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian IFRS and tax workbench | Marlon Polo</title>
+<meta name="claude:search" content="An interactive workbench for Australian IFRS (AASB) and company tax. Visitors change contract, lease and tax inputs for a fictional company and see revenue, lease balances, the 25% or 30% rate test, current and deferred tax, journals, memos and a tax note update together. A working-paper style calculator in blue and white.">
+<meta name="description" content="An interactive workbench for Australian IFRS (AASB) and company tax: revenue contracts, leases, the 25% or 30% rate test, current and deferred tax, reporting requirements, journals and draft notes, all from one set of figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the workbench</a>
+<header class="top">
+  <div class="in">
+    <a class="back" href="../index.html#workbench">← Marlon Polo</a>
+    <h1>Australian IFRS and tax workbench</h1>
+    <p>One set of company figures runs through revenue, leases, income tax and deferred tax, then into the journals and the notes. Change any input and everything downstream moves with it.</p>
+    <p class="fine">Year ending 30 June 2027. The company and its figures are invented. Calculations run in your browser and nothing is sent anywhere.</p>
+  </div>
+</header>
+<div class="app">
+  <nav id="nav" aria-label="Workbench"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<footer class="foot"><p>A demonstration of method, not accounting or tax advice. Rules checked on 26 December 2026. It covers the cases described on each page and not every exception in the standards or the tax law.</p><p><a href="../index.html#contact">Talk to me about building this for your team</a></p></footer>
+<div id="say" class="sr" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+<!-- Visitor stats (GoatCounter, cookie-free). Only runs on the live site. -->
+<script>
+if (location.hostname === 'marlonpolo22.github.io') {
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://marlonpolo.goatcounter.com/count');
+  document.body.appendChild(gc);
+}
+</script>
+</body>
+</html>
